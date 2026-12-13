@@ -1,10 +1,10 @@
 {
-  "name": "Peacetar Pink Climb",
-  "short_name": "Peacetar Pink",
-  "description": "เกมไต่หอคอย Peacetar Pink โดย ต้า",
+  "name": "Peacetar Pink — ต้า Arcade",
+  "short_name": "ต้า Arcade",
+  "description": "Peacetar Pink Super App — รวมทุกเกมและเพลงของต้า",
   "start_url": "./index.html",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#0d0b14",
   "theme_color": "#F06DA8",
   "icons": [

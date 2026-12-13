@@ -1,10 +1,16 @@
-const CACHE_NAME = "peacetarpink-v1";
+const CACHE_NAME = "peacetarpink-hub-v6";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
   "./icon-192.png",
-  "./icon-512.png"
+  "./icon-512.png",
+  "./games/climb.html",
+  "./games/racing.html",
+  "./games/fighter.html",
+  "./games/world.html",
+  "./games/hanuman.html",
+  "./games/sandbox2d.html"
 ];
 
 self.addEventListener("install", (e) => {
