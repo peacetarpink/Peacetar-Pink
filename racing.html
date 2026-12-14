@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Peacetar Pink — เกมขับรถซิ่ง</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;background:#0b0714;color:#fff;font-family:'Prompt',sans-serif;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .wrap{position:relative;width:100%;max-width:460px;height:100%;max-height:760px;display:flex;flex-direction:column;background:#140d24;border:1.5px solid rgba(240,109,168,.4);border-radius:18px;overflow:hidden}
+  .hud{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(10,6,20,.85);font-size:13px;font-weight:700;border-bottom:1px solid rgba(255,255,255,.1)}
+  .hud b{color:#ffd166}
+  canvas{flex:1;width:100%;display:block;touch-action:none}
+  .ctrl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px;background:rgba(10,6,20,.9)}
+  .btn{border:none;border-radius:12px;padding:12px;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;color:#fff;background:rgba(255,255,255,.12)}
+  .btn.nitro{background:linear-gradient(90deg,#f06da8,#ffd166);color:#111}
+  .ov{position:absolute;inset:0;background:rgba(10,6,20,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;z-index:10}
+  .startBtn{border:none;border-radius:999px;padding:12px 32px;background:linear-gradient(90deg,#f06da8,#ff3d9a);color:#fff;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(240,109,168,.45)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hud">
+    <span>🏁 ระยะ <b id="distEl">0</b> ม.</span>
+    <span>⚡ ไนโตร <b id="nitroEl">0</b>%</span>
+    <span>🪙 <b id="coinEl">0</b></span>
+  </div>
+  <canvas id="cv" width="460" height="600"></canvas>
+  <div class="ctrl">
+    <button class="btn" id="leftBtn" type="button">⬅️ ซ้าย</button>
+    <button class="btn nitro" id="nitroBtn" type="button">🔥 ไนโตร</button>
+    <button class="btn" id="rightBtn" type="button">ขวา ➡️</button>
+  </div>
+  <div class="ov" id="startOv">
+    <div style="font-size:48px">🏎️</div>
+    <h1 style="margin:0;font-size:22px;color:#ffd166">PEACETAR RACING</h1>
+    <p style="margin:0;font-size:13px;color:#d6cde8">ซิ่งรถสปอร์ต 3 เลน หลบรถขวางทาง เก็บเหรียญและไนโตร!<br>(แชร์กระเป๋าเหรียญเดียวกับเกมปีนขึ้นฟ้า)</p>
+    <button class="startBtn" id="goBtn" type="button">🚦 ออกตัวซิ่ง!</button>
+  </div>
+</div>
+<script>
+(function(){
+  var cv = document.getElementById("cv"), cx = cv.getContext("2d");
+  var W = 460, H = 600, lanes = [115, 230, 345];
+  var curLane = 1, carX = lanes[1], speed = 340, dist = 0, nitro = 0, nitroT = 0;
+  var coins = 0;
+  try{ coins = parseInt(localStorage.getItem("ptcoins") || "0", 10) || 0; }catch(e){}
+  var obs = [], items = [], running = false, raf = 0, last = 0;
+  document.getElementById("coinEl").textContent = coins;
+
+  function saveCoins(){ try{ localStorage.setItem("ptcoins", String(coins)); }catch(e){} }
+  function moveLane(d){ if(!running) return; curLane = Math.max(0, Math.min(2, curLane + d)); }
+  function useNitro(){ if(running && nitro >= 100 && nitroT <= 0){ nitro = 0; nitroT = 3.2; } }
+
+  document.getElementById("leftBtn").onclick = function(){ moveLane(-1); };
+  document.getElementById("rightBtn").onclick = function(){ moveLane(1); };
+  document.getElementById("nitroBtn").onclick = useNitro;
+  window.addEventListener("keydown", function(e){
+    if(e.key==="ArrowLeft"||e.key==="a") moveLane(-1);
+    else if(e.key==="ArrowRight"||e.key==="d") moveLane(1);
+    else if(e.key===" ") useNitro();
+  });
+
+  function start(){
+    document.getElementById("startOv").style.display = "none";
+    curLane = 1; carX = lanes[1]; speed = 340; dist = 0; nitro = 0; nitroT = 0;
+    obs = []; items = []; running = true; last = performance.now();
+    cancelAnimationFrame(raf); loop();
+  }
+  document.getElementById("goBtn").onclick = start;
+
+  function drawCar(x, y, col, isPlayer){
+    cx.save(); cx.translate(x, y);
+    cx.fillStyle = "rgba(0,0,0,0.4)"; cx.beginPath(); cx.ellipse(0, 6, 26, 38, 0, 0, 6.283); cx.fill();
+    cx.fillStyle = col; cx.beginPath(); cx.roundRect(-22, -34, 44, 68, 12); cx.fill();
+    cx.strokeStyle = isPlayer ? "#ffd166" : "#fff"; cx.lineWidth = 2; cx.stroke();
+    cx.fillStyle = "#1e293b"; cx.beginPath(); cx.roundRect(-16, -16, 32, 22, 6); cx.fill();
+    if(isPlayer){
+      cx.fillStyle = "#fef08a"; cx.fillRect(-16, -34, 8, 5); cx.fillRect(8, -34, 8, 5);
+      if(nitroT > 0){ cx.fillStyle = "#38bdf8"; cx.beginPath(); cx.moveTo(-10,34); cx.lineTo(0,56+Math.random()*12); cx.lineTo(10,34); cx.fill(); }
+    }
+    cx.restore();
+  }
+
+  function loop(){
+    if(!running) return;
+    var now = performance.now(), dt = Math.min(0.05, (now - last)/1000); last = now;
+    if(nitroT > 0) nitroT -= dt;
+    var spd = (speed + Math.min(260, dist * 0.12)) * (nitroT > 0 ? 1.65 : 1);
+    dist += spd * dt * 0.05;
+    carX += (lanes[curLane] - carX) * Math.min(1, dt * 14);
+
+    if(Math.random() < 0.025 + Math.min(0.025, dist * 0.00002)){
+      var ln = Math.floor(Math.random()*3);
+      if(!obs.some(function(o){return o.y < 120;})){
+        obs.push({x:lanes[ln], y:-50, col:["#ef4444","#3b82f6","#a855f7","#10b981"][Math.floor(Math.random()*4)]});
+      }
+    }
+    if(Math.random() < 0.03){
+      items.push({x:lanes[Math.floor(Math.random()*3)], y:-30, t:Math.random()<0.28?"nitro":"coin"});
+    }
+
+    cx.fillStyle = "#1f1636"; cx.fillRect(0, 0, W, H);
+    cx.fillStyle = "#2a2438"; cx.fillRect(55, 0, W - 110, H);
+    cx.strokeStyle = "#f06da8"; cx.lineWidth = 4;
+    cx.beginPath(); cx.moveTo(55,0); cx.lineTo(55,H); cx.moveTo(W-55,0); cx.lineTo(W-55,H); cx.stroke();
+    cx.strokeStyle = "rgba(255,255,255,0.45)"; cx.lineWidth = 3; cx.setLineDash([28, 24]);
+    cx.lineDashOffset = -(dist * 12) % 52;
+    cx.beginPath(); cx.moveTo(172,0); cx.lineTo(172,H); cx.moveTo(288,0); cx.lineTo(288,H); cx.stroke();
+    cx.setLineDash([]);
+
+    for(var i=items.length-1; i>=0; i--){
+      var it = items[i]; it.y += spd * dt;
+      cx.font = "22px sans-serif"; cx.textAlign = "center";
+      cx.fillText(it.t==="nitro"?"⚡":"🪙", it.x, it.y+8);
+      if(Math.hypot(it.x - carX, it.y - (H - 85)) < 34){
+        if(it.t==="nitro") nitro = Math.min(100, nitro + 35);
+        else{ coins += 2; saveCoins(); }
+        items.splice(i,1); continue;
+      }
+      if(it.y > H + 40) items.splice(i,1);
+    }
+
+    for(var j=obs.length-1; j>=0; j--){
+      var ob = obs[j]; ob.y += spd * 0.72 * dt;
+      drawCar(ob.x, ob.y, ob.col, false);
+      if(nitroT <= 0 && Math.abs(ob.x - carX) < 34 && Math.abs(ob.y - (H - 85)) < 58){
+        running = false;
+        document.getElementById("startOv").style.display = "flex";
+        document.querySelector("#startOv h1").textContent = "💥 ชนเข้าแล้ว! (" + Math.floor(dist) + " ม.)";
+        document.getElementById("goBtn").textContent = "🔄 ซิ่งใหม่อีกครั้ง";
+        return;
+      }
+      if(ob.y > H + 60) obs.splice(j,1);
+    }
+
+    drawCar(carX, H - 85, "#f06da8", true);
+    document.getElementById("distEl").textContent = Math.floor(dist);
+    document.getElementById("nitroEl").textContent = Math.round(nitro);
+    document.getElementById("coinEl").textContent = coins;
+    raf = requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>
