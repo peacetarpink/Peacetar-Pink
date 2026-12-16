@@ -2,6 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com https://*.peerjs.com wss://*.peerjs.com; object-src 'none'; base-uri 'self';">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Peacetar Pink: Beast Fighter</title>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -84,6 +85,11 @@
 </style>
 </head>
 <body>
+
+<div id="orientHint" style="display:none;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:95;background:rgba(15,10,28,.92);border:1px solid #ffd166;color:#ffd166;padding:6px 14px;border-radius:999px;font:700 11.5px Prompt,sans-serif;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.5)">
+  💡 แนะนำหมุนจอแนวนอนเพื่อต่อสู้ถนัดขึ้น <button type="button" onclick="this.parentNode.style.display='none'" style="margin-left:8px;border:0;background:rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:1px 7px;cursor:pointer">✕</button>
+</div>
+
 <div id="app">
   <div id="stageWrap">
     <canvas id="cv" width="960" height="540"></canvas>
@@ -153,6 +159,7 @@
 
         <div style="margin-top:8px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
           <button class="primaryBtn" id="startFightBtn">⚔️ เริ่มการต่อสู้!</button>
+          <button class="secBtn" type="button" onclick="try{window.parent.postMessage({type:'closeGame'},window.location.origin)}catch(e){}">🏠 กลับหน้าเลือกเกม</button>
           <button class="secBtn" id="voiceStudioBtn" style="border-color:#ffd166;color:#ffd166">🎙️ อัดเสียงพากย์ต้า</button>
         </div>
         <div id="voiceBox" style="display:none;background:rgba(12,8,22,.88);border:1.5px solid #ffd166;border-radius:14px;padding:10px;margin-top:8px">
@@ -179,6 +186,7 @@
         <div style="display:flex;gap:10px;justify-content:center;margin-top:14px">
           <button class="primaryBtn" id="rematchBtn">🔄 สู้อีกครั้ง</button>
           <button class="secBtn" id="backMenuBtn">🏠 เปลี่ยนตัวละคร</button>
+      <button class="secBtn" type="button" onclick="try{window.parent.postMessage({type:'closeGame'},window.location.origin)}catch(e){}">🏠 กลับหน้าเลือกเกม</button>
         </div>
       </div>
     </div>
@@ -448,6 +456,7 @@
       document.getElementById("pickTarget2").style.display = gameMode==="online"?"none":"inline-block";
       document.getElementById("startFightBtn").style.display = gameMode==="online"?"none":"inline-block";
       renderRoster();
+      if(gameMode === "online") refreshOnlineAvailability();
     });
   });
 
@@ -466,14 +475,53 @@
     pickTarget = 2; this.classList.add("on"); document.getElementById("pickTarget1").classList.remove("on");
   });
 
-  // Online PeerJS Setup
+  // Online PeerJS Setup & Offline Guard
+  var peerConnectTimer = null;
   function setOnlineStatus(txt){ document.getElementById("onlineStatus").textContent = txt; }
+  function refreshOnlineAvailability(){
+    var btn = document.querySelector('.modeBtn[data-mode="online"]');
+    var hostB = document.getElementById("hostBtn");
+    var joinB = document.getElementById("joinBtn");
+    var isOnline = typeof navigator !== "undefined" ? navigator.onLine !== false : true;
+    var hasPeer = typeof Peer !== "undefined";
+    if(!isOnline){
+      if(btn) btn.innerHTML = '📡 2 คน ออนไลน์<small style="color:#fca5a5">ออฟไลน์ — ต้องใช้อินเทอร์เน็ต</small>';
+      if(hostB) hostB.disabled = true;
+      if(joinB) joinB.disabled = true;
+      if(gameMode === "online") setOnlineStatus("ขณะนี้ออฟไลน์: โหมดออนไลน์ต้องใช้อินเทอร์เน็ตและเซิร์ฟเวอร์ PeerJS กรุณาเล่น 1P สู้ AI หรือ 2P เครื่องเดียวกัน");
+    } else if(!hasPeer){
+      if(btn) btn.innerHTML = '📡 2 คน ออนไลน์<small style="color:#fde047">โหลดระบบ PeerJS ไม่สำเร็จ</small>';
+      if(hostB) hostB.disabled = true;
+      if(joinB) joinB.disabled = true;
+      if(gameMode === "online") setOnlineStatus("ไม่สามารถโหลดระบบออนไลน์ (PeerJS) ได้ กรุณารีเฟรชหน้าเว็บหรือเล่นโหมด 1P / 2P เครื่องเดียวกัน");
+    } else {
+      if(btn) btn.innerHTML = '📡 2 คน ออนไลน์ (P2P)<small>เล่นคนละเครื่อง • ต้องใช้อินเทอร์เน็ต</small>';
+      if(hostB) hostB.disabled = false;
+      if(joinB) joinB.disabled = false;
+    }
+  }
+  window.addEventListener("online", refreshOnlineAvailability);
+  window.addEventListener("offline", refreshOnlineAvailability);
+  refreshOnlineAvailability();
+
   function initPeerRoom(asHost){
     initAudio();
-    if(typeof Peer === "undefined"){
-      setOnlineStatus("ไม่สามารถเชื่อมต่อระบบออนไลน์ในหน้านี้ได้ (ลองเล่น 1P สู้ AI หรืออัปขึ้นเว็บจริงก่อนนะ)");
+    if(typeof navigator !== "undefined" && navigator.onLine === false){
+      refreshOnlineAvailability();
       return;
     }
+    if(typeof Peer === "undefined"){
+      refreshOnlineAvailability();
+      return;
+    }
+    clearTimeout(peerConnectTimer);
+    peerConnectTimer = setTimeout(function(){
+      if(peer && (!conn || !conn.open)){
+        try{ peer.destroy(); }catch(e){}
+        peer = null;
+        setOnlineStatus("หมดเวลาเชื่อมต่อ (12 วินาที) เซิร์ฟเวอร์ PeerJS อาจไม่ตอบสนองหรือเน็ตบล็อก P2P");
+      }
+    }, 12000);
     if(peer){ try{ peer.destroy(); }catch(e){} peer = null; }
     if(asHost){
       onlineRole = "host";
@@ -482,6 +530,7 @@
       try{
         peer = new Peer(code, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"},{urls:"stun:stun2.l.google.com:19302"}]}});
         peer.on("open", function(id){
+          clearTimeout(peerConnectTimer);
           document.getElementById("roomCodeOut").style.display = "block";
           document.getElementById("roomCodeOut").textContent = "รหัสห้อง: " + id;
           setOnlineStatus("ส่งรหัสนี้ให้น้องกดเข้าห้องได้เลย กำลังรอ P2...");
@@ -511,7 +560,7 @@
         peer = new Peer({config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"},{urls:"stun:stun2.l.google.com:19302"}]}});
         peer.on("open", function(){
           conn = peer.connect(targetCode);
-          conn.on("open", function(){ setOnlineStatus("เชื่อมต่อสำเร็จ! รอเริ่มเกม..."); });
+          conn.on("open", function(){ clearTimeout(peerConnectTimer); setOnlineStatus("เชื่อมต่อสำเร็จ! รอเริ่มเกม..."); });
           conn.on("data", function(d){
             if(d.type === "init"){
               p1Pick = d.hostPick;
@@ -576,7 +625,7 @@
   // Match & Fighter State
   var state = "menu";
   var f1 = null, f2 = null, projectiles = [], particles = [], floatTexts = [], impacts = [], afterimages = [], crates = [];
-  var roundNum = 1, p1Wins = 0, p2Wins = 0, roundTimer = 240, hitstopT = 0, shakeT = 0, slowMoT = 0;
+  var roundNum = 1, p1Wins = 0, p2Wins = 0, roundTimer = 240, hitstopT = 0, shakeT = 0, slowMoT = 0, roundEnding = false;
   var camX = (WORLD_W - W) / 2, nextCrateT = 0;
   var bannerTxt = "", bannerT = 0, driveCutin = null, lastTime = 0, raf = 0, lastNetSend = 0;
 
@@ -598,6 +647,7 @@
   }
 
   function resetRound(){
+    roundEnding = false;
     f1 = makeFighter(1, 1, p1Pick);
     f2 = makeFighter(2, 2, p2Pick);
     projectiles = []; particles = []; floatTexts = []; impacts = []; afterimages = []; crates = [];
@@ -1253,7 +1303,8 @@
     if(f1.isBeast && (now < f1.driveCd || f1.stamina < 50)) btnDrv.classList.add("cd"); else btnDrv.classList.remove("cd");
 
     // Round End Check
-    if(f1.hp <= 0 || f2.hp <= 0 || roundTimer <= 0){
+    if(!roundEnding && (f1.hp <= 0 || f2.hp <= 0 || roundTimer <= 0)){
+      roundEnding = true;
       var winner = f1.hp === f2.hp ? 0 : (f1.hp > f2.hp ? 1 : 2);
       if(winner === 1) p1Wins++; else if(winner === 2) p2Wins++;
       sfx("ko");
@@ -1261,8 +1312,17 @@
       if(p1Wins >= 2 || p2Wins >= 2){
         state = "over";
         var wName = p1Wins >= 2 ? ("P1 (" + f1.def.name + ") ชนะศึกนี้!") : ("P2 (" + f2.def.name + ") ชนะศึกนี้!");
+        var coinMsg = "";
+        if(p1Wins >= 2 && gameMode === "1p"){
+          try{
+            var curC = parseInt(localStorage.getItem("ptcoins") || "0", 10) || 0;
+            localStorage.setItem("ptcoins", String(curC + 30));
+            if(window.parent && window.parent !== window) window.parent.postMessage({type:"coinsUpdated"}, window.location.origin);
+            coinMsg = " • รับ +30 🪙!";
+          }catch(e){}
+        }
         document.getElementById("winTitle").textContent = wName;
-        document.getElementById("winSub").textContent = "สกอร์ " + p1Wins + " - " + p2Wins + " • สู้กันมันส์มาก!";
+        document.getElementById("winSub").textContent = "สกอร์ " + p1Wins + " - " + p2Wins + " • สู้กันมันส์มาก!" + coinMsg;
         setTimeout(function(){ document.getElementById("endOverlay").style.display = "flex"; }, 950);
       }else{
         roundNum++;
@@ -1846,6 +1906,32 @@
     if(arenaImg.complete) cx.drawImage(arenaImg, 0, 0, W, H);
     else arenaImg.onload = function(){ if(state==="menu") cx.drawImage(arenaImg, 0, 0, W, H); };
   });
+
+  // === V9: Orientation Hint & Auto-Pause on Switch ===
+  function checkOrientHint(){
+    var oh = document.getElementById("orientHint");
+    if(!oh) return;
+    if(window.innerWidth < window.innerHeight && window.innerWidth < 600){
+      oh.style.display = "block";
+    } else {
+      oh.style.display = "none";
+    }
+  }
+  checkOrientHint();
+  window.addEventListener("resize", checkOrientHint);
+  document.addEventListener("visibilitychange", function(){
+    if(document.hidden && typeof paused !== "undefined" && typeof state !== "undefined" && state === "fight"){
+      paused = true;
+    }
+  });
+  window.addEventListener("message", function(e){
+    if(window.parent && e.source !== window.parent) return;
+    if(e.origin !== window.location.origin) return;
+    if(e.data && e.data.type === "pauseGame" && typeof paused !== "undefined" && typeof state !== "undefined" && state === "fight"){
+      paused = true;
+    }
+  });
+
 })();
 </script>
 </body>

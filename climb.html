@@ -2,8 +2,9 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self';">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>peacetarpink ปีนฟ้า 10 ด่าน</title>
+<title>ปีนฟ้าไปหาต้าร์ 10 ด่าน</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap">
 <style>
 :root{
@@ -360,6 +361,8 @@ button:focus-visible{outline:3px solid var(--wh);outline-offset:2px}
 .end-row b{color:var(--gd);font-weight:600}
 #msgToast{font-size:11.5px;color:var(--gd);min-height:16px}
 #end{display:none}
+
+  #app{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 </style>
 </head>
 <body>
@@ -367,9 +370,10 @@ button:focus-visible{outline:3px solid var(--wh);outline-offset:2px}
   <div id="hud">
     <span class="stat">สูง <b id="h">0</b> ม.</span>
     <span class="stat">สูงสุด <b id="b">0</b> ม.</span>
+    <span class="stat">⏱️ <b id="runTm">0:00</b></span>
     <span class="stat coin">🪙 <b id="hc">0</b></span>
     <div class="hud-btns">
-      <button class="pill-btn" id="autoBtn" type="button">🔫 ออโต้: เปิด</button>
+      <button class="pill-btn" id="pauseBtn" type="button" aria-label="หยุดเกมชั่วคราว">⏸️</button>
       <button class="pill-btn" id="muteBtn" type="button" aria-label="เปิดหรือปิดเสียง">🔊</button>
     </div>
   </div>
@@ -385,6 +389,17 @@ button:focus-visible{outline:3px solid var(--wh);outline-offset:2px}
   </div>
   <div id="wrap">
     <canvas id="cv" width="460" height="640" aria-label="เกม Peacetar Pink ปีนฟ้า 10 ด่าน"></canvas>
+
+    
+    <div class="ov" id="pauseOv" style="display:none;z-index:85;background:rgba(8,6,14,.92)">
+      <div style="font-size:44px">⏸️</div>
+      <h2 style="margin:6px 0;color:#ffd166">พักเกมชั่วคราว</h2>
+      <p style="margin:0 0 14px;font-size:13px;color:#d6cde8">ความคืบหน้าและเหรียญในรอบนี้ยังอยู่ครบ</p>
+      <div class="btn-row" style="width:100%;max-width:280px;flex-direction:column;gap:8px">
+        <button class="btn-primary" id="resumeBtn" type="button">▶ เล่นต่อ</button>
+        <button class="btn-secondary" id="pauseHomeBtn" type="button" style="border-color:var(--pk);color:var(--pk2)">🏠 กลับหน้าหลักแอป</button>
+      </div>
+    </div>
 
     <div class="ov" id="splash">
       <img class="sp-logo" src="data:image/webp;base64,UklGRnAFAABXRUJQVlA4IGQFAABQHQCdASqWAJYAPp1MoUulpCMhpTUJuLATiWdu4XHXB7gRu3r+0dIL6UPtvzXCbtX/5nvK+0JxZ/s+MXtoeNMoAfnTz6/+f/P+fH6p9gn9a/+f2AP3OIKm5Cn2Og5b8Z4l9pc+vzgx39zJNMUYipM0vFqSsDKEo6KO1K65ByINR5Z/2tHN9gRkVI2WAcV6B1tSuBMalUO84yMd+GlK9ffrPIU+L9LsFiLJXfKkTOL2BdEJbf6KaiJPT7NOgkgdfzixySE1D17NzY1vtzR912PagDWvRqk7aX8fYIrFhBNSF8VdtL4EoRTu52cuNDWBtux029AA/v765A/ZZ3/psgZCZfkObcjKScWlmvE6oPvRGw5ZZcfB+Ir7nxxcFSEneUOzMiUMXui70nPdnEhNTLO/5Klc0cVqjLqGN+ff7oPneKDBB3Kg0WifXc9pmuFYPggRHBSCo2W4Hm0DiJU80pqK+BH57/t9pEPtuit+ZOXYWav2ED4KkFAcfKtPaIgC09UTw1hbB8kJ+G/usZ0++YHDqy5pF3I0vgMjRH1+In7v5PHZBei0lJBKHZUE90lcRJ63FAKq/SOKi8apugMadAyAOwtm96MRnoiGS+v7Pd4tl5xJO4sxrE8X3YP/D4mhu+Fnoz7Z/ykrfIWEv4z94ezITl+zWwFfOWnhZfcmiyFvqucuqxaX+E5IDRyUa/d8NNMSfXDhrKJ8insE6PnYMUqpLnNzAV4WN1Fiaa2I9btuIJ/Wz0ZoX2RbKd8xOYoJ7AC8hRNJ5FXYPOHGLn/WIY7FxCUnlrxqS6Ng0oOSQpvFHF+9g2eDW0AAHsmYnYKzz56TFtj6iZGbZgTseAZpMLTEiIKNLsaOm8aJ7DW4sqw6ab9XuJcim7aP24cOCzR7M301pbbeyhVtuhpr/RllaG5x20CiBJMhwUN7AwRACsTAblam6oErBTTE8O34xxXNrNBuDIMfVwU7HIk0cC3nJpqjZvmfk9f5ThDEmZt+n+ZfgbmnupgWbl+ldmQzZ8x672kTt5eBFttY1GTV1Apm+IrrAbrxbaCijy3EmuOvJKnxlR0rbdb51/LgJoufONuqoGl0k4Ezf9FJ8trDnf8fciW144pu/274Cmwj+aP832UTP6j4yQe/+RSXT4j4nzXZeBXeeJs419KVk8shPIncY55dGm7C4oDCXPzq9/L8G+jDRvO7D6YfzbZmR8DSEgo4qbhihfvXreT7DFkboYdooshsNecEitKabf+iL02PYOfqz+98X/mRJ9XiIaO9cxKAP6aBXDnbNld704s+vv46QhVteVNiJJ4i3l97w3k6/Y5kWINASrM4GjVH8/SLKheh+70sP4Lu++2KM5KvLsjZhJuoBOGar2VIE/FPa3b/l+Lq1pe74NbBut/31Wawwce5X+il0bvtW+n/p3WdAYmbs+O9ElOuklngmU5ZV/QPktuIZ9KrxjMsmQU17mjGoy6MaEPX7uksMisTrS2LEBj9TrEV1fe6BoLOdWYg9aQ4n/y+NgAjFrBFaEmAqvVfROAunif7lvjNlKyaFGmocvCuirMErFOSQd9aM2QgwXpVHuQ5TwqgouNSVM6qcrD7TpzQAkW23R3wX5nHBHXV36UOafpDeMVEB0ByFkaqJHusFNp+ZE8zwhyECh3UQaX8PrgYxbo3YnwiacgRFRzb9fheunS5NRkmDu5lsomjip2V/9RT7WwSS+bwoXIRB8vSEpuUh/blvQO4mBMz6fgmsuVmOk82aJWc1zmi437buuiaL3I7hgoFCAm91AAzt5/lfXlPXMCR82qHcuBZgt47OZqDZQoYfVevI3cpTNSsIVV6bKyOXELgAAA=" alt="Peacetar Pink Logo">
@@ -431,6 +446,7 @@ button:focus-visible{outline:3px solid var(--wh);outline-offset:2px}
       <div class="btn-row" style="width:100%;gap:7px">
         <button class="btn-secondary" id="openCharSelectBtn" type="button" style="border-color:var(--cy);color:var(--cy)">🦸 ตัวละคร</button>
         <button class="btn-secondary" id="openShopMenu" type="button" style="border-color:var(--gd);color:var(--gd)">🛍️ ร้านค้า</button>
+        <button class="btn-secondary" id="checkinBtn" type="button" style="border-color:#a7f3d0;color:#a7f3d0">🎁 เช็คอินรายวัน</button>
         <button class="btn-secondary" id="openDressMenu" type="button" style="border-color:var(--pk);color:var(--pk2)">👗 แต่งตัว</button>
         <button class="btn-secondary" id="openQuestMenu" type="button">📜 ภารกิจ</button>
         <button class="btn-secondary" id="openFightMenu" type="button" style="border-color:#ff5c7c;color:#ff8fa3">🥊 ต่อสู้</button>
@@ -756,7 +772,7 @@ button:focus-visible{outline:3px solid var(--wh);outline-offset:2px}
   var cx = cv.getContext("2d");
   var W = 460, H = 640; // Bigger, wider map!
   var PK = "#F06DA8", WH = "#F4F2EE", GD = "#FFD166", CY = "#64DFDF", HP_COL = "#ff5c7c";
-  var STAGE_SPANS = [2000, 1900, 1800, 1700, 1600, 1500, 1400, 1300, 1200, 1100];
+  var STAGE_SPANS = [1200, 1150, 1100, 1050, 1000, 950, 900, 850, 800, 750];
   var STAGE_STARTS = [], STAGE_ENDS = [];
   (function(){
     var acc = 0;
@@ -857,7 +873,7 @@ button:focus-visible{outline:3px solid var(--wh);outline-offset:2px}
   // Persistent save
   var best = 0, totalCoins = 0;
   var unlocked = {butterfly:true, monkey:false, cat:false, orange_cat:false, dog:false, naga:false, dragon:false, elephant:false, tiger:false, snake:false, fish:false, chicken:false, phone:false, fridge:false, tv:false, ramayana:false, tosakanth:false, kinnaree:false, krasue:false, krahang:false, sun:false, moon:false};
-  var selectedChar = "butterfly", muted = false, autoFire = true;
+  var selectedChar = "butterfly", muted = false;
   var ownedHoodie = false, equipHoodie = false;
   var OUTFITS = [
     {id:"hoodie",      name:"เสื้อฮู้ด พีสต้าพิ้ง",       icon:"🧥", cost:50,  desc:"ชุดสตรีทเอกลักษณ์ของแบรนด์"},
@@ -989,6 +1005,8 @@ button:focus-visible{outline:3px solid var(--wh);outline-offset:2px}
         quests.height = +qs.height || 0;
         quests.ultis = +qs.ultis || 0;
         quests.claimed = (qs.claimed && typeof qs.claimed === "object") ? qs.claimed : {};
+        var todayStr = new Date().toISOString().slice(0,10);
+        if(localStorage.getItem("ptquestday") !== todayStr){ quests.kills = 0; quests.height = 0; quests.ultis = 0; quests.claimed = {}; localStorage.setItem("ptquestday", todayStr); }
       }
     }catch(e){}
   }
@@ -1248,7 +1266,7 @@ button:focus-visible{outline:3px solid var(--wh);outline-offset:2px}
   }
 
   function fireBullets(now){
-    var rate = (now < rapidFireT ? 110 : (selectedChar==="dog"?220:320));
+    var rate = (now < rapidFireT ? 110 : (selectedChar==="dog"?200:250));
     if(now - lastShotT < rate) return;
     lastShotT = now;
     var dmg = 1 + weaponLv + (equippedOutfit==="wizard"||equippedOutfit==="gold_armor"?1:0);
@@ -1269,6 +1287,16 @@ button:focus-visible{outline:3px solid var(--wh);outline-offset:2px}
     }
     shootSound();
   }
+  var firing = false;
+  (function(){
+    var fb = document.getElementById("fireBtn");
+    fb.style.touchAction = "none"; fb.style.userSelect = "none"; fb.style.webkitUserSelect = "none";
+    fb.addEventListener("pointerdown", function(e){ e.preventDefault(); firing = true; try{ fb.setPointerCapture(e.pointerId); }catch(er){} if(mode === "climb") fireBullets(performance.now()); });
+    ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){ fb.addEventListener(ev, function(){ firing = false; }); });
+    window.addEventListener("pointerup", function(){ firing = false; });
+    window.addEventListener("blur", function(){ firing = false; });
+    fb.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+  })();
   document.getElementById("fireBtn").addEventListener("click", function(){
     initAudio(); fireBullets(performance.now());
   });
@@ -1569,7 +1597,6 @@ button:focus-visible{outline:3px solid var(--wh);outline-offset:2px}
     document.getElementById("hc").textContent = totalCoins;
     document.getElementById("b").textContent = best;
     document.getElementById("muteBtn").textContent = muted ? "🔇" : "🔊";
-    document.getElementById("autoBtn").textContent = "🔫 ออโต้: " + (autoFire ? "เปิด" : "ปิด");
 
     var loadBtn = document.getElementById("loadRunBtn");
     if(savedRun){
@@ -2064,7 +2091,7 @@ button:focus-visible{outline:3px solid var(--wh);outline-offset:2px}
   });
   document.getElementById("openFightMenu").addEventListener("click", function(){
     if(window.parent !== window && window.location.pathname.indexOf("games/climb.html") !== -1){
-      try{ window.parent.postMessage({type:"switchGame", game:"fighter"}, "*"); }catch(e){}
+      try{ window.parent.postMessage({type:"switchGame", game:"fighter"}, window.location.origin); }catch(e){}
     }
     startFightArena();
   });
@@ -2242,10 +2269,6 @@ button:focus-visible{outline:3px solid var(--wh);outline-offset:2px}
     muted = !muted; saveState();
     document.getElementById("muteBtn").textContent = muted ? "🔇" : "🔊";
   });
-  document.getElementById("autoBtn").addEventListener("click", function(){
-    autoFire = !autoFire;
-    document.getElementById("autoBtn").textContent = "🔫 ออโต้: " + (autoFire ? "เปิด" : "ปิด");
-  });
 
   // Platforms, Coins, Enemies
   function gap(){
@@ -2362,7 +2385,7 @@ button:focus-visible{outline:3px solid var(--wh);outline-offset:2px}
     document.getElementById("start").style.display = "none";
     document.getElementById("end").style.display = "none";
 
-    P = [makePlatform(W/2, H - 56, 1.35)];
+    P = [makePlatform(W/2, H - 56, 1.35, true)];
     P[0].mv = false; P[0].sp = 0;
     coins = []; enemies = []; bullets = []; pops = []; trail = []; props = []; landingPad = null;
 
@@ -2387,10 +2410,12 @@ button:focus-visible{outline:3px solid var(--wh);outline-offset:2px}
 
     bx = W/2; by = H - 118; bvy = -720; facing = 1;
     landN = 0; prevStage = curStage; bgFade = 1; stageBoss = null; bossDefeatedThisStage = false; portalDoneThisStage = false; goalReached = false;
+    items = []; nextItemH = 400; nextPortalH = 700; bossWarned = {}; bossDefeatedStages = {}; bossShots = []; activeBoss = null; bossSpawnedStage = -1; window._gatePassedStage = 0; hubNpcTalked = {}; godWishClaimed = false; miniClosing = false;
     ultiTimer = 0; shield = false; magnetTimer = 0; doubleCoinT = 0; rapidFireT = 0; fireFlameT = 0;
     invulnT = 0; hurtReactionT = 0; shakeT = 0; enemySpawnY = -160; propSpawnY = -110; bubbleTrapT = 0; lastShotT = 0; wingTimer = 0; freezeT = 0; phaseT = 0; bubbleArmorT = 0; omniFireT = 0; giantT = 0; lowGravT = 0; lifestealT = 0; lastAutoSaveM = Math.floor(height/10); comboCount = 0; airJumps = 1; glideActive = false; activeEvent = ""; eventEndT = 0; nextEventT = performance.now() + 14000; stageBoss = null; bossDefeatedStages = {};
     tx = null; keys = {l:0, r:0};
     applyStageBuffs();
+    showStageIntro(curStage);
     toast = "ด่าน " + (curStage + 1) + ": " + STAGES[curStage].name;
     toastT = performance.now() + 1800;
     fill();
@@ -2421,17 +2446,19 @@ button:focus-visible{outline:3px solid var(--wh);outline-offset:2px}
 
   function resumeFromHub(){
     initAudio();
+    showStageIntro(curStage);
     mode = "climb";
     shopModal.style.display = "none";
     document.getElementById("hud").style.display = "flex";
     document.getElementById("barsRow").style.display = "grid";
     document.getElementById("actionBar").style.display = "flex";
     document.getElementById("hubControls").style.display = "none";
-    P = [makePlatform(W/2, H - 56, 1.35)];
+    P = [makePlatform(W/2, H - 56, 1.35, true)];
     P[0].mv = false; P[0].sp = 0;
     coins = []; enemies = []; bullets = []; pops = []; trail = []; props = []; landingPad = null;
     bx = W/2; by = H - 118; bvy = -720;
     enemySpawnY = -120; activeBoss = null; propSpawnY = -100; bubbleTrapT = 0;
+    stageBoss = null; bossShots = []; items = []; firing = false; tx = null; keys = {l:0, r:0}; invulnT = performance.now() + 2500; shakeT = 0; goalReached = false;
     prevStage = curStage; bgFade = 1;
     applyStageBuffs();
     fill();
@@ -2452,72 +2479,6 @@ button:focus-visible{outline:3px solid var(--wh);outline-offset:2px}
     document.getElementById("hubControls").style.display = "none";
     updateUltiUI();
     var m = Math.floor(height / 10);
-    var stStart = STAGE_STARTS[curStage], stSpan = STAGE_SPANS[curStage];
-    if(!portalDoneThisStage && (m - stStart) >= stSpan * 0.78){
-      portalDoneThisStage = true;
-      triggerPortalMiniGame();
-      return;
-    }
-    if(!stageBoss && !bossDefeatedThisStage && (m - stStart) >= stSpan * 0.85){
-      stageBoss = { x:W/2, y:105, hp: 18 + curStage * 12, maxHp: 18 + curStage * 12, dir:1, shotT: now + 1200 };
-      toast = "👹 บอสด่าน " + (curStage+1) + " ปรากฏตัว! ยิงให้ร่วง!"; toastT = now + 2400;
-    }
-    if(stageBoss){
-      stageBoss.x += stageBoss.dir * (75 + curStage * 10) * dt;
-      if(stageBoss.x < 55 || stageBoss.x > W - 55) stageBoss.dir *= -1;
-      if(now > stageBoss.shotT){
-        stageBoss.shotT = now + Math.max(700, 1500 - curStage * 75);
-        props.push({type:"meteor", x:stageBoss.x, y:stageBoss.y+25, vx:(bx-stageBoss.x)*0.45, vy:145, phase:0, hp:1});
-      }
-      for(var bbi=bullets.length-1; bbi>=0; bbi--){
-        var bbl = bullets[bbi];
-        if(Math.hypot(bbl.x - stageBoss.x, bbl.y - stageBoss.y) < 42){
-          var cLvB = charLevels[selectedChar] || 1;
-          var lvBonus = 1 + (cLvB - 1) * 0.35;
-          var lvPenalty = (curStage >= 2 && cLvB < curStage) ? 0.45 : 1.0;
-          stageBoss.hp -= Math.max(0.5, bbl.dmg * lvBonus * lvPenalty); bullets.splice(bbi, 1);
-          if(stageBoss.hp <= 0){
-            totalCoins += 50; runCoins += 50;
-            charXp[selectedChar] = (charXp[selectedChar]||0) + 40;
-            saveState(); document.getElementById("hc").textContent = totalCoins;
-            pops.push({x:stageBoss.x, y:stageBoss.y, txt:"🏆 ปราบบอส! +50🪙 +40XP", t:now, col:GD});
-            fanfareSound(); stageBoss = null; bossDefeatedThisStage = true; break;
-          }
-        }
-      }
-    }
-    if(!activeBoss && bossSpawnedStage < curStage && m >= STAGE_ENDS[curStage] - 180){
-      bossSpawnedStage = curStage;
-      var bi = curStage <= 2 ? 0 : (curStage <= 4 ? 1 : (curStage <= 7 ? 2 : 3));
-      var bDef = BOSS_DEFS[bi];
-      activeBoss = {bi:bi, name:bDef.name, x:W/2, y:74, dir:1, hp:bDef.hp + curStage*4, maxHp:bDef.hp + curStage*4, shotCd:now+1400};
-      toast = "⚠️ " + bDef.name + " ปรากฏตัว!"; toastT = now + 2400; hitSound();
-    }
-    if(activeBoss){
-      activeBoss.x += activeBoss.dir * (95 + curStage*8) * dt;
-      if(activeBoss.x < 56 || activeBoss.x > W - 56) activeBoss.dir *= -1;
-      if(now > activeBoss.shotCd){
-        activeBoss.shotCd = now + Math.max(700, 1450 - curStage*65);
-        props.push({type:"meteor", x:activeBoss.x, y:activeBoss.y+36, vx:(bx-activeBoss.x)*0.45, vy:160, phase:0, hp:1});
-      }
-      for(var bbi = bullets.length - 1; bbi >= 0; bbi--){
-        var bl2 = bullets[bbi];
-        if(Math.hypot(bl2.x - activeBoss.x, bl2.y - activeBoss.y) < 48){
-          activeBoss.hp -= bl2.dmg;
-          bullets.splice(bbi, 1);
-          pops.push({x:activeBoss.x+(Math.random()-.5)*30, y:activeBoss.y, txt:"-"+bl2.dmg, t:now, col:"#ff8fa3"});
-          if(activeBoss.hp <= 0){
-            totalCoins += 50; runCoins += 50; hp = Math.min(maxHp, hp + 25); saveState();
-            updateHpUI(); document.getElementById("hc").textContent = totalCoins;
-            fanfareSound();
-            toast = "🏆 ปราบ " + activeBoss.name + "! รับ +50 🪙 & ฮีล +25 ❤️";
-            toastT = now + 2600;
-            activeBoss = null;
-            break;
-          }
-        }
-      }
-    }
     if(m > best) best = m;
     var bonus = Math.floor(m / 25) + (won ? 250 : 0);
     totalCoins += bonus;
@@ -2642,6 +2603,7 @@ button:focus-visible{outline:3px solid var(--wh);outline-offset:2px}
       }
     }
     cx.save(); cx.translate(x, y);
+    var sq = Math.max(-0.16, Math.min(0.24, -vy * 0.00022)); cx.scale(1 - sq * 0.55, 1 + sq);
     // 2.5D ground/depth drop shadow
     cx.save();
     var shScale = Math.max(0.55, Math.min(1.05, 1 - Math.abs(vy) * 0.00035));
@@ -2998,9 +2960,6 @@ else if(equippedOutfit === "casual"){
         bullets.push({x:bx, y:by, vx:Math.cos(ang)*520, vy:Math.sin(ang)*520, dmg:2, col:GD});
       }
     }
-    if(autoFire && (enemies.length > 0 || props.some(function(pr){return pr.type==="meteor"||pr.type==="bubble";}) || now < rapidFireT || now < fireFlameT)){
-      fireBullets(now);
-    }
 
     if(ultiTimer > 0){
       bubbleTrapT = 0;
@@ -3088,7 +3047,7 @@ else if(equippedOutfit === "casual"){
             var uGain = (equippedOutfit==="xmas_elf"?6:(equippedOutfit==="sailor"?5.5:5));
             if(ultiCharge < 100){ ultiCharge = Math.min(100, ultiCharge + uGain); updateUltiUI(); }
             if(p.kind === "boost"){
-              bvy = -1040;
+              bvy = -1250;
               pops.push({x:p.x, y:p.y-18, txt:"พุ่งลอย! ▲▲", t:now, col:CY});
               ultiSound();
             }else if(p.kind === "wing"){
@@ -3245,7 +3204,7 @@ else if(equippedOutfit === "casual"){
           }
         }else if(pr.type === "wind_gust" || pr.type === "spring"){
           props.splice(pi, 1);
-          bvy = -1060;
+          bvy = (pr.type === "spring") ? -1500 : -1060;
           pops.push({x:bx, y:by-24, txt:(pr.type==="spring"?"สปริงดีด! 🚀":"ลมส่ง! 💨"), t:now, col:CY});
           ultiSound();
         }else if(pr.type === "balloon"){
@@ -3325,6 +3284,9 @@ else if(equippedOutfit === "casual"){
         document.getElementById("hc").textContent = totalCoins;
         coinSound();
         pops.push({x:c.x, y:c.y, txt:"+"+val+" 🪙", t:now, col:GD});
+        burst(c.x,c.y,"#ffd166",9);
+        if(now-comboT<1600) comboN++; else comboN=1; comboT=now;
+        if(comboN%5===0){ runCoins+=2; totalCoins+=2; saveState(); pops.push({x:bx,y:by-34,txt:"🔥 COMBO x"+comboN+" +2🪙",t:now,col:"#ff8e3d"}); burst(bx,by,"#ff8e3d",16); }
         if(ultiTimer <= 0 && ultiCharge < 100){ ultiCharge = Math.min(100, ultiCharge + 12); updateUltiUI(); }
       }
     }
@@ -3339,6 +3301,7 @@ else if(equippedOutfit === "casual"){
       bullets.forEach(function(bl){bl.y += d});
       pops.forEach(function(pp){pp.y += d});
       trail.forEach(function(tr){tr.y += d});
+      items.forEach(function(it){it.y += d});
       if(landingPad) landingPad.y += d;
       height += d;
       P = P.filter(function(p){return p.y < H + 75});
@@ -3348,22 +3311,32 @@ else if(equippedOutfit === "casual"){
       fill();
     }
 
+    updateItems(now);
+    if(firing && mode === "climb") fireBullets(now);
     var m = Math.floor(height / 10);
+    if(!bossWarned[curStage] && m >= STAGE_ENDS[curStage] - 100){ bossWarned[curStage] = true; bannerTxt = "⚠️ เตรียมตัว! • บอสอยู่ข้างหน้าอีก 100 ม."; bannerT = now + 2200; }
     if(m > (quests.height || 0)){ quests.height = m; }
     if(m - lastAutoSaveM >= 100){
       lastAutoSaveM = m;
       saveRunCheckpoint(false);
     }
-    if(!goalReached && m >= STAGE_ENDS[9]){
+    if(!goalReached && m >= STAGE_ENDS[9] && bossDefeatedStages[10]){
       goalReached = true;
-      unlocked.tv = true; saveState();
+      try{
+        var clearSec = Math.max(1, Math.floor((performance.now() - runStartMs) / 1000));
+        var prevBestT = parseInt(localStorage.getItem("ptbesttime") || "0", 10) || 0;
+        if(!prevBestT || clearSec < prevBestT) localStorage.setItem("ptbesttime", String(clearSec));
+      }catch(e){}
+      unlocked.tv = true; totalCoins += 1000; runCoins += 1000; for(var ck in CHAR_DEFS){ unlocked[ck] = true; } saveState();
       enterHub(9);
+      toast = "🏆 ชนะพระเจ้าต้าจัง! +1000 🪙 ปลดล็อกตัวละครทั้งหมด!"; toastT = performance.now() + 5000; burst(W/2, H/2, "#ffd166", 60);
       document.getElementById("godModal").style.display = "flex";
       return;
     }
     var targetStage = curStage;
-    while(targetStage < 9 && m >= STAGE_ENDS[targetStage]) targetStage++;
-    if(targetStage > curStage){
+    while(targetStage < 10 && m >= STAGE_ENDS[targetStage]) targetStage++;
+    if(stageBoss && stageBoss.stage > targetStage) targetStage = stageBoss.stage;
+    if(targetStage > curStage && !(targetStage >= 10 && bossDefeatedStages[10])){
       if(!bossDefeatedStages[targetStage]){
         if(!stageBoss){
           var bMeta = {
@@ -3375,26 +3348,31 @@ else if(equippedOutfit === "casual"){
             6:{name:"👹 บอสยักษ์ทศกัณฐ์", ico:"👹", col:"#22c55e"},
             7:{name:"🛸 ยานแม่เอเลี่ยน", ico:"🛸", col:"#06b6d4"},
             8:{name:"☄️ บอสจอมมารอวกาศ", ico:"☄️", col:"#f97316"},
-            9:{name:"👑 บอสเทพเจ้าต้าจัง", ico:"👑", col:"#ffd166"}
+            9:{name:"👑 บอสเทพเจ้าต้าจัง", ico:"👑", col:"#ffd166"},
+            10:{name:"🌟 พระเจ้าต้าจัง (บอสสุดท้าย)", ico:"🌟", col:"#ff3d9a"}
           };
           var bm = bMeta[targetStage] || {name:"⚔️ บอสประจำด่าน "+targetStage, ico:"👹", col:"#ff4d6d"};
-          var bHp = 14 + targetStage * 4;
-          stageBoss = {stage:targetStage, name:bm.name, ico:bm.ico, col:bm.col, x:W/2, y:105, dir:1, hp:bHp, maxHp:bHp, nextShot:now+1500, hitT:0};
+          var bHp = targetStage >= 10 ? 140 : 14 + targetStage * 4;
+          stageBoss = {stage:targetStage, name:bm.name, ico:bm.ico, col:bm.col, x:W/2, y:105, dir:1, hp:bHp, maxHp:bHp, nextShot:now+1500, hitT:0, phase:1};
           bossShots = [];
-          toast = "⚠️ " + stageBoss.name + " เฝ้าประตู! ยิงให้แตก!"; toastT = now + 2600;
+          toast = "⚠️ " + stageBoss.name + " เฝ้าประตู! ยิงให้แตก!"; toastT = now + 2600; bannerTxt = "⚔️ BOSS FIGHT • " + stageBoss.name; bannerT = now + 2400;
         }
         // Keep boss alive & active until defeated + ensure safety bounce platforms below
         height = STAGE_ENDS[curStage] * 10 - 20;
-        var lowPlats = P.filter(function(p){ return p.y > H - 150 && !p.broken; });
-        if(lowPlats.length < 2){
-          var sp1 = makePlatform(80 + Math.random()*(W-160), H - 85, 1.15, true);
-          sp1.mv = false; sp1.sp = 0; P.push(sp1);
+        if(by > H - 78 && bvy > 0){ by = H - 78; bvy = -760; burst(bx, by + 30, "#ffffff", 4); }
+        var frac = stageBoss.hp / stageBoss.maxHp, ph = frac < 0.34 ? 3 : (frac < 0.67 ? 2 : 1);
+        if(ph > (stageBoss.phase || 1)){
+          stageBoss.phase = ph; bannerTxt = "⚠️ PHASE " + ph + " • บอสโกรธแล้ว!"; bannerT = now + 2200; shakeT = now + 450;
+          burst(stageBoss.x, stageBoss.y, "#ff4d6d", 34); hp = Math.min(maxHp, hp + 15); updateHpUI();
+          items.push({type:"shield", x:80 + Math.random()*(W-160), y:H - 140}); pops.push({x:bx, y:by-30, txt:"+15 ❤️ โล่โผล่มา!", t:now, col:GD}); fanfareSound();
         }
-        stageBoss.x += stageBoss.dir * (105 + targetStage * 10) * dt;
+        var spdMul = 1 + 0.25 * ((stageBoss.phase || 1) - 1);
+        stageBoss.x += stageBoss.dir * (105 + targetStage * 10) * spdMul * dt;
         if(stageBoss.x < 65 || stageBoss.x > W - 65) stageBoss.dir *= -1;
         if(now > stageBoss.nextShot){
           stageBoss.nextShot = now + Math.max(950, 1750 - targetStage * 80);
           bossShots.push({x:stageBoss.x, y:stageBoss.y + 34, vx:(bx - stageBoss.x)*0.35, vy:210 + targetStage*14, warnT:now + 380});
+          if(targetStage >= 10 || (stageBoss.phase || 1) >= 2){ var wt = now + 380; bossShots.push({x:stageBoss.x, y:stageBoss.y+34, vx:-95, vy:230, warnT:wt}); bossShots.push({x:stageBoss.x, y:stageBoss.y+34, vx:95, vy:230, warnT:wt}); if((stageBoss.phase || 1) >= 3) stageBoss.nextShot -= 300; }
         }
         for(var bsi = bossShots.length - 1; bsi >= 0; bsi--){
           var bs = bossShots[bsi];
@@ -3419,12 +3397,16 @@ else if(equippedOutfit === "casual"){
         for(var bi2=bullets.length-1; bi2>=0; bi2--){
           var bl2 = bullets[bi2];
           if(Math.hypot(bl2.x - stageBoss.x, bl2.y - stageBoss.y) < 48){
-            stageBoss.hp -= bl2.dmg;
-            stageBoss.hitT = now + 120;
+            var isCrit = (combo >= 5 || (typeof activeEvent !== "undefined" && activeEvent === "fever") || Math.random() < 0.22);
+            var dealt = isCrit ? bl2.dmg * 2 : bl2.dmg;
+            stageBoss.hp -= dealt;
+            stageBoss.hitT = now + 120; shakeT = now + (isCrit ? 240 : 170);
+            burst(stageBoss.x, stageBoss.y+10, isCrit ? "#fde047" : (stageBoss.col||"#ffd166"), isCrit ? 18 : 10);
             bullets.splice(bi2, 1);
-            pops.push({x:stageBoss.x, y:stageBoss.y+26, txt:"-"+bl2.dmg, t:now, col:GD});
+            pops.push({x:stageBoss.x, y:stageBoss.y+26, txt:(isCrit?"💥 CRIT -":"-")+dealt, t:now, col:isCrit?"#fde047":GD});
             if(stageBoss.hp <= 0){
               bossDefeatedStages[targetStage] = true;
+              if(targetStage >= 10) height = STAGE_ENDS[9] * 10;
               bossShots = [];
               totalCoins += 50; runCoins += 50;
               hp = Math.min(maxHp, hp + 20); updateHpUI(); saveState();
@@ -3436,6 +3418,7 @@ else if(equippedOutfit === "casual"){
         }
         if(stageBoss) return;
       }
+      if(targetStage >= 10) return;
       if(curStage >= 2 && (curStage % 2 === 0) && !window._gatePassedStage){
         window._gatePassedStage = curStage + 1;
         triggerPortalMiniGame(true);
@@ -3639,7 +3622,85 @@ else if(equippedOutfit === "casual"){
 
   // === 5 Portal Mini-Games (มินิเกมประตูมิติ 5 รูปแบบ แล้ววาร์ปกลับมาจุดเดิม!) ===
   var miniRaf = 0, miniTimerIv = 0;
+  var miniClosing = false;
+  var items = [], nextItemH = 600, bossWarned = {};
+  var STAGE_TIPS = ["วอร์มอัพ! เก็บเหรียญให้ติดคอมโบ","เมฆพายุมาแล้ว ระวังฟ้าผ่า","ไร้แรงโน้มถ่วง ยิงอุกกาบาตให้แตก","ดาวต่างดาวแปลกตา หลุมดำดูดอยู่","จักรวาลคู่ขนาน ทุกอย่างเร็วขึ้น","ใกล้สวรรค์แล้ว แสงเจิดจ้า","วิหารสวรรค์ ศัตรูแข็งแกร่ง","ด่านก่อนพระเจ้า ตั้งสติให้ดี","ถึงถิ่นพระเจ้าแล้ว อีกนิดเดียว!","ด่านสุดท้าย! พระเจ้าต้าจังรออยู่ ⚔️"];
+  function showStageIntro(idx){
+    var old=document.getElementById("stageIntro"); if(old) old.remove();
+    var d=document.createElement("div"); d.id="stageIntro";
+    d.style.cssText="position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:#fff;font-family:Prompt,sans-serif;pointer-events:none;opacity:0;transition:opacity .35s;background:linear-gradient(rgba(8,6,20,.55),rgba(8,6,20,.85)),url('"+STAGES[idx].src+"') center/cover";
+    d.innerHTML='<div style="font-size:14px;letter-spacing:4px;color:#ffd166;font-weight:800">STAGE '+(idx+1)+' / 10</div><div style="font-size:30px;font-weight:900;text-shadow:0 0 18px #f06da8;padding:0 16px">'+STAGES[idx].name+'</div><div style="font-size:14px;color:#e2d9f3;padding:0 24px">'+STAGE_TIPS[idx]+'</div><div style="font-size:13px;color:#ff8ec4;font-weight:700">⚠️ มีบอสรออยู่ปลายด่าน</div>';
+    document.body.appendChild(d);
+    requestAnimationFrame(function(){ d.style.opacity="1"; });
+    setTimeout(function(){ d.style.opacity="0"; setTimeout(function(){ d.remove(); },400); },2300);
+  }
+  var ITEM_ICO={magnet:"🧲",shield:"🛡️",rocket:"🚀",portal:"🌀"}; var nextPortalH = 900;
+  function updateItems(now){
+    if(height > nextItemH){ nextItemH = height + 700 + rnd(600); var ty=["magnet","shield","rocket"][rnd(3)]; items.push({type:ty,x:44+Math.random()*(W-88),y:-30}); }
+    if(!stageBoss && height > nextPortalH && by < H - 120){ nextPortalH = height + 1500 + rnd(1500); items.push({type:"portal", x:(Math.random()<.5 ? 18 : W-18), y:-30}); }
+    for(var i=items.length-1;i>=0;i--){
+      var it=items[i];
+      if(it.y>H+40){ items.splice(i,1); continue; }
+      if(Math.hypot(bx-it.x,by-it.y)<34){
+        items.splice(i,1); fanfareSound(); burst(it.x,it.y,"#64dfdf",18);
+        if(it.type==="portal"){
+          var endM = STAGE_ENDS[curStage], r0 = Math.random();
+          enemies = []; props = []; bossShots = []; enemySpawnY = -120; propSpawnY = -100;
+          if(r0 < 0.15){ height = Math.max(height, (endM - 4) * 10); toast = "🌀 ประตูมิติ! พาไปหน้าบอสเลย!"; }
+          else if(r0 < 0.40){ var bonus = 40 + rnd(40); totalCoins += bonus; runCoins += bonus; saveState(); height += 800; toast = "🌀 ห้องมหาสมบัติ! +" + bonus + " 🪙"; burst(bx, by, "#ffd166", 40); }
+          else { var jm = 120 + rnd(220); height = Math.min((endM - 30) * 10, height + jm * 10); toast = "🌀 ประตูมิติวาร์ป +" + jm + " ม.!"; }
+          burst(bx, by, "#a78bfa", 40); shakeT = now + 250; invulnT = now + 1500;
+        }
+        else if(it.type==="magnet"){ magnetTimer=8; toast="🧲 แม่เหล็กดูดเหรียญ 8 วิ!"; }
+        else if(it.type==="shield"){ shield=true; toast="🛡️ ได้โล่กันความเสียหาย!"; }
+        else { bvy=-1500; invulnT=now+2600; toast="🚀 จรวดพุ่ง! อมตะ 2.6 วิ"; burst(bx,by+20,"#ff8e3d",24); }
+        toastT=now+1800;
+      }
+    }
+  }
+  var sparks = [], comboN = 0, comboT = 0, bannerT = 0, bannerTxt = "";
+  function burst(x,y,col,n){ for(var i=0;i<n;i++){ var a=Math.random()*6.283, s=40+Math.random()*130; sparks.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-40,t:performance.now(),life:450+Math.random()*350,col:col}); } if(sparks.length>160) sparks.splice(0,sparks.length-160); }
+  var PXS=[40,130,225,315,420,85,370,190];
+  function drawParallax(now){
+    var spaceLike = curStage>=2 && curStage!==5 && curStage!==6;
+    cx.save();
+    for(var L=0;L<3;L++){
+      var sp=[0.05,0.12,0.26][L], n=[6,6,5][L];
+      for(var i=0;i<n;i++){
+        var x=PXS[(i+L*2)%8], y=((i*113+L*61+height*sp)%(H+120))-60;
+        if(spaceLike){
+          cx.globalAlpha=0.18+L*0.14; cx.fillStyle=L===0?"#9fb4ff":(L===1?"#ffd9f0":"#fff");
+          cx.beginPath(); cx.arc(x,y,1.5+L*1.3,0,6.283); cx.fill();
+          if(L===0 && i%3===0){ cx.globalAlpha=0.10; cx.fillStyle="#a78bfa"; cx.beginPath(); cx.arc(x,y,22,0,6.283); cx.fill(); }
+        }else{
+          cx.globalAlpha=0.10+L*0.08; cx.fillStyle="#fff";
+          var r=16+L*10; cx.beginPath(); cx.ellipse(x,y,r*1.6,r*.6,0,0,6.283); cx.ellipse(x-r*.7,y+3,r,r*.5,0,0,6.283); cx.ellipse(x+r*.8,y+4,r*1.1,r*.5,0,0,6.283); cx.fill();
+        }
+      }
+    }
+    if(curStage===0){ var my=H-70+height*0.3; if(my<H+60){ cx.globalAlpha=0.28; cx.fillStyle="#5b3b8c"; cx.beginPath(); cx.moveTo(-20,my+70); cx.lineTo(90,my-30); cx.lineTo(190,my+70); cx.lineTo(290,my-10); cx.lineTo(400,my+70); cx.lineTo(480,my-20); cx.lineTo(480,my+120); cx.lineTo(-20,my+120); cx.fill(); } }
+    cx.restore();
+  }
+  function drawFx(now){
+    cx.save();
+    sparks = sparks.filter(function(s){ return now-s.t<s.life; });
+    sparks.forEach(function(s){ var k=(now-s.t)/1000, a=1-(now-s.t)/s.life; cx.globalAlpha=Math.max(0,a); cx.fillStyle=s.col; cx.beginPath(); cx.arc(s.x+s.vx*k, s.y+s.vy*k+260*k*k, 2.6*a+0.6, 0, 6.283); cx.fill(); });
+    cx.globalAlpha=1;
+    items.forEach(function(it){ cx.font="28px sans-serif"; cx.textAlign="center"; cx.shadowColor="#64dfdf"; cx.shadowBlur=14; cx.fillText(ITEM_ICO[it.type], it.x, it.y+Math.sin(now/200+it.x)*4+9); cx.shadowBlur=0; });
+    if(comboN>=3 && now-comboT<1600){ cx.textAlign="right"; cx.font="800 15px Prompt,sans-serif"; cx.fillStyle="#ffd166"; cx.strokeStyle="rgba(0,0,0,.6)"; cx.lineWidth=3; var tx2="COMBO x"+comboN; cx.strokeText(tx2,W-12,118); cx.fillText(tx2,W-12,118); }
+    if(now<bannerT){
+      var p=1-(bannerT-now)/2200, al=p<.15?p/.15:(p>.75?(1-p)/.25:1);
+      cx.globalAlpha=Math.max(0,al)*.55; cx.strokeStyle="#fff"; cx.lineWidth=2;
+      for(var i=0;i<16;i++){ var lx=(i*29+7)%W, ly=((now*0.9+i*83)%(H+120))-60; cx.beginPath(); cx.moveTo(lx,ly); cx.lineTo(lx,ly+46); cx.stroke(); }
+      cx.globalAlpha=Math.max(0,al); cx.textAlign="center"; cx.fillStyle="rgba(8,6,14,.7)"; rr(30,H/2-52,W-60,92,18); cx.fill();
+      cx.fillStyle="#ffd166"; cx.font="900 26px Prompt,sans-serif"; cx.fillText(bannerTxt.split("•")[0],W/2,H/2-12);
+      cx.fillStyle="#fff"; cx.font="700 16px Prompt,sans-serif"; cx.fillText(bannerTxt.split("•")[1]||"",W/2,H/2+22);
+    }
+    cx.restore();
+  }
   function finishMiniGame(won, rewardCoins, msg){
+    if(miniClosing) return;
+    miniClosing = true;
     cancelAnimationFrame(miniRaf);
     clearInterval(miniTimerIv);
     if(rewardCoins > 0){
@@ -3648,6 +3709,7 @@ else if(equippedOutfit === "casual"){
     }
     document.getElementById("miniMsg").textContent = msg;
     setTimeout(function(){
+      miniClosing = false;
       document.getElementById("miniModal").style.display = "none";
       if(hp <= 0){ hp = 10; charXp[selectedChar] = Math.max(0, (charXp[selectedChar]||0) - 10); saveState(); updateHpUI(); }
       mode = "climb";
@@ -3662,6 +3724,7 @@ else if(equippedOutfit === "casual"){
     }, 950);
   }
   function skipMiniGame(){
+    if(miniClosing || mode !== "mini") return;
     cancelAnimationFrame(miniRaf);
     clearInterval(miniTimerIv);
     var skipDmg = Math.min(8, Math.max(0, hp - 1));
@@ -3682,6 +3745,7 @@ else if(equippedOutfit === "casual"){
   document.getElementById("miniSkipBtn").onclick = skipMiniGame;
 
   function triggerPortalMiniGame(isGate){
+    miniClosing = false;
     mode = "mini";
     cancelAnimationFrame(raf);
     cancelAnimationFrame(miniRaf);
@@ -3726,7 +3790,6 @@ else if(equippedOutfit === "casual"){
         var now = performance.now();
         for(var i=logos.length-1;i>=0;i--){
           var lg = logos[i]; lg.y += lg.vy;
-          drawLogo(i, lg.x, lg.y, 0.52);
           mcx.save(); mcx.fillStyle="#f06da8"; mcx.beginPath(); mcx.arc(lg.x,lg.y,13,0,6.283); mcx.fill(); mcx.fillStyle="#fff"; mcx.font="12px sans-serif"; mcx.textAlign="center"; mcx.fillText("★",lg.x,lg.y+4); mcx.restore();
           if(now > hitCd && Math.hypot(lg.x - px, lg.y - 216) < 24){
             hitCd = now + 700; hp = Math.max(0, hp - 10); updateHpUI(); hitSound();
@@ -3755,29 +3818,6 @@ else if(equippedOutfit === "casual"){
         if(pr === "key"){ b.textContent="🗝️"; fanfareSound(); finishMiniGame(true, 15, "🗝️ เจอกุญแจแล้ว! +15 🪙 กลับจุดเดิม!"); }
         else if(pr === "coin"){ b.textContent="🪙"; coinSound(); totalCoins+=20; saveState(); document.getElementById("miniMsg").textContent="ได้โบนัส +20 🪙! ลองเปิดกล่องอื่นหากุญแจ"; }
         else{ b.textContent="💣"; hitSound(); hp=Math.max(0,hp-15); updateHpUI(); document.getElementById("miniMsg").textContent="💥 ระเบิด -15 HP! (เหลือ "+Math.ceil(hp)+")"; if(hp<=0) finishMiniGame(false,0,"เลือดหมด!"); }
-      };
-    }else if(pick === 2){
-      // Mini-Game 3: Drowning Mash! Tap repeatedly to swim up!
-      mTitle.textContent = "🌊 มินิเกม 3: จมน้ำ! กดย้ำเพื่อโผล่ขึ้น!";
-      var depth = 80, tLeft = 9;
-      mTimer.textContent = "⏱️ 9s";
-      mBody.innerHTML = '<div style="width:100%;background:#0f172a;border-radius:12px;padding:12px;border:2px solid #38bdf8;text-align:center">'
-        + '<div id="swimTxt" style="font-size:14px;font-weight:700;color:#7dd3fc">ความลึก: 80% — กดย้ำรัวๆ!</div>'
-        + '<div style="width:100%;height:14px;background:#1e293b;border-radius:99px;margin:8px 0;overflow:hidden"><div id="swimBar" style="height:100%;width:80%;background:#38bdf8;transition:width .08s"></div></div>'
-        + '<button type="button" id="swimBtn" class="btn-primary" style="width:100%;padding:14px;font-size:16px">💦 กดย้ำว่ายขึ้นผิวน้ำ!</button></div>';
-      miniTimerIv = setInterval(function(){
-        tLeft--; depth = Math.min(100, depth + 5);
-        mTimer.textContent = "⏱️ " + tLeft + "s";
-        document.getElementById("swimBar").style.width = depth + "%";
-        document.getElementById("swimTxt").textContent = "ความลึก: " + depth + "%";
-        if(tLeft <= 0){ hp = Math.max(0, hp - 20); updateHpUI(); hitSound(); finishMiniGame(false, 0, "💦 สำลักน้ำ -20 HP! ดีดกลับจุดเดิม"); }
-      }, 1000);
-      document.getElementById("swimBtn").onclick = function(){
-        depth = Math.max(0, depth - 8);
-        pluck(440 + (100-depth)*4, .18);
-        document.getElementById("swimBar").style.width = depth + "%";
-        document.getElementById("swimTxt").textContent = "ความลึก: " + depth + "%";
-        if(depth <= 0){ fanfareSound(); finishMiniGame(true, 15, "🌬️ โผล่พ้นน้ำสำเร็จ! +15 🪙 กลับจุดเดิม!"); }
       };
     }else if(pick === 3){
       // Mini-Game 4: Peacetar Pink Quiz!
@@ -3920,6 +3960,7 @@ else if(equippedOutfit === "casual"){
       if(now < shakeT) cx.translate((Math.random()-.5)*11, (Math.random()-.5)*11);
       if(bgFade < 1) drawStageBg(prevStage, 1);
       drawStageBg(curStage, bgFade);
+      drawParallax(now);
 
       stars.forEach(function(st){
         var sy = (st.y + height * 0.15 + now * 0.015) % H;
@@ -4037,6 +4078,7 @@ else if(equippedOutfit === "casual"){
         cx.restore();
       }
       if(stageBoss){
+        cx.save(); var fg = cx.createLinearGradient(0, H-44, 0, H); fg.addColorStop(0, "rgba(240,109,168,.55)"); fg.addColorStop(1, "rgba(40,10,60,.92)"); cx.fillStyle = fg; cx.fillRect(0, H-44, W, 44); cx.fillStyle = "#ffd166"; cx.fillRect(0, H-44, W, 3); cx.restore();
         bossShots.forEach(function(bs){
           cx.save(); cx.translate(bs.x, bs.y);
           if(now < bs.warnT){
@@ -4096,6 +4138,7 @@ else if(equippedOutfit === "casual"){
         cx.fillText(pp.txt, pp.x, pp.y - pProg * 28); cx.restore();
       });
 
+      drawFx(now);
       if(now < toastT){
         cx.save(); cx.textAlign = "center"; cx.fillStyle = "rgba(8,6,14,.76)";
         rr(26, 46, W - 52, 38, 12); cx.fill();
@@ -4192,6 +4235,95 @@ else if(equippedOutfit === "casual"){
     updateUltiUI();
     drawStageBg(0, 1);
   });
+
+  // === DEEP UPGRADE: Daily Check-in 7 Days & Speedrun Timer ===
+  var runStartMs = performance.now();
+  var STREAK_REWARDS = [15, 25, 40, 60, 80, 100, 200];
+  function todayKey(){
+    var d = new Date();
+    return d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate();
+  }
+  function updateCheckinBtn(){
+    var b = document.getElementById("checkinBtn");
+    if(!b) return;
+    var lastD = ""; var dayIdx = 0;
+    try{ lastD = localStorage.getItem("ptstreak") || ""; dayIdx = parseInt(localStorage.getItem("ptstreakday") || "0", 10) || 0; }catch(e){}
+    if(lastD === todayKey()){
+      b.textContent = "✅ เช็คอินแล้ว (" + Math.min(7, dayIdx) + "/7)";
+      b.style.opacity = "0.75";
+    } else {
+      var nextRw = STREAK_REWARDS[dayIdx % 7];
+      b.textContent = "🎁 เช็คอินวันที่ " + ((dayIdx % 7) + 1) + " (+" + nextRw + "🪙)";
+      b.style.opacity = "1";
+    }
+  }
+  var chkBtn = document.getElementById("checkinBtn");
+  if(chkBtn){
+    chkBtn.addEventListener("click", function(){
+      var lastD = ""; var dayIdx = 0;
+      try{ lastD = localStorage.getItem("ptstreak") || ""; dayIdx = parseInt(localStorage.getItem("ptstreakday") || "0", 10) || 0; }catch(e){}
+      var toast = document.getElementById("msgToast");
+      if(lastD === todayKey()){
+        if(toast){ toast.textContent = "วันนี้รับโบนัสเช็คอินไปแล้ว กลับมาใหม่พรุ่งนี้นะ!"; toast.style.display = "block"; }
+        return;
+      }
+      var rw = STREAK_REWARDS[dayIdx % 7];
+      totalCoins += rw;
+      var newDay = (dayIdx % 7) + 1;
+      try{
+        localStorage.setItem("ptcoins", String(totalCoins));
+        localStorage.setItem("ptstreak", todayKey());
+        localStorage.setItem("ptstreakday", String(newDay));
+        if(window.parent && window.parent !== window) window.parent.postMessage({type:"coinsUpdated"}, window.location.origin);
+      }catch(e){}
+      var hc = document.getElementById("hc"); if(hc) hc.textContent = totalCoins;
+      if(typeof fanfareSound === "function") try{ fanfareSound(); }catch(e){}
+      if(toast){ toast.textContent = "🎁 เช็คอินวันที่ " + newDay + "/7 สำเร็จ! รับ +" + rw + " 🪙"; toast.style.display = "block"; }
+      updateCheckinBtn();
+    });
+    updateCheckinBtn();
+  }
+  var goBtnEl = document.getElementById("go");
+  if(goBtnEl){ goBtnEl.addEventListener("click", function(){ runStartMs = performance.now(); }); }
+  setInterval(function(){
+    var rt = document.getElementById("runTm");
+    if(rt && typeof mode !== "undefined" && mode === "climb"){
+      var sec = Math.max(0, Math.floor((performance.now() - runStartMs) / 1000));
+      var mm = Math.floor(sec / 60), ss = sec % 60;
+      rt.textContent = mm + ":" + (ss < 10 ? "0" + ss : ss);
+    }
+  }, 500);
+
+
+  // === V9: Pause / Auto-Pause on App Switch / Best Clear Time ===
+  var isPaused = false, pausedPrevMode = "climb";
+  function pauseClimb(){
+    if(mode === "climb" && !isPaused){
+      isPaused = true; pausedPrevMode = mode; mode = "paused";
+      var po = document.getElementById("pauseOv"); if(po) po.style.display = "flex";
+    }
+  }
+  function resumeClimb(){
+    if(isPaused){
+      isPaused = false; mode = pausedPrevMode || "climb";
+      var po = document.getElementById("pauseOv"); if(po) po.style.display = "none";
+      if(typeof last !== "undefined") last = performance.now();
+    }
+  }
+  var pBtn = document.getElementById("pauseBtn"); if(pBtn) pBtn.addEventListener("click", function(){ isPaused ? resumeClimb() : pauseClimb(); });
+  var rBtn = document.getElementById("resumeBtn"); if(rBtn) rBtn.addEventListener("click", resumeClimb);
+  var phBtn = document.getElementById("pauseHomeBtn");
+  if(phBtn) phBtn.addEventListener("click", function(){
+    try{ if(window.parent && window.parent !== window){ window.parent.postMessage({type:"closeGame"}, window.location.origin); return; } }catch(e){}
+    location.href = "../index.html";
+  });
+  document.addEventListener("visibilitychange", function(){ if(document.hidden) pauseClimb(); });
+  window.addEventListener("message", function(e){
+    if(window.parent && e.source !== window.parent) return;
+    if(e.origin !== window.location.origin) return;
+    if(e.data && e.data.type === "pauseGame") pauseClimb();
+  });
+
 })();
 </script>
 </body>
