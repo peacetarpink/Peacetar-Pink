@@ -2091,7 +2091,7 @@ button:focus-visible{outline:3px solid var(--wh);outline-offset:2px}
   });
   document.getElementById("openFightMenu").addEventListener("click", function(){
     if(window.parent !== window && window.location.pathname.indexOf("games/climb.html") !== -1){
-      try{ window.parent.postMessage({type:"switchGame", game:"fighter"}, window.location.origin); }catch(e){}
+      try{ window.parent.postMessage({type:"switchGame", game:"fighter"}, (window.location.origin && window.location.origin !== 'null' ? window.location.origin : '*')); }catch(e){}
     }
     startFightArena();
   });
@@ -4274,7 +4274,7 @@ else if(equippedOutfit === "casual"){
         localStorage.setItem("ptcoins", String(totalCoins));
         localStorage.setItem("ptstreak", todayKey());
         localStorage.setItem("ptstreakday", String(newDay));
-        if(window.parent && window.parent !== window) window.parent.postMessage({type:"coinsUpdated"}, window.location.origin);
+        if(window.parent && window.parent !== window) window.parent.postMessage({type:"coinsUpdated"}, (window.location.origin && window.location.origin !== 'null' ? window.location.origin : '*'));
       }catch(e){}
       var hc = document.getElementById("hc"); if(hc) hc.textContent = totalCoins;
       if(typeof fanfareSound === "function") try{ fanfareSound(); }catch(e){}
@@ -4314,13 +4314,13 @@ else if(equippedOutfit === "casual"){
   var rBtn = document.getElementById("resumeBtn"); if(rBtn) rBtn.addEventListener("click", resumeClimb);
   var phBtn = document.getElementById("pauseHomeBtn");
   if(phBtn) phBtn.addEventListener("click", function(){
-    try{ if(window.parent && window.parent !== window){ window.parent.postMessage({type:"closeGame"}, window.location.origin); return; } }catch(e){}
+    try{ if(window.parent && window.parent !== window){ window.parent.postMessage({type:"closeGame"}, (window.location.origin && window.location.origin !== 'null' ? window.location.origin : '*')); return; } }catch(e){}
     location.href = "../index.html";
   });
   document.addEventListener("visibilitychange", function(){ if(document.hidden) pauseClimb(); });
   window.addEventListener("message", function(e){
     if(window.parent && e.source !== window.parent) return;
-    if(e.origin !== window.location.origin) return;
+    if(e.origin !== (window.location.origin && window.location.origin !== 'null' ? window.location.origin : '*')) return;
     if(e.data && e.data.type === "pauseGame") pauseClimb();
   });
 

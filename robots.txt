@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://peacetarpink.github.io/Peacetar-Pink/sitemap.xml

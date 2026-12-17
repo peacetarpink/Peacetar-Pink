@@ -45,8 +45,8 @@
       { title: 'ต่อให้พยายามสักแค่ไหน', artist: 'Peacetar Pink', url: '', date: '', status: 'released' }
     ]);
   }
-  function getCoinCount() { const n = Number(localStorage.getItem('ptcoins') || 0); return Number.isFinite(n) ? n : 0; }
-  function getPlayer() { return read(KEYS.player, { name: localStorage.getItem('ptpname') || 'ผู้เล่น', avatar: '🌸' }); }
+  function getCoinCount() { try { const n = Number(localStorage.getItem('ptcoins') || 0); return Number.isFinite(n) ? n : 0; } catch (_) { return 0; } }
+  function getPlayer() { let pn = 'ผู้เล่น'; try { pn = localStorage.getItem('ptpname') || 'ผู้เล่น'; } catch (_) {} return read(KEYS.player, { name: pn, avatar: '🌸' }); }
 
   function recordGameOpen(key) {
     logEvent('game_open', { game: key });
@@ -280,7 +280,7 @@
     if (!pane) return;
     const card = document.createElement('section');
     card.className = 'pp-universe-card';
-    card.innerHTML = `<div><div class="pp-kicker">ONE ARTIST · TWO GAMES</div><b>🌌 PEACETAR PINK UNIVERSE</b><p>ทุกเกม เพลง และเรื่องราวอยู่ในแอปเดียว (ฟรี 100%)</p></div><button id="ppUniverseProfile">โปรไฟล์ของฉัน</button>`;
+    card.innerHTML = `<div><div class="pp-kicker">ONE ARTIST · TWO GAMES</div><b>🌌 Peacetar Pink Universe</b><p>ทุกเกม เพลง และเรื่องราวอยู่ในแอปเดียว (ฟรี 100%)</p></div><button id="ppUniverseProfile">โปรไฟล์ของฉัน</button>`;
     pane.insertBefore(card, pane.firstChild);
     $('#ppUniverseProfile').onclick = () => { renderPlayerCard(); openModal('ppPlayerModal'); };
   }
@@ -291,8 +291,7 @@
     renderPublicContent();
     hookGameLaunch();
     setupMessageGuard();
-    const name = localStorage.getItem('ptpname');
-    if (name && !localStorage.getItem(KEYS.player)) write(KEYS.player, { name, avatar: '🌸', games: {} });
+    try { const name = localStorage.getItem('ptpname'); if (name && !localStorage.getItem(KEYS.player)) write(KEYS.player, { name, avatar: '🌸', games: {} }); } catch (_) {}
     logEvent('app_open', { version: VERSION });
   }
 

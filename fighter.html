@@ -159,7 +159,7 @@
 
         <div style="margin-top:8px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
           <button class="primaryBtn" id="startFightBtn">⚔️ เริ่มการต่อสู้!</button>
-          <button class="secBtn" type="button" onclick="try{window.parent.postMessage({type:'closeGame'},window.location.origin)}catch(e){}">🏠 กลับหน้าเลือกเกม</button>
+          <button class="secBtn" type="button" onclick="try{window.parent.postMessage({type:'closeGame'},(window.location.origin && window.location.origin !== 'null' ? window.location.origin : '*'))}catch(e){}">🏠 กลับหน้าเลือกเกม</button>
           <button class="secBtn" id="voiceStudioBtn" style="border-color:#ffd166;color:#ffd166">🎙️ อัดเสียงพากย์ต้า</button>
         </div>
         <div id="voiceBox" style="display:none;background:rgba(12,8,22,.88);border:1.5px solid #ffd166;border-radius:14px;padding:10px;margin-top:8px">
@@ -186,7 +186,7 @@
         <div style="display:flex;gap:10px;justify-content:center;margin-top:14px">
           <button class="primaryBtn" id="rematchBtn">🔄 สู้อีกครั้ง</button>
           <button class="secBtn" id="backMenuBtn">🏠 เปลี่ยนตัวละคร</button>
-      <button class="secBtn" type="button" onclick="try{window.parent.postMessage({type:'closeGame'},window.location.origin)}catch(e){}">🏠 กลับหน้าเลือกเกม</button>
+      <button class="secBtn" type="button" onclick="try{window.parent.postMessage({type:'closeGame'},(window.location.origin && window.location.origin !== 'null' ? window.location.origin : '*'))}catch(e){}">🏠 กลับหน้าเลือกเกม</button>
         </div>
       </div>
     </div>
@@ -1317,7 +1317,7 @@
           try{
             var curC = parseInt(localStorage.getItem("ptcoins") || "0", 10) || 0;
             localStorage.setItem("ptcoins", String(curC + 30));
-            if(window.parent && window.parent !== window) window.parent.postMessage({type:"coinsUpdated"}, window.location.origin);
+            if(window.parent && window.parent !== window) window.parent.postMessage({type:"coinsUpdated"}, (window.location.origin && window.location.origin !== 'null' ? window.location.origin : '*'));
             coinMsg = " • รับ +30 🪙!";
           }catch(e){}
         }
@@ -1926,7 +1926,7 @@
   });
   window.addEventListener("message", function(e){
     if(window.parent && e.source !== window.parent) return;
-    if(e.origin !== window.location.origin) return;
+    if(e.origin !== (window.location.origin && window.location.origin !== 'null' ? window.location.origin : '*')) return;
     if(e.data && e.data.type === "pauseGame" && typeof paused !== "undefined" && typeof state !== "undefined" && state === "fight"){
       paused = true;
     }
