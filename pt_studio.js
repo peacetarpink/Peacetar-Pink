@@ -62,8 +62,8 @@
     const checks = [];
     const add = (name, ok, detail) => checks.push({ name, ok: !!ok, detail });
     add('หน้าแอปหลัก', !!document.querySelector('.wrap'), 'ตรวจ DOM ของหน้าแอป');
-    add('1. ปีนฟ้าไปหาต้าร์', !!(window.GAME_META && window.GAME_META.climb), 'พร้อมโหลดจาก ./games/climb.html');
-    add('2. ต่อสู้กับต้าร์จัง', !!(window.GAME_META && window.GAME_META.fighter), 'พร้อมโหลดจาก ./games/fighter.html');
+    add('1. ปีนฟ้าไปหาต้าร์', !!(window.GAME_META && window.GAME_META.climb), 'พร้อมโหลดจาก ./climb.html');
+    add('2. ต่อสู้กับต้าร์จัง', !!(window.GAME_META && window.GAME_META.fighter), 'พร้อมโหลดจาก ./fighter.html');
     add('Local Storage', (() => { try { localStorage.setItem('__pp_test', '1'); localStorage.removeItem('__pp_test'); return true; } catch (_) { return false; } })(), 'ทดสอบอ่านและเขียนข้อมูลในอุปกรณ์นี้');
     add('Service Worker', 'serviceWorker' in navigator, 'รองรับการติดตั้งและแคช PWA ฟรีในเบราว์เซอร์นี้');
     add('พื้นที่จัดเก็บ', !!navigator.storage, 'ตรวจความพร้อมของ Storage API');

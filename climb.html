@@ -2090,7 +2090,7 @@ button:focus-visible{outline:3px solid var(--wh);outline-offset:2px}
     if(fState.eHp <= 0){ fState.over=true; totalCoins+=30; saveState(); fanfareSound(); updateMenuUI(""); document.getElementById("fightStatus").textContent="🏆 ท่าไม้ตายปิดฉาก! รับ +30 🪙!"; }
   });
   document.getElementById("openFightMenu").addEventListener("click", function(){
-    if(window.parent !== window && window.location.pathname.indexOf("games/climb.html") !== -1){
+    if(window.parent !== window && window.location.pathname.indexOf("climb.html") !== -1){
       try{ window.parent.postMessage({type:"switchGame", game:"fighter"}, (window.location.origin && window.location.origin !== 'null' ? window.location.origin : '*')); }catch(e){}
     }
     startFightArena();
@@ -4315,7 +4315,7 @@ else if(equippedOutfit === "casual"){
   var phBtn = document.getElementById("pauseHomeBtn");
   if(phBtn) phBtn.addEventListener("click", function(){
     try{ if(window.parent && window.parent !== window){ window.parent.postMessage({type:"closeGame"}, (window.location.origin && window.location.origin !== 'null' ? window.location.origin : '*')); return; } }catch(e){}
-    location.href = "../index.html";
+    location.href = "./index.html";
   });
   document.addEventListener("visibilitychange", function(){ if(document.hidden) pauseClimb(); });
   window.addEventListener("message", function(e){

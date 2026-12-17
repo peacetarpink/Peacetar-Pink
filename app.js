@@ -2,8 +2,8 @@
   'use strict';
 
   var GAME_META = {
-    climb: { title: 'ปีนฟ้าไปหาต้าร์', src: './games/climb.html' },
-    fighter: { title: 'ต่อสู้กับต้าร์จัง', src: './games/fighter.html' }
+    climb: { title: 'ปีนฟ้าไปหาต้าร์', src: './climb.html' },
+    fighter: { title: 'ต่อสู้กับต้าร์จัง', src: './fighter.html' }
   };
   window.GAME_META = GAME_META;
 
