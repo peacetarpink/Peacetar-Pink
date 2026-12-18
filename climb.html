@@ -382,6 +382,12 @@ button:focus-visible{outline:3px solid var(--wh);outline-offset:2px}
   "description": "เกมปีนฟ้าไปหาต้าร์ จากแอป Peacetar Pink (พีสต้าร์พิ้ง / พีสต้าพิ้ง) เล่นฟรีบนเบราว์เซอร์"
 }
 </script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="ปีนฟ้าไปหาต้าร์ — เกม Peacetar Pink (พีสต้าร์พิ้ง)">
+<meta property="og:description" content="เกมปีนฟ้าตะลุย 10 ด่าน สู้บอสประจำด่าน และเก็บเหรียญปลดล็อกตัวละคร จาก Peacetar Pink">
+<meta property="og:url" content="https://peacetarpink.github.io/Peacetar-Pink/climb.html">
+<meta property="og:image" content="https://peacetarpink.github.io/Peacetar-Pink/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <div id="app">
@@ -1309,7 +1315,7 @@ button:focus-visible{outline:3px solid var(--wh);outline-offset:2px}
   (function(){
     var fb = document.getElementById("fireBtn");
     fb.style.touchAction = "none"; fb.style.userSelect = "none"; fb.style.webkitUserSelect = "none";
-    fb.addEventListener("pointerdown", function(e){ e.preventDefault(); firing = true; try{ fb.setPointerCapture(e.pointerId); }catch(er){} if(mode === "climb") fireBullets(performance.now()); });
+    fb.addEventListener("pointerdown", function(e){ e.preventDefault(); firing = true; try{ try{ fb.setPointerCapture(e.pointerId); }catch(err){} }catch(er){} if(mode === "climb") fireBullets(performance.now()); });
     ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){ fb.addEventListener(ev, function(){ firing = false; }); });
     window.addEventListener("pointerup", function(){ firing = false; });
     window.addEventListener("blur", function(){ firing = false; });
@@ -1569,7 +1575,7 @@ button:focus-visible{outline:3px solid var(--wh);outline-offset:2px}
     if(lcv){
       lcv.addEventListener("pointerdown", function(e){
         lobbyDrag = true; lobbyMoved = false; lobbyLastX = e.clientX;
-        if(lcv.setPointerCapture) lcv.setPointerCapture(e.pointerId);
+        if(lcv.setPointerCapture) try{ lcv.setPointerCapture(e.pointerId); }catch(err){}
       });
       lcv.addEventListener("pointermove", function(e){
         if(!lobbyDrag) return;
@@ -2428,7 +2434,7 @@ button:focus-visible{outline:3px solid var(--wh);outline-offset:2px}
 
     bx = W/2; by = H - 118; bvy = -720; facing = 1;
     landN = 0; prevStage = curStage; bgFade = 1; stageBoss = null; bossDefeatedThisStage = false; portalDoneThisStage = false; goalReached = false;
-    items = []; nextItemH = 400; nextPortalH = 700; bossWarned = {}; bossDefeatedStages = {}; bossShots = []; activeBoss = null; bossSpawnedStage = -1; window._gatePassedStage = 0; hubNpcTalked = {}; godWishClaimed = false; miniClosing = false;
+    items = []; nextItemH = 400; nextPortalH = 700; bossWarned = {}; bossDefeatedStages = {}; bossShots = []; activeBoss = null; bossSpawnedStage = -1; window._gatePassedStage = 0; window._godClearRewarded = false; hubNpcTalked = {}; godWishClaimed = false; miniClosing = false;
     ultiTimer = 0; shield = false; magnetTimer = 0; doubleCoinT = 0; rapidFireT = 0; fireFlameT = 0;
     invulnT = 0; hurtReactionT = 0; shakeT = 0; enemySpawnY = -160; propSpawnY = -110; bubbleTrapT = 0; lastShotT = 0; wingTimer = 0; freezeT = 0; phaseT = 0; bubbleArmorT = 0; omniFireT = 0; giantT = 0; lowGravT = 0; lifestealT = 0; lastAutoSaveM = Math.floor(height/10); comboCount = 0; airJumps = 1; glideActive = false; activeEvent = ""; eventEndT = 0; nextEventT = performance.now() + 14000; stageBoss = null; bossDefeatedStages = {};
     tx = null; keys = {l:0, r:0};
@@ -3345,7 +3351,7 @@ else if(equippedOutfit === "casual"){
         var prevBestT = parseInt(localStorage.getItem("ptbesttime") || "0", 10) || 0;
         if(!prevBestT || clearSec < prevBestT) localStorage.setItem("ptbesttime", String(clearSec));
       }catch(e){}
-      unlocked.tv = true; totalCoins += 1000; runCoins += 1000; for(var ck in CHAR_DEFS){ unlocked[ck] = true; } saveState();
+      unlocked.tv = true; if(!window._godClearRewarded){ window._godClearRewarded = true; totalCoins += 1000; runCoins += 1000; } for(var ck in CHAR_DEFS){ unlocked[ck] = true; } saveState();
       enterHub(9);
       toast = "🏆 ชนะพระเจ้าต้าจัง! +1000 🪙 ปลดล็อกตัวละครทั้งหมด!"; toastT = performance.now() + 5000; burst(W/2, H/2, "#ffd166", 60);
       document.getElementById("godModal").style.display = "flex";
@@ -3377,7 +3383,7 @@ else if(equippedOutfit === "casual"){
         }
         // Keep boss alive & active until defeated + ensure safety bounce platforms below
         height = STAGE_ENDS[curStage] * 10 - 20;
-        if(by > H - 78 && bvy > 0){ by = H - 78; bvy = -760; burst(bx, by + 30, "#ffffff", 4); }
+        if(by > H - 78){ by = H - 78; if(bvy >= 0){ bvy = -760; burst(bx, by + 30, "#ffffff", 4); } }
         var frac = stageBoss.hp / stageBoss.maxHp, ph = frac < 0.34 ? 3 : (frac < 0.67 ? 2 : 1);
         if(ph > (stageBoss.phase || 1)){
           stageBoss.phase = ph; bannerTxt = "⚠️ PHASE " + ph + " • บอสโกรธแล้ว!"; bannerT = now + 2200; shakeT = now + 450;
@@ -3424,7 +3430,7 @@ else if(equippedOutfit === "casual"){
             pops.push({x:stageBoss.x, y:stageBoss.y+26, txt:(isCrit?"💥 CRIT -":"-")+dealt, t:now, col:isCrit?"#fde047":GD});
             if(stageBoss.hp <= 0){
               bossDefeatedStages[targetStage] = true;
-              if(targetStage >= 10) height = STAGE_ENDS[9] * 10;
+              height = STAGE_ENDS[Math.min(9, Math.max(0, targetStage - 1))] * 10;
               bossShots = [];
               totalCoins += 50; runCoins += 50;
               hp = Math.min(maxHp, hp + 20); updateHpUI(); saveState();
@@ -3707,7 +3713,7 @@ else if(equippedOutfit === "casual"){
     items.forEach(function(it){ cx.font="28px sans-serif"; cx.textAlign="center"; cx.shadowColor="#64dfdf"; cx.shadowBlur=14; cx.fillText(ITEM_ICO[it.type], it.x, it.y+Math.sin(now/200+it.x)*4+9); cx.shadowBlur=0; });
     if(comboN>=3 && now-comboT<1600){ cx.textAlign="right"; cx.font="800 15px Prompt,sans-serif"; cx.fillStyle="#ffd166"; cx.strokeStyle="rgba(0,0,0,.6)"; cx.lineWidth=3; var tx2="COMBO x"+comboN; cx.strokeText(tx2,W-12,118); cx.fillText(tx2,W-12,118); }
     if(now<bannerT){
-      var p=1-(bannerT-now)/2200, al=p<.15?p/.15:(p>.75?(1-p)/.25:1);
+      var p=Math.max(0,Math.min(1,1-(bannerT-now)/2400)), al=p<.15?p/.15:(p>.75?(1-p)/.25:1);
       cx.globalAlpha=Math.max(0,al)*.55; cx.strokeStyle="#fff"; cx.lineWidth=2;
       for(var i=0;i<16;i++){ var lx=(i*29+7)%W, ly=((now*0.9+i*83)%(H+120))-60; cx.beginPath(); cx.moveTo(lx,ly); cx.lineTo(lx,ly+46); cx.stroke(); }
       cx.globalAlpha=Math.max(0,al); cx.textAlign="center"; cx.fillStyle="rgba(8,6,14,.7)"; rr(30,H/2-52,W-60,92,18); cx.fill();
@@ -3802,7 +3808,7 @@ else if(equippedOutfit === "casual"){
       }, 1000);
       function m1Loop(){
         if(mode !== "mini") return;
-        var mcv = document.getElementById("mCv"), mcx = mcv.getContext("2d");
+        var mcv = document.getElementById("mCv"); if(!mcv) return; var mcx = mcv.getContext("2d");
         mcx.clearRect(0,0,360,250);
         if(Math.random() < 0.08) logos.push({x:20+Math.random()*320, y:-16, vy:2.6+Math.random()*2.2});
         var now = performance.now();
@@ -3882,7 +3888,7 @@ else if(equippedOutfit === "casual"){
       }, 1000);
       function m6Loop(){
         if(mode !== "mini") return;
-        var cv6 = document.getElementById("mCv6"), cx6 = cv6.getContext("2d");
+        var cv6 = document.getElementById("mCv6"); if(!cv6) return; var cx6 = cv6.getContext("2d");
         cx6.clearRect(0,0,360,250);
         if(Math.random() < 0.11) rocks.push({x:20+Math.random()*320, y:-18, vy:3.0+Math.random()*2.5, r:13+Math.random()*6});
         var now = performance.now();
@@ -3916,7 +3922,7 @@ else if(equippedOutfit === "casual"){
       }, 1000);
       function m7Loop(){
         if(mode !== "mini") return;
-        var cv7 = document.getElementById("mCv7"), cx7 = cv7.getContext("2d");
+        var cv7 = document.getElementById("mCv7"); if(!cv7) return; var cx7 = cv7.getContext("2d");
         cx7.clearRect(0,0,360,250);
         cx7.strokeStyle="rgba(255,255,255,0.18)"; cx7.lineWidth=2;
         cx7.beginPath(); cx7.moveTo(132,0); cx7.lineTo(132,250); cx7.moveTo(228,0); cx7.lineTo(228,250); cx7.stroke();
@@ -3969,9 +3975,10 @@ else if(equippedOutfit === "casual"){
 
   function loop(){
     var now = performance.now();
-    var dt = Math.min(.033, (now - last) / 1000);
+    var dt = Math.min(.033, Math.max(0, (now - last) / 1000));
     last = now;
 
+    try{
     if(mode === "climb"){
       updateClimb(dt, now);
       cx.save();
@@ -4070,16 +4077,6 @@ else if(equippedOutfit === "casual"){
       coins.forEach(function(c){ drawCoin(c, now); });
       props.forEach(function(pr){ drawProp(pr, now); });
       enemies.forEach(function(en){ drawEnemy(en, now); });
-      if(stageBoss){
-        cx.save(); cx.translate(stageBoss.x, stageBoss.y + Math.sin(now/180)*5);
-        cx.shadowColor = "#ff4d6d"; cx.shadowBlur = 18;
-        cx.fillStyle = "#4c1d95"; cx.beginPath(); cx.arc(0, 0, 36, 0, 6.283); cx.fill();
-        cx.strokeStyle = "#ffd166"; cx.lineWidth = 3; cx.stroke();
-        cx.font = "36px sans-serif"; cx.textAlign = "center"; cx.fillText("👹", 0, 12);
-        cx.restore();
-        cx.fillStyle = "rgba(0,0,0,0.7)"; cx.fillRect(W/2-90, 42, 180, 12);
-        cx.fillStyle = "#ff4d6d"; cx.fillRect(W/2-88, 44, 176*(stageBoss.hp/stageBoss.maxHp), 8);
-      }
       if(activeBoss){
         var bIm = bossImgs[activeBoss.bi];
         cx.save();
@@ -4182,6 +4179,11 @@ else if(equippedOutfit === "casual"){
       renderHub(now);
     }
 
+    }catch(loopErr){
+      try{ console.error("Climb loop error:", loopErr); }catch(e){}
+      try{ cx.restore(); }catch(e){}
+    }
+
     if(mode === "climb" || mode === "hub") raf = requestAnimationFrame(loop);
   }
 
@@ -4195,7 +4197,7 @@ else if(equippedOutfit === "casual"){
   var lastTapT = 0;
   cv.addEventListener("pointerdown", function(e){
     if(mode !== "climb" && mode !== "hub") return;
-    e.preventDefault(); cv.setPointerCapture(e.pointerId); setPointerX(e);
+    e.preventDefault(); try{ cv.setPointerCapture(e.pointerId); }catch(err){} setPointerX(e);
     if(mode === "climb"){
       var nowTap = performance.now();
       if((selectedChar==="butterfly"||selectedChar==="kinnaree"||selectedChar==="krahang") && bvy > 60 && airJumps > 0){
@@ -4326,6 +4328,10 @@ else if(equippedOutfit === "casual"){
       isPaused = false; mode = pausedPrevMode || "climb";
       var po = document.getElementById("pauseOv"); if(po) po.style.display = "none";
       if(typeof last !== "undefined") last = performance.now();
+      if(mode === "climb" || mode === "hub"){
+        try{ cancelAnimationFrame(raf); }catch(e){}
+        raf = requestAnimationFrame(loop);
+      }
     }
   }
   var pBtn = document.getElementById("pauseBtn"); if(pBtn) pBtn.addEventListener("click", function(){ isPaused ? resumeClimb() : pauseClimb(); });
