@@ -2363,9 +2363,11 @@ button:focus-visible{outline:3px solid var(--wh);outline-offset:2px}
     props.push({type:type, x:px, y:y, vx:vx, vy:vy, phase:Math.random()*6.28, hp:(type==="meteor"?2:1)});
   }
   function fill(){
+    if(!P.length){ P.push(makePlatform(W/2, H - 56, 1.2, true)); }
     var top = Math.min.apply(null, P.map(function(p){return p.y}));
-    while(top > -80){
-      top -= gap();
+    var _fillGuard = 0;
+    while(top > -80 && _fillGuard++ < 40){
+      top -= Math.max(30, gap());
       addP(top);
       if(height > 200 && top < enemySpawnY){
         var spacing = Math.max(46, 128 - curStage * 9);
@@ -3089,7 +3091,7 @@ else if(equippedOutfit === "casual"){
                 var mdmg = Math.round(16 * (stageArmor?0.5:1));
                 hp = Math.max(0, hp - mdmg); updateHpUI();
                 pops.push({x:p.x, y:p.y-18, txt:"เหยียบระเบิด! 💣 -"+mdmg, t:now, col:HP_COL});
-                if(hp <= 0) endGame(false);
+                if(hp <= 0){ endGame(false); return; }
               }
             }else if(p.fragile || p.kind === "break"){
               p.broken = true;
@@ -3202,7 +3204,7 @@ else if(equippedOutfit === "casual"){
         hp = Math.max(0, hp - dmg);
         updateHpUI();
         var eTag = en.type==="bird"?"ชนนก! 🐦 ":en.type==="plane"?"ชนเครื่องบิน! ✈️ ":en.type==="ufo"?"โดน UFO! 🛸 ":"ชนเทวดา! 👼 "; pops.push({x:bx, y:by-22, txt:eTag+"-"+dmg+" ❤️", t:now, col:HP_COL});
-        if(hp <= 0) endGame(false);
+        if(hp <= 0){ endGame(false); return; }
       }
       if(en.hp <= 0) enemies.splice(eidx, 1);
     }
@@ -3288,7 +3290,7 @@ else if(equippedOutfit === "casual"){
             var hTxt = pr.type==="storm_cloud"?"เมฆสายฟ้า! 🌩️ ":pr.type==="meteor"?"ชนอุกกาบาต! ☄️ ":pr.type==="lightning"?"โดนสายฟ้า! ⚡ ":"หลุมดำดีด! 🌀 ";
             pops.push({x:bx, y:by-24, txt:hTxt+"-"+hdmg+" ❤️", t:now, col:HP_COL});
             if(pr.type === "blackhole") bvy = -680;
-            if(hp <= 0) endGame(false);
+            if(hp <= 0){ endGame(false); return; }
           }
         }
       }
@@ -3421,7 +3423,7 @@ else if(equippedOutfit === "casual"){
         for(var bi2=bullets.length-1; bi2>=0; bi2--){
           var bl2 = bullets[bi2];
           if(Math.hypot(bl2.x - stageBoss.x, bl2.y - stageBoss.y) < 48){
-            var isCrit = (combo >= 5 || (typeof activeEvent !== "undefined" && activeEvent === "fever") || Math.random() < 0.22);
+            var isCrit = (comboCount >= 5 || (typeof activeEvent !== "undefined" && activeEvent === "fever") || Math.random() < 0.22);
             var dealt = isCrit ? bl2.dmg * 2 : bl2.dmg;
             stageBoss.hp -= dealt;
             stageBoss.hitT = now + 120; shakeT = now + (isCrit ? 240 : 170);
