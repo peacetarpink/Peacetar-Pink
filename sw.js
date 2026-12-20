@@ -1,4 +1,4 @@
-const CACHE_NAME = 'peacetar-app-v11-flat';
+const CACHE_NAME = 'peacetar-app-v12-heaven';
 const APP_SHELL = [
   './',
   './index.html',
@@ -10,7 +10,8 @@ const APP_SHELL = [
   './pt_studio.js',
   './pt_studio.css',
   './climb.html',
-  './fighter.html'
+  './fighter.html',
+  './heaven.html'
 ];
 
 self.addEventListener('install', event => {

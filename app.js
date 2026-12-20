@@ -2,8 +2,9 @@
   'use strict';
 
   var GAME_META = {
-    climb: { title: 'ปีนฟ้าไปหาต้าร์', src: './climb.html' },
-    fighter: { title: 'ต่อสู้กับต้าร์จัง', src: './fighter.html' }
+    climb: { title: 'ปีนฟ้าไปหาต้าร์ (10 ด่าน)', src: './climb.html' },
+    fighter: { title: 'ต่อสู้กับพีสต้าพิ้ง', src: './fighter.html' },
+    heaven: { title: 'ทางขึ้นสวรรค์ 3 มิติ', src: './heaven.html' }
   };
   window.GAME_META = GAME_META;
 

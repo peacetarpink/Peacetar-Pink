@@ -1,7 +1,7 @@
 {
-  "name": "Peacetar Pink App",
+  "name": "Peacetar Pink Games",
   "short_name": "Peacetar Pink",
-  "description": "Peacetar Pink (พีสต้าร์พิ้ง) Official App — เกม เพลง และโซเชียลมีเดีย",
+  "description": "Peacetar Pink (พีสต้าพิ้ง) แอปเกม 3 เกมฟรี: ปีนฟ้าไปหาต้าร์ 10 ด่าน, ต่อสู้กับพีสต้าพิ้ง และทางขึ้นสวรรค์ 3 มิติ",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
