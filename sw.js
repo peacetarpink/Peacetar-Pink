@@ -1,4 +1,4 @@
-const CACHE_NAME = 'peacetar-app-v13-newui';
+const CACHE_NAME = 'peacetar-app-v35-safezone';
 const APP_SHELL = [
   './',
   './index.html',

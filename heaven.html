@@ -475,25 +475,77 @@ body.photo-mode #topbar,body.photo-mode #compass,body.photo-mode #warpbar,body.p
 #ov{
   position:fixed;inset:0;z-index:30;pointer-events:auto;
   display:flex;align-items:center;justify-content:center;padding:18px;
-  background:radial-gradient(circle at 50% 35%,rgba(255,236,184,.93),rgba(222,162,102,.94));
-  color:var(--gold-deep);
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:
+    radial-gradient(circle at 50% 24%,rgba(255,215,112,.30),transparent 46%),
+    radial-gradient(circle at 18% 82%,rgba(255,95,168,.18),transparent 42%),
+    radial-gradient(circle at 82% 76%,rgba(120,175,255,.16),transparent 40%),
+    linear-gradient(180deg,rgba(20,11,34,.95),rgba(34,18,12,.96) 58%,rgba(16,9,18,.98));
+  color:#fff6dc;
 }
-#ov-box{max-width:740px;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:11px}
-#ov h1{font-size:clamp(28px,5vw,42px);margin:0;font-weight:700}
-#ov p{margin:0;max-width:600px;line-height:1.6;font-size:clamp(13px,2vw,14.5px)}
-#ov-realms{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:4px}
+#ov-box{
+  max-width:680px;width:100%;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  padding:22px 18px 20px;border-radius:24px;
+  background:rgba(28,17,22,.56);
+  border:1px solid rgba(255,218,128,.34);
+  box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,244,205,.18);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.hv-logo-wrap{position:relative;width:118px;height:118px;display:flex;align-items:center;justify-content:center;margin-bottom:2px}
+.hv-halo{
+  position:absolute;inset:-8px;border-radius:50%;
+  border:1.5px solid rgba(255,218,120,.55);
+  box-shadow:0 0 28px rgba(255,196,74,.38),inset 0 0 20px rgba(255,196,74,.18);
+  animation:hvSpin 18s linear infinite;
+}
+.hv-halo::before,.hv-halo::after{
+  content:'';position:absolute;width:7px;height:7px;border-radius:50%;
+  background:#ffe9a3;box-shadow:0 0 10px #ffd166;
+}
+.hv-halo::before{top:-4px;left:50%;transform:translateX(-50%)}
+.hv-halo::after{bottom:-4px;left:50%;transform:translateX(-50%);background:#ff6fb5;box-shadow:0 0 10px #ff6fb5}
+.hv-logo-svg{width:100%;height:100%;filter:drop-shadow(0 10px 22px rgba(255,180,45,.42));animation:hvFloat 3.6s ease-in-out infinite}
+@keyframes hvFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes hvSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.hv-kicker{font-size:11px;letter-spacing:.18em;color:#ffd878;font-weight:600;text-transform:uppercase;margin-top:-2px}
+#ov h1{
+  font-size:clamp(26px,5.2vw,40px);margin:0;font-weight:700;line-height:1.18;
+  background:linear-gradient(90deg,#fff7dc,#ffd166 52%,#ff97c9);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hv-creator{
+  display:inline-flex;align-items:center;gap:11px;padding:7px 15px 7px 8px;
+  border-radius:999px;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,214,112,.40);
+  box-shadow:0 6px 18px rgba(0,0,0,.28);
+}
+.hv-creator img{
+  width:42px;height:42px;border-radius:50%;object-fit:cover;
+  border:2px solid #ffd166;box-shadow:0 0 12px rgba(255,209,102,.45);flex:none;
+}
+.hv-creator-txt{text-align:left;line-height:1.25}
+.hv-creator-txt b{display:block;font-size:13.5px;color:#fff7e0}
+.hv-creator-txt span{display:block;font-size:11.5px;color:#ffd89a;opacity:.92}
+#ov p{margin:0;max-width:580px;line-height:1.58;font-size:clamp(12.5px,2vw,14px);color:#f3e6d0}
+#ov p b{color:#ffe294}
+#ov-realms{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:2px}
 .ov-pill{
   padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:600;
-  border:1px solid rgba(90,56,8,.35);background:rgba(255,250,235,.85);color:#4e3007;cursor:pointer;
+  border:1px solid rgba(255,218,128,.38);background:rgba(255,244,210,.10);
+  color:#fff2d1;cursor:pointer;transition:transform .12s,background .18s,border-color .18s;
 }
-.ov-pill:hover{background:#fff}
+.ov-pill:hover{background:rgba(255,209,102,.24);border-color:#ffd166;transform:translateY(-1px)}
 #ovb{
-  margin-top:4px;padding:11px 30px;border-radius:999px;border:0;
-  background:linear-gradient(135deg,#6f4408,#472a04);color:#ffefc9;
-  font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;
-  box-shadow:0 8px 24px rgba(74,44,6,.28);
+  margin-top:4px;padding:13px 38px;border-radius:999px;border:0;
+  background:linear-gradient(135deg,#ffd166,#f59e0b 55%,#ff5fa8);color:#261206;
+  font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;letter-spacing:.02em;
+  box-shadow:0 10px 28px rgba(245,158,11,.36),0 0 0 1px rgba(255,245,210,.45) inset;
+  transition:transform .12s,filter .18s;
 }
-#ov-keys{font-size:11.5px;opacity:.88;line-height:1.55}
+#ovb:hover{filter:brightness(1.06);transform:translateY(-1px)}
+#ovb:active{transform:scale(.97)}
+#ov-keys{font-size:11px;color:#e6d5bc;opacity:.84;line-height:1.52;max-width:580px}
 
 @media(max-height:460px){
   .chip{padding:5px 8px;font-size:11px}
@@ -505,6 +557,276 @@ body.photo-mode #topbar,body.photo-mode #compass,body.photo-mode #warpbar,body.p
   #warpbar{bottom:5px}
   #ov h1{font-size:26px}
 }
+
+/* FL-Studio-style Expandable Celestial Plugin Dock */
+#hv-quickbar{
+  position:fixed;left:50%;bottom:48px;transform:translateX(-50%);z-index:22;
+  display:flex;align-items:center;gap:5px;padding:5px 7px;border-radius:999px;
+  background:rgba(16,12,24,.78);border:1px solid rgba(255,216,120,.48);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:auto;
+}
+.hv-qb-group{position:relative;display:inline-flex;align-items:center}
+.hv-qb-tab{
+  position:relative;border:1px solid rgba(255,220,140,.28);background:rgba(255,244,210,.08);
+  color:#fff6dc;font-family:inherit;font-size:11.5px;font-weight:600;
+  padding:7px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:4px;touch-action:manipulation;
+  transition:transform .12s,background .18s,border-color .18s,box-shadow .18s;
+}
+.hv-qb-tab:hover{background:rgba(255,209,102,.2);border-color:#ffd166}
+.hv-qb-tab:active{transform:scale(.94)}
+.hv-qb-tab.open{
+  background:linear-gradient(135deg,rgba(255,209,102,.32),rgba(255,111,181,.26));
+  border-color:#ffd166;box-shadow:0 0 14px rgba(255,209,102,.4);
+}
+.hv-qb-tab.spirit-dot::after{
+  content:'';position:absolute;top:3px;right:4px;width:7px;height:7px;border-radius:50%;
+  background:#67e8f9;box-shadow:0 0 8px #67e8f9;
+}
+@keyframes hvRackPop{
+  from{opacity:0;transform:translateX(-50%) translateY(8px) scale(.94)}
+  to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+}
+.hv-qb-menu{
+  position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);
+  min-width:168px;padding:7px;border-radius:14px;
+  background:rgba(15,11,22,.92);border:1px solid rgba(255,216,120,.55);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 14px 34px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.12);
+  display:none;flex-direction:column;gap:5px;z-index:25;
+}
+.hv-qb-menu.open{display:flex;animation:hvRackPop .14s ease-out}
+.hv-qb-menu-hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:2px 6px 5px;border-bottom:1px solid rgba(255,216,120,.22);
+  font-size:10.5px;font-weight:700;color:#ffd87c;letter-spacing:.3px;
+}
+.hv-qb-btn{
+  width:100%;border:1px solid rgba(255,220,140,.24);background:rgba(255,244,210,.08);
+  color:#fff6dc;font-family:inherit;font-size:12px;font-weight:600;
+  padding:8px 11px;border-radius:10px;cursor:pointer;white-space:nowrap;
+  display:flex;align-items:center;justify-content:flex-start;gap:6px;touch-action:manipulation;
+  transition:transform .1s,background .16s,border-color .16s;
+}
+.hv-qb-btn:hover{background:rgba(255,209,102,.22);border-color:#ffd166}
+.hv-qb-btn:active{transform:scale(.96)}
+.hv-qb-btn.gold{background:linear-gradient(135deg,rgba(255,209,102,.24),rgba(255,111,181,.20));border-color:rgba(255,216,120,.6)}
+.hv-qb-btn.spirit-on{background:linear-gradient(135deg,rgba(103,232,249,.38),rgba(168,85,247,.34));border-color:#67e8f9;color:#e8fbff;box-shadow:0 0 12px rgba(103,232,249,.52)}
+@media(max-width:720px){
+  #hv-quickbar{bottom:46px;gap:4px;padding:4px 6px}
+  .hv-qb-tab{font-size:11px;padding:6px 10px}
+  .hv-qb-menu{min-width:154px}
+}
+
+
+#hv-boss-bar{
+  position:fixed;top:54px;left:50%;transform:translateX(-50%);z-index:18;
+  width:min(360px,84vw);display:none;flex-direction:column;gap:4px;
+  padding:7px 12px;border-radius:14px;background:rgba(28,8,14,.80);
+  border:1px solid rgba(255,95,120,.65);backdrop-filter:blur(10px);
+  box-shadow:0 8px 24px rgba(0,0,0,.45);
+}
+#hv-boss-title{font-size:12px;font-weight:700;color:#ffd2d9;display:flex;justify-content:space-between}
+#hv-boss-track{width:100%;height:10px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+#hv-boss-fill{height:100%;width:100%;background:linear-gradient(90deg,#ff4d6d,#ffd166);transition:width .16s}
+#hv-craft-modal{
+  position:fixed;inset:0;z-index:35;display:none;align-items:center;justify-content:center;
+  padding:16px;background:rgba(12,6,18,.62);backdrop-filter:blur(8px);
+}
+.hv-craft-box{
+  width:min(420px,94vw);border-radius:20px;padding:18px;
+  background:linear-gradient(160deg,rgba(40,22,28,.96),rgba(20,12,26,.97));
+  border:1px solid rgba(255,216,120,.48);color:#fff6dc;
+  box-shadow:0 20px 50px rgba(0,0,0,.6);
+}
+.hv-craft-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.hv-craft-head h3{margin:0;font-size:16px;color:#ffe294}
+.hv-res-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;font-size:12px}
+.hv-res-pill{padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,218,128,.32)}
+.hv-recipe{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);margin-bottom:8px;
+}
+.hv-recipe b{display:block;font-size:13px;color:#fff7e0}
+.hv-recipe span{font-size:11.5px;color:#e7d4b3}
+.hv-cbtn{
+  border:0;border-radius:999px;padding:7px 14px;font-family:inherit;font-size:12px;font-weight:700;
+  cursor:pointer;background:linear-gradient(135deg,#ffd166,#f59e0b);color:#261206;white-space:nowrap;
+}
+
+
+#hv-coop-modal{
+  position:fixed;inset:0;z-index:36;display:none;align-items:center;justify-content:center;
+  padding:16px;background:rgba(12,6,18,.64);backdrop-filter:blur(8px);
+}
+.hv-coop-box{
+  width:min(400px,94vw);border-radius:20px;padding:18px;
+  background:linear-gradient(160deg,rgba(24,20,42,.96),rgba(14,12,24,.97));
+  border:1px solid rgba(103,232,249,.48);color:#eefaff;
+  box-shadow:0 20px 50px rgba(0,0,0,.6);
+}
+.hv-coop-in{
+  width:100%;padding:9px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:15px;
+  text-align:center;letter-spacing:.18em;outline:none;margin:8px 0;
+}
+#hv-coop-status{font-size:12px;color:#a5f3fc;text-align:center;margin:8px 0;min-height:18px}
+.hv-emote-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+
+
+/* === Clean Default HUD & Free Drag Layout Editor === */
+body.hud-hide-minimap #minimap-wrap{display:none!important}
+body.hud-hide-compass #compass{display:none!important}
+body.hud-hide-warpbar #warpbar{display:none!important}
+body.hud-hide-combat #combat-hud{display:none!important}
+body.hud-compact-top #clock-pill,
+body.hud-compact-top #orb-pill,
+body.hud-compact-top #hv-hunger-pill,
+body.hud-compact-top #quest-pill,
+body.hud-compact-top #build-btn,
+body.hud-compact-top #farm-btn{display:none!important}
+body.hud-compact-top #hv-quickbar{bottom:12px}
+body:not(.hud-hide-warpbar) #hv-quickbar{bottom:48px}
+body.hud-editing #joy,
+body.hud-editing #touch-actions,
+body.hud-editing #hv-quickbar,
+body.hud-editing #minimap-wrap,
+body.hud-editing #combat-hud,
+body.hud-editing #warpbar{
+  outline:2px dashed #ffd166!important;
+  outline-offset:4px;
+  cursor:grab!important;
+  touch-action:none!important;
+  z-index:85!important;
+}
+body.hud-editing .hud-dragging{
+  cursor:grabbing!important;
+  outline-color:#67e8f9!important;
+  box-shadow:0 0 20px rgba(103,232,249,.55)!important;
+}
+#hud-edit-bar{
+  position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:99;
+  display:none;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
+  background:rgba(14,10,22,.94);border:1.5px solid #ffd166;
+  backdrop-filter:blur(16px);box-shadow:0 12px 32px rgba(0,0,0,.65);
+  color:#fff6dc;font-size:12px;font-weight:600;white-space:nowrap;
+}
+body.hud-editing #hud-edit-bar{display:flex}
+#hud-edit-bar input[type=range]{width:82px;accent-color:#ffd166}
+.hud-cfg-box{
+  margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,216,120,.25);
+  display:flex;flex-direction:column;gap:6px;
+}
+.hud-cfg-title{font-size:11px;font-weight:700;color:#ffd87c}
+
+
+/* === RoV / MOBA-style Action Button Arc + Clear Top-Right Minimap === */
+#minimap-wrap{
+  top:50px;right:10px;bottom:auto;left:auto;
+  width:94px;height:94px;
+}
+#touch-actions{
+  position:fixed;right:10px;bottom:50px;
+  width:198px;height:166px;
+  display:block!important;pointer-events:none!important;
+  background:none!important;border:none!important;padding:0!important;gap:0!important;
+}
+#touch-actions #t-stack{
+  position:static!important;display:contents!important;
+}
+#touch-actions .tbtn{
+  position:absolute!important;pointer-events:auto!important;
+  display:flex!important;align-items:center;justify-content:center;
+  text-align:center;line-height:1.1;font-weight:700;border-radius:50%!important;
+  box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25)!important;
+}
+#touch-actions #jb{right:4px!important;bottom:4px!important;width:66px!important;height:66px!important;font-size:12px!important}
+#touch-actions #atk-btn{right:78px!important;bottom:8px!important;width:58px!important;height:58px!important;font-size:11.5px!important}
+#touch-actions #beam-btn{right:72px!important;bottom:74px!important;width:48px!important;height:48px!important;font-size:9.5px!important}
+#touch-actions #mb{right:8px!important;bottom:78px!important;width:48px!important;height:48px!important;font-size:10px!important}
+#touch-actions #bb{right:12px!important;bottom:118px!important;width:42px!important;height:42px!important;font-size:10px!important}
+#touch-actions #pb{right:130px!important;bottom:68px!important;width:44px!important;height:44px!important;font-size:10px!important}
+#touch-actions #db{right:144px!important;bottom:12px!important;width:44px!important;height:44px!important;font-size:10px!important}
+#warpbar{
+  position:fixed;left:50%;bottom:6px;transform:translateX(-50%);
+  max-width:97vw!important;overflow-x:auto!important;flex-wrap:nowrap!important;
+  padding:4px 8px!important;gap:4px!important;z-index:20;
+}
+#hv-quickbar{bottom:52px;z-index:22}
+@media(max-width:720px){
+  #minimap-wrap{top:48px;right:8px;width:82px;height:82px}
+  #touch-actions{right:6px;bottom:46px;width:184px;height:158px;transform-origin:bottom right}
+  #touch-actions #jb{width:58px!important;height:58px!important}
+  #touch-actions #atk-btn{right:66px!important;width:52px!important;height:52px!important}
+  #touch-actions #beam-btn{right:62px!important;bottom:64px!important;width:42px!important;height:42px!important}
+  #touch-actions #mb{right:6px!important;bottom:66px!important;width:42px!important;height:42px!important}
+  #touch-actions #bb{right:8px!important;bottom:112px!important;width:38px!important;height:38px!important}
+  #touch-actions #pb{right:112px!important;bottom:58px!important;width:38px!important;height:38px!important}
+  #touch-actions #db{right:124px!important;bottom:8px!important;width:38px!important;height:38px!important}
+  #hv-quickbar{bottom:46px}
+}
+
+
+/* === Landscape Mobile Polish: Scrollable Menu + Clean Top-Left Mini HP/KI === */
+#menu-drawer{
+  max-height:calc(100dvh - 108px)!important;
+  overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch;
+  z-index:40!important;
+}
+#combat-hud{
+  top:50px;left:12px;bottom:auto;
+  width:118px;padding:5px 8px!important;gap:4px!important;
+  border-radius:12px!important;
+}
+#combat-hud #wep-pill,#combat-hud #mode-btn{
+  display:none!important; /* Already organized inside ⚔️ สู้ expandable menu! */
+}
+#needs-bar{
+  top:106px!important;left:12px!important;bottom:auto!important;right:auto!important;
+  width:118px!important;padding:4px 7px!important;
+}
+#joy{
+  bottom:60px;left:58px;top:auto;right:auto;
+}
+@media(max-width:720px){
+  #menu-drawer{max-height:calc(100dvh - 96px)!important;top:48px!important;right:8px!important;width:min(285px,86vw)!important}
+  #combat-hud{top:48px;left:8px;width:104px;padding:4px 7px!important}
+  #needs-bar{top:98px!important;left:8px!important;width:104px!important}
+  #joy{bottom:56px;left:42px;top:auto;right:auto}
+}
+
+#ctx-prompt{bottom:112px!important;z-index:32!important}
+@media(max-width:720px){#ctx-prompt{bottom:104px!important}}
+
+/* === Naraka-style Charge / Parry / Dodge-Roll Combat UI === */
+#touch-actions #parry-btn{
+  right:134px!important;bottom:118px!important;width:44px!important;height:44px!important;
+  font-size:10.5px!important;background:rgba(245,158,11,.78)!important;border-color:#fde68a!important;color:#fffbeb!important;
+}
+#touch-actions #atk-btn.charging{
+  box-shadow:0 0 22px rgba(56,189,248,.95),inset 0 0 12px rgba(186,230,253,.9)!important;
+  border-color:#38bdf8!important;background:rgba(14,116,144,.88)!important;
+  transform:scale(1.1);
+}
+#touch-actions #parry-btn.parry-on{
+  box-shadow:0 0 24px rgba(253,224,71,.98)!important;
+  border-color:#fef08a!important;transform:scale(1.12);
+}
+#charge-hud{
+  position:fixed;left:50%;bottom:122px;transform:translateX(-50%);z-index:28;
+  display:none;flex-direction:column;align-items:center;gap:3px;pointer-events:none;
+}
+#charge-hud.show{display:flex}
+#charge-lbl{font-size:11px;font-weight:700;color:#7dd3fc;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+#charge-trk{width:130px;height:8px;border-radius:999px;background:rgba(12,18,34,.82);border:1px solid #38bdf8;overflow:hidden}
+#charge-fill{width:0%;height:100%;background:linear-gradient(90deg,#38bdf8,#e0f2fe);transition:width .04s linear}
+@media(max-width:720px){
+  #touch-actions #parry-btn{right:118px!important;bottom:108px!important;width:40px!important;height:40px!important;font-size:9.5px!important}
+}
+
 </style>
 </head>
 <body>
@@ -516,7 +838,8 @@ body.photo-mode #topbar,body.photo-mode #compass,body.photo-mode #warpbar,body.p
     <div id="realm-badge" class="chip static"><span id="realm-dot"></span><span id="realm-name">มิติสวรรค์</span></div>
     <div id="clock-pill" class="chip static">10:30 ☀</div>
     <div class="chip static" style="border-color:rgba(255,214,102,.55);color:#ffe89c">ทอง <b id="gold-count">120</b></div>
-    <div class="chip static">มณี <b id="orb-count">0</b>/6</div>
+    <div id="orb-pill" class="chip static">มณี <b id="orb-count">0</b>/6</div>
+    <div id="hv-hunger-pill" class="chip static" style="border-color:rgba(134,239,172,.55);color:#bbf7d0">🍚 <b id="hv-hunger-val">100</b>%</div>
     <button id="quest-pill" class="chip" type="button">เควสต์: พบพระอินทร์</button>
   </div>
   <div class="grp">
@@ -527,6 +850,17 @@ body.photo-mode #topbar,body.photo-mode #compass,body.photo-mode #warpbar,body.p
 </div>
 <div id="menu-drawer" aria-label="เมนูเพิ่มเติม">
   <div class="md-title"><span>เครื่องมือ & การตั้งค่า</span><span id="ring-hud">วงแหวน <b id="ring-count">0</b></span></div>
+  <div class="hud-cfg-box" style="margin-top:0;padding-top:0;border-top:none;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid rgba(255,216,120,.25)">
+    <div class="hud-cfg-title">⚙️ ตั้งค่าหน้าจอ &amp; ย้ายปุ่ม</div>
+    <div class="md-grid">
+      <button id="hud-edit-btn" class="chip" type="button" style="border-color:rgba(255,216,120,.85);color:#ffe89c;grid-column:span 2;background:rgba(255,209,102,.16)">🎛️ ปรับตำแหน่ง/ขนาดปุ่มเอง</button>
+      <button id="tog-minimap" class="chip" type="button">แผนที่: เปิด</button>
+      <button id="tog-compass" class="chip" type="button">เข็มทิศ: เปิด</button>
+      <button id="tog-warpbar" class="chip" type="button">แถบวาร์ป: เปิด</button>
+      <button id="tog-combat" class="chip" type="button">หลอด HP: เปิด</button>
+      <button id="tog-topfull" class="chip" type="button" style="grid-column:span 2">แถบบนแบบเต็ม: เปิด</button>
+    </div>
+  </div>
   <div class="md-grid">
     <button id="codex-btn" class="chip" type="button">สมุด <b id="codex-count">0</b>/13</button>
     <button id="style-btn" class="chip" type="button">ชุด & ภูต (G)</button>
@@ -616,6 +950,14 @@ body.photo-mode #topbar,body.photo-mode #compass,body.photo-mode #warpbar,body.p
 </div>
 <div id="hint"></div>
 <div id="toast"></div>
+<div id="charge-hud"><div id="charge-lbl">ชาร์จพลังฟ้า...</div><div id="charge-trk"><div id="charge-fill"></div></div></div>
+<div id="hud-edit-bar" aria-label="แถบปรับตำแหน่งปุ่ม">
+  <span>🎛️ ลากปุ่มได้</span>
+  <label style="display:inline-flex;align-items:center;gap:4px">ขนาด <input id="hud-scale-rng" type="range" min="0.7" max="1.35" step="0.05" value="1"></label>
+  <button id="hud-save-btn" class="chip" type="button" style="border-color:#86efac;color:#bbf7d0">✅ บันทึก</button>
+  <button id="hud-reset-btn" class="chip" type="button" style="border-color:#fca5a5;color:#fecaca">↺ รีเซ็ต</button>
+  <button id="hud-done-btn" class="chip" type="button">✕ ปิด</button>
+</div>
 
 <!-- Context Prompt (Talk / Mount / Drive / Meditate / Lore) -->
 <div id="ctx-prompt">
@@ -655,6 +997,7 @@ body.photo-mode #topbar,body.photo-mode #compass,body.photo-mode #warpbar,body.p
 <div id="touch-actions">
   <div id="t-stack">
     <button id="pb" class="tbtn" type="button">แสง</button>
+    <button id="parry-btn" class="tbtn" type="button" title="กัน/ปัด (ปุ่ม B)">กัน</button>
     <button id="mb" class="tbtn" type="button">ขี่/ขับ</button>
     <button id="bb" class="tbtn" type="button">พุ่ง</button>
     <button id="db" class="tbtn" type="button">ลง</button>
@@ -712,10 +1055,143 @@ body.photo-mode #topbar,body.photo-mode #compass,body.photo-mode #warpbar,body.p
 </div>
 
 <!-- Start Overlay -->
+<div id="hv-boss-bar">
+  <div id="hv-boss-title"><span>👹 พญามารไตรภูมิ</span><span id="hv-boss-hp-txt">400 / 400</span></div>
+  <div id="hv-boss-track"><div id="hv-boss-fill"></div></div>
+</div>
+<div id="hv-craft-modal" role="dialog" aria-label="แท่นคราฟต์ไตรภูมิ">
+  <div class="hv-craft-box">
+    <div class="hv-craft-head">
+      <h3>🛠️ แท่นคราฟต์ไตรภูมิ</h3>
+      <button id="hv-craft-close" class="hv-qb-btn" type="button">ปิด</button>
+    </div>
+    <div class="hv-res-row">
+      <div class="hv-res-pill">🪵 ไม้จันทน์: <b id="res-wood">0</b></div>
+      <div class="hv-res-pill">🟡 ทองสวรรค์: <b id="res-ore">0</b></div>
+      <div class="hv-res-pill">💎 แก้วมณี: <b id="res-gem">0</b></div>
+      <div class="hv-res-pill">⚔️ พลังตี: <b id="stat-atk">25</b></div>
+    </div>
+    <div class="hv-recipe">
+      <div><b>น้ำอมฤตทิพย์</b><span>2 ไม้จันทน์ + 1 แก้วมณี → ฟื้นเต็ม +25 ทอง</span></div>
+      <button class="hv-cbtn" data-craft="elixir" type="button">คราฟต์</button>
+    </div>
+    <div class="hv-recipe">
+      <div><b>ศัสตราแสงทอง</b><span>2 ทองสวรรค์ + 2 แก้วมณี → พลังตีถาวร +15</span></div>
+      <button class="hv-cbtn" data-craft="blade" type="button">คราฟต์</button>
+    </div>
+    <div class="hv-recipe">
+      <div><b>รัศมีเทพพิทักษ์</b><span>3 ทองสวรรค์ + 2 ไม้จันทน์ → +120 ทอง &amp; ฟื้นเต็ม</span></div>
+      <button class="hv-cbtn" data-craft="aura" type="button">คราฟต์</button>
+    </div>
+    <div style="margin-top:10px;display:flex;gap:8px">
+      <button id="hv-eat-btn" class="hv-cbtn" type="button" style="flex:1;background:linear-gradient(135deg,#4ade80,#22c55e);color:#052e16">🍚 กินอาหาร (+40 อิ่ม / -15 ทอง)</button>
+      <button id="hv-raid-btn" class="hv-cbtn" type="button" style="flex:1;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff">🌙 มารบุกกลางคืน</button>
+      <button id="hv-summon-boss" class="hv-cbtn" type="button" style="flex:1;background:linear-gradient(135deg,#ff4d6d,#f59e0b);color:#fff">👹 ท้าสู้บอสใหญ่ (พญามารไตรภูมิ)</button>
+    </div>
+  </div>
+</div>
+<div id="hv-coop-modal" role="dialog" aria-label="เล่นกับเพื่อน (PeerJS Co-op)">
+  <div class="hv-coop-box">
+    <div class="hv-craft-head">
+      <h3 style="color:#a5f3fc">👥 เล่นกับเพื่อน (ฟรี 0 บาท)</h3>
+      <button id="hv-coop-close" class="hv-qb-btn" type="button">ปิด</button>
+    </div>
+    <p style="margin:0 0 10px;font-size:12px;color:#cbd5e1;line-height:1.5">สร้างห้องแล้วส่งเลข 4 หลักให้เพื่อนกดเข้าร่วม เพื่อเดินสำรวจและตีบอสด้วยกัน (ใช้เน็ตเล็กน้อย ไม่ต้องเช่าเซิร์ฟเวอร์)</p>
+    <div style="display:flex;gap:8px">
+      <button id="hv-coop-host" class="hv-cbtn" type="button" style="flex:1;background:linear-gradient(135deg,#38bdf8,#a855f7);color:#fff">สร้างห้องใหม่</button>
+      <button id="hv-coop-copy" class="hv-qb-btn" type="button">คัดลอกเลข</button>
+    </div>
+    <input id="hv-coop-code" class="hv-coop-in" type="text" inputmode="numeric" maxlength="4" placeholder="เลขห้อง 4 หลัก">
+    <button id="hv-coop-join" class="hv-cbtn" type="button" style="width:100%;background:linear-gradient(135deg,#10b981,#38bdf8);color:#04242b">เข้าร่วมห้องเพื่อน</button>
+    <div id="hv-coop-status">ยังไม่ได้เชื่อมต่อ</div>
+    <div class="hv-emote-row">
+      <button class="hv-qb-btn" data-ping="👋 เพื่อน: สวัสดี!" type="button">👋 สวัสดี</button>
+      <button class="hv-qb-btn" data-ping="⚔️ เพื่อน: มาตีบอสกัน!" type="button">⚔️ ตีบอส</button>
+      <button class="hv-qb-btn" data-ping="🏠 เพื่อน: มาวังเราเร็ว!" type="button">🏠 มาวัง</button>
+    </div>
+  </div>
+</div>
+<div id="hv-quickbar" aria-label="แถบคำสั่งด่วนไตรภูมิแบบขยายได้">
+  <div class="hv-qb-group">
+    <button id="qbt-combat" class="hv-qb-tab" type="button" data-menu="qbm-combat">⚔️ สู้</button>
+    <div id="qbm-combat" class="hv-qb-menu" role="menu">
+      <div class="hv-qb-menu-hdr"><span>⚔️ ต่อสู้</span><span>▾</span></div>
+      <button id="qb-atk" class="hv-qb-btn gold" type="button" title="คีย์ 1">⚔️ โจมตี</button>
+      <button id="qb-wep-cycle" class="hv-qb-btn" type="button" title="คีย์ Z">🗡️ เปลี่ยนอาวุธ</button>
+      <button id="qb-cmode" class="hv-qb-btn" type="button" title="คีย์ X">🛡️ โหมดต่อสู้</button>
+    </div>
+  </div>
+  <div class="hv-qb-group">
+    <button id="qbt-build" class="hv-qb-tab" type="button" data-menu="qbm-build">🏗️ สร้าง</button>
+    <div id="qbm-build" class="hv-qb-menu" role="menu">
+      <div class="hv-qb-menu-hdr"><span>🏗️ สร้าง &amp; คราฟต์</span><span>▾</span></div>
+      <button id="qb-build" class="hv-qb-btn" type="button" title="คีย์ N / 2">🏗️ สร้างบ้าน</button>
+      <button id="qb-rot" class="hv-qb-btn" type="button" title="คีย์ Y / 3">🔄 หมุนชิ้นงาน</button>
+      <button id="qb-undo" class="hv-qb-btn" type="button" title="คีย์ 4">🗑️ รื้อชิ้นล่าสุด</button>
+      <button id="qb-craft" class="hv-qb-btn" type="button" title="คีย์ 6">🛠️ โต๊ะคราฟต์</button>
+    </div>
+  </div>
+  <div class="hv-qb-group">
+    <button id="qbt-power" class="hv-qb-tab" type="button" data-menu="qbm-power">✨ พลัง</button>
+    <div id="qbm-power" class="hv-qb-menu" role="menu">
+      <div class="hv-qb-menu-hdr"><span>✨ พลังเทพ</span><span>▾</span></div>
+      <button id="qb-spirit" class="hv-qb-btn" type="button" title="คีย์ I">👻 วิญญาณ</button>
+      <button id="qb-villa" class="hv-qb-btn" type="button" title="คีย์ 5">🏠 วัง</button>
+      <button id="qb-farm" class="hv-qb-btn" type="button" title="คีย์ U">🌾 ฟาร์ม</button>
+      <button id="qb-style" class="hv-qb-btn" type="button" title="คีย์ G">🎨 แต่งตัว</button>
+      <button id="qb-hudedit" class="hv-qb-btn gold" type="button">🎛️ ย้ายปุ่ม</button>
+    </div>
+  </div>
+  <button id="qb-coop" class="hv-qb-tab" type="button" title="คีย์ 7">👥 เพื่อน</button>
+</div>
 <div id="ov">
   <div id="ov-box">
+    <div class="hv-logo-wrap" aria-label="Peacetar Pink Celestial Logo">
+      <div class="hv-halo"></div>
+      <svg class="hv-logo-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="hvPickClip">
+            <path d="M22 36 C22 25, 38 22, 60 22 C82 22, 98 25, 98 36 C98 65, 80 90, 60 104 C40 90, 22 65, 22 36 Z"/>
+          </clipPath>
+          <linearGradient id="hvGoldL" x1="18" y1="16" x2="72" y2="86" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fff8e3"/>
+            <stop offset="100%" stop-color="#f3c969"/>
+          </linearGradient>
+          <linearGradient id="hvGoldR" x1="42" y1="32" x2="100" y2="104" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffd166"/>
+            <stop offset="55%" stop-color="#e89425"/>
+            <stop offset="100%" stop-color="#ff5fa8"/>
+          </linearGradient>
+          <linearGradient id="hvRing" x1="10" y1="18" x2="110" y2="104" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fff3c4"/>
+            <stop offset="50%" stop-color="#ffd166"/>
+            <stop offset="100%" stop-color="#ff6fb5"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="60" cy="19" rx="22" ry="5.5" stroke="#ffe599" stroke-width="2.4" fill="rgba(255,215,102,0.12)"/>
+        <g clip-path="url(#hvPickClip)">
+          <rect x="0" y="0" width="120" height="120" fill="url(#hvGoldL)"/>
+          <polygon points="104,18 120,18 120,120 14,120 34,88" fill="url(#hvGoldR)"/>
+          <line x1="28" y1="90" x2="96" y2="26" stroke="#23131d" stroke-width="4.2" stroke-linecap="round"/>
+          <line x1="28" y1="90" x2="96" y2="26" stroke="url(#hvRing)" stroke-width="1.3" stroke-linecap="round" opacity="0.75"/>
+        </g>
+        <path d="M22 36 C22 25, 38 22, 60 22 C82 22, 98 25, 98 36 C98 65, 80 90, 60 104 C40 90, 22 65, 22 36 Z" stroke="url(#hvRing)" stroke-width="2.2"/>
+        <path d="M40 39 H80 V51 H66 V82 C66 85.5 63.3 88 60 88 C56.7 88 54 85.5 54 82 V51 H40 V39 Z" fill="#23131d"/>
+        <circle cx="96" cy="24" r="4.8" fill="#ff6fb5"/>
+        <circle cx="105" cy="16" r="2.9" fill="#ffe599"/>
+        <path d="M20 20 L22 25 L27 27 L22 29 L20 34 L18 29 L13 27 L18 25 Z" fill="#fff6d6" opacity="0.9"/>
+      </svg>
+    </div>
+    <div class="hv-kicker">PEACETAR PINK • 3D UNIVERSE</div>
     <h1 id="ovh">ทางขึ้นสวรรค์: 3 มิติ</h1>
-    <p id="ovp">แยกโลกออกเป็น <b>3 มิติที่แท้จริง</b> — <b>มิติสวรรค์</b> (ตำหนักทอง, ตำหนักจันทรา, ตำหนักสุริยา, เมืองสวรรค์, ป่าหิมพานต์, พญานาค, ครุฑ, วงแหวนทอง), <b>มิตินรก</b> (แม่น้ำลาวา, ยมบาล) และ <b>มิติโลกมนุษย์ → อวกาศ</b> (ตึกรามบ้านช่อง มนุษย์ รถขับได้ และบินขึ้นไปเห็นโลกกลม ดาวเคราะห์ ยานอวกาศ และหลุมดำ!)</p>
+    <div class="hv-creator">
+      <img src="data:image/webp;base64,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" alt="ต้า Peacetar Pink">
+      <div class="hv-creator-txt">
+        <b>ผู้สร้าง: ต้า (Peacetar Pink)</b>
+        <span>พีสต้าพิ้ง • จักรวาลไตรภูมิ 3 มิติ</span>
+      </div>
+    </div>
+    <p id="ovp">แยกโลกออกเป็น <b>3 มิติที่แท้จริง</b> — <b>มิติสวรรค์</b> (ตำหนักทอง, จันทรา, สุริยา, เมืองสวรรค์, ป่าหิมพานต์, พญานาค, ครุฑ), <b>มิตินรก</b> (แม่น้ำลาวา, ยมบาล) และ <b>มิติโลกมนุษย์ → อวกาศ</b> (ขับรถได้ บินออกนอกโลกเห็นดาวเคราะห์และหลุมดำ)</p>
     <div id="ov-realms">
       <button class="ov-pill" data-start="city" type="button">เข้าสู่มิติสวรรค์</button>
       <button class="ov-pill" data-start="himmapan" type="button">ป่าหิมพานต์ &amp; พญานาค</button>
@@ -723,12 +1199,13 @@ body.photo-mode #topbar,body.photo-mode #compass,body.photo-mode #warpbar,body.p
       <button class="ov-pill" data-start="earth" type="button">โลกมนุษย์ (ขับรถได้!)</button>
       <button class="ov-pill" data-start="space" type="button">อวกาศ &amp; หลุมดำ</button>
     </div>
-    <button id="ovb" type="button">เริ่มการเดินทาง</button>
+    <button id="ovb" type="button">▶ เข้าสู่เกม</button>
     <div id="ov-keys">WASD เดิน/ขับรถ &bull; ลากเมาส์ มอง &bull; Space โดด/บิน &bull; E/C ลง &bull; Shift พุ่ง &bull; F คุย/อ่านศิลา &bull; R ขี่สัตว์/ขับรถ &bull; Q คลื่นแสง &bull; G ชุด&amp;ภูตคู่ใจ &bull; L โคมลอย &bull; V อากาศ &bull; P ถ่ายรูป &bull; T เวลา &bull; M นั่งสมาธิ</div>
   </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -826,7 +1303,50 @@ const SURFS={heaven:[],earth:[],narok:[],alien:[],dino:[],ocean:[],crystal:[]};
 const addSurfC=(dim,x,z,y,r)=>SURFS[dim].push({y,t:(px,pz)=>Math.hypot(px-x,pz-z)<r});
 const addSurfB=(dim,cx,cz,y,hx,hz)=>SURFS[dim].push({y,t:(px,pz)=>Math.abs(px-cx)<hx&&Math.abs(pz-cz)<hz});
 const ground=(x,z,y)=>{let h=-1e9;for(const s of SURFS[activeDim]){if(s.y<=y+.9&&s.y>h&&s.t(x,z))h=s.y}return h};
-const addG=(grp,m,x,y,z,sh=1)=>{m.position.set(x,y,z);if(sh)m.castShadow=m.receiveShadow=true;grp.add(m);return m};
+const AUTO_SOLIDS=[];
+const _grpDimMap=new Map([[heavenGroup,'heaven'],[earthGroup,'earth'],[narokGroup,'narok'],[alienGroup,'alien'],[dinoGroup,'dino'],[oceanGroup,'ocean'],[crystalGroup,'crystal']]);
+function _regAutoSolid(dim,m,ox=0,oy=0,oz=0){
+  if(!dim||!m||!m.isMesh||!m.geometry||!m.geometry.parameters)return;
+  if(m.material&&(m.material.depthWrite===false||m.material.blending===THREE.AdditiveBlending))return;
+  const g=m.geometry,t=g.type||'',p=g.parameters||{};
+  const sx=Math.abs(m.scale?m.scale.x:1),sy=Math.abs(m.scale?m.scale.y:1),sz=Math.abs(m.scale?m.scale.z:1);
+  const cx=ox+m.position.x,cy=oy+m.position.y,cz=oz+m.position.z;
+  const rot=m.rotation?(m.rotation.y||0):0;
+  if(t==='CylinderGeometry'){
+    const h=(p.height||0)*sy;
+    const r=Math.max(p.radiusTop||0,p.radiusBottom||0)*Math.max(sx,sz);
+    // Pillars, columns, tree trunks, pedestals — skip flat circular floor discs (h<0.9) and giant islands (r>4.8)
+    if(h>=0.9&&r>=0.18&&r<=4.8){
+      AUTO_SOLIDS.push({dim,cx,cz,hx:r,hz:r,yMin:cy-h/2,yMax:cy+h/2,rot:0});
+    }
+  }else if(t==='BoxGeometry'){
+    const w=(p.width||0)*sx,h=(p.height||0)*sy,d=(p.depth||0)*sz;
+    // Walls, counters, blocks, skyscrapers — skip flat floors/rugs/bridges (h<0.78) and giant world plates
+    if(h>=0.78&&w>=0.2&&d>=0.2&&!(w>26&&d>26)){
+      // Skip palace front lintel/top beams floating far above head? yMin check handles that automatically!
+      AUTO_SOLIDS.push({dim,cx,cz,hx:w/2,hz:d/2,yMin:cy-h/2,yMax:cy+h/2,rot});
+    }
+  }else if(t==='ConeGeometry'){
+    const h=(p.height||0)*sy,r=(p.radius||0)*Math.max(sx,sz);
+    // Narrow spires/chedi bodies (skip wide elevated roofs)
+    if(h>=1.5&&r>=0.3&&r<=3.4){
+      AUTO_SOLIDS.push({dim,cx,cz,hx:r*0.75,hz:r*0.75,yMin:cy-h/2,yMax:cy+h/2,rot:0});
+    }
+  }
+}
+const addG=(grp,m,x,y,z,sh=1)=>{
+  m.position.set(x,y,z);
+  if(sh)m.castShadow=m.receiveShadow=true;
+  grp.add(m);
+  const dim=_grpDimMap.get(grp);
+  if(dim){
+    if(m.isMesh)_regAutoSolid(dim,m,0,0,0);
+    else if(m.children&&m.children.length){
+      m.children.forEach(ch=>{if(ch.isMesh)_regAutoSolid(dim,ch,x,y,z)});
+    }
+  }
+  return m;
+};
 
 function makeIsland(grp,dim,x,y,z,r,topMat,rockCol=0xe9dcc8,rimMat=gold){
   addSurfC(dim,x,z,y,r-.4);
@@ -957,6 +1477,41 @@ addG(heavenGroup,new THREE.Mesh(new THREE.BoxGeometry(.9,.18,.65),new THREE.Mesh
 // 4) Wardrobe Mirror (ตู้เสื้อผ้าทิพย์)
 addG(heavenGroup,new THREE.Mesh(new THREE.BoxGeometry(2.2,3.4,.55),gold),-6.5,1.7,47.5);
 addG(heavenGroup,new THREE.Mesh(new THREE.BoxGeometry(1.5,2.6,.6),silverMat),-6.5,1.8,47.55);
+// Real Palace Walls, Windows, Curtains & Inner Room Dividers (ผนังกั้นห้องจริง)
+const pWallMat=new THREE.MeshStandardMaterial({color:0xfff3d6,roughness:.45,metalness:.12});
+const pCurtainMat=new THREE.MeshStandardMaterial({color:0xffb8d9,roughness:.65,metalness:.05,transparent:true,opacity:.68,side:THREE.DoubleSide});
+const pGlassMat=new THREE.MeshStandardMaterial({color:0xbef2ff,roughness:.15,metalness:.3,transparent:true,opacity:.42,emissive:0x1b4f6e,emissiveIntensity:.25});
+// Back wall (behind lotus bath pool, with window opening)
+addG(heavenGroup,new THREE.Mesh(new THREE.BoxGeometry(6.2,6.4,.42),pWallMat),-5.6,3.2,52.8);
+addG(heavenGroup,new THREE.Mesh(new THREE.BoxGeometry(6.2,6.4,.42),pWallMat),5.6,3.2,52.8);
+addG(heavenGroup,new THREE.Mesh(new THREE.BoxGeometry(5.2,1.6,.42),pWallMat),0,5.6,52.8);
+addG(heavenGroup,new THREE.Mesh(new THREE.BoxGeometry(5.2,1.5,.42),pWallMat),0,.75,52.8);
+addG(heavenGroup,new THREE.Mesh(new THREE.BoxGeometry(5.0,3.3,.14),pGlassMat),0,3.15,52.8);
+// Left & Right side walls with glass window panels
+[-8.55,8.55].forEach(sx=>{
+  addG(heavenGroup,new THREE.Mesh(new THREE.BoxGeometry(.42,6.4,3.8),pWallMat),sx,3.2,39.3);
+  addG(heavenGroup,new THREE.Mesh(new THREE.BoxGeometry(.42,6.4,3.8),pWallMat),sx,3.2,50.8);
+  addG(heavenGroup,new THREE.Mesh(new THREE.BoxGeometry(.42,1.6,7.8),pWallMat),sx,5.6,45.0);
+  addG(heavenGroup,new THREE.Mesh(new THREE.BoxGeometry(.42,1.5,7.8),pWallMat),sx,.75,45.0);
+  addG(heavenGroup,new THREE.Mesh(new THREE.BoxGeometry(.14,3.3,7.6),pGlassMat),sx,3.15,45.0);
+  // Decorative gold trim rail
+  addG(heavenGroup,new THREE.Mesh(new THREE.BoxGeometry(.56,.26,15.4),goldBright),sx,6.45,45.0);
+});
+// Front flanking walls (leaving a wide doorway arch x in [-3.4, 3.4])
+addG(heavenGroup,new THREE.Mesh(new THREE.BoxGeometry(5.2,6.4,.42),pWallMat),-6.0,3.2,37.4);
+addG(heavenGroup,new THREE.Mesh(new THREE.BoxGeometry(5.2,6.4,.42),pWallMat),6.0,3.2,37.4);
+addG(heavenGroup,new THREE.Mesh(new THREE.BoxGeometry(7.0,1.4,.48),goldBright),0,5.9,37.4);
+// Privacy Room Dividers separating Bedroom / Lotus Bath / Kitchen
+addG(heavenGroup,new THREE.Mesh(new THREE.BoxGeometry(.24,4.2,5.6),gold), -2.4,2.1,42.2);
+addG(heavenGroup,new THREE.Mesh(new THREE.BoxGeometry(.08,3.6,5.2),pCurtainMat), -2.4,2.0,42.2);
+// Silk privacy curtains flanking the Lotus Bath Pool
+[-4.2,4.2].forEach(cx=>{
+  addG(heavenGroup,new THREE.Mesh(new THREE.BoxGeometry(1.9,4.2,.12),pCurtainMat),cx,2.2,46.0);
+  addG(heavenGroup,new THREE.Mesh(new THREE.BoxGeometry(2.1,.18,.22),goldBright),cx,4.35,46.0);
+});
+// Soft inner floor carpet
+const vRug=new THREE.Mesh(new THREE.BoxGeometry(15.2,.12,13.6),new THREE.MeshStandardMaterial({color:0xf8e7ca,roughness:.75}));
+addG(heavenGroup,vRug,0,.06,44.4,0);
 makeLantern(heavenGroup,-9,0,36,0xffd866);makeLantern(heavenGroup,9,0,36,0xffd866);
 makeLantern(heavenGroup,-9,0,52,0xffa3d6);makeLantern(heavenGroup,9,0,52,0xffa3d6);
 // Fairytale Palace Courtyard Wall (leaving wide front entrance at z~29.8)
@@ -1696,7 +2251,7 @@ const showToast=t=>{const el=$('toast');el.textContent=t;el.classList.add('show'
 const pl={x:28,y:0,z:8,yaw:-.7,pitch:-.06,vx:0,vy:0,vz:0};
 let fly=false,onG=true,pj=false,hd=Math.PI,wf=0,got=0,open=false,started=false,boosting=false;
 let activeMount=null,nearbyMount=null,nearbyNpc=null,meditating=false,nearbyMedPad=null,medAngle=0,lanternCount=0;
-const K={};let mv={x:0,y:0},joyId=null,lookId=null,lx=0,ly=0,jc={x:0,y:0},jbHeld=false,dbHeld=false,bbHeld=false;
+const K={};let mv={x:0,y:0},joyId=null,lookId=null,lx=0,ly=0,jc={x:0,y:0},jbHeld=false,dbHeld=false,bbHeld=false,lastCamTouchT=-99;
 
 function setDimension(dim){
   activeDim=dim;
@@ -1769,7 +2324,20 @@ function mountClosest(){
     if(wasCar){pl.y=.5;fly=false}else{fly=true;pl.vy=2}
     showToast(wasCar?'ลงจากรถแล้ว':'ลงจากหลังสัตว์ทิพย์แล้ว');chime([7,0],523,.08);return;
   }
-  if(!nearbyMount){showHint('เข้าใกล้พญานาค พญาครุฑ ช้างเอราวัณ ยูนิคอร์น หรือรถยนต์ แล้วกด R');return}
+  if(!nearbyMount){
+    // GTA-style smart call: bring the closest mount/car in this dimension straight to the player!
+    if(activeDim==='heaven'){
+      const m=NP.find(c=>c.rideName)||nagas[0]||null;
+      if(m){if(m.segs){m.segs[0].position.set(pl.x,pl.y+.4,pl.z);}else if(m.o&&m.o.g){m.o.g.position.set(pl.x,pl.y+.2,pl.z);}nearbyMount=m;}
+    }else if(activeDim==='earth'&&cars.length){
+      const c=cars[0];c.g.position.set(pl.x,0,pl.z);nearbyMount=c;
+    }else if(activeDim==='dino'&&dinos.length){
+      const d=dinos[0];d.g.position.set(pl.x,0,pl.z);nearbyMount=d;
+    }else{
+      showToast('มิตินี้ลองบินด้วยปุ่ม บิน/โดด หรือวาร์ปไปสวรรค์/โลกเพื่อขี่สัตว์และขับรถ!');return;
+    }
+    if(!nearbyMount){showToast('ยังไม่มีสัตว์ขี่หรือรถในมิตินี้');return;}
+  }
   activeMount=nearbyMount;activeMount.riding=true;
   if(activeMount.isCar){fly=false;onG=true;pl.y=0;showToast('ขับรถยนต์! WASD/จอยเพื่อขับ กด R เพื่อลง')}
   else if(activeMount.isDino){fly=false;onG=true;pl.y=5.6;showToast('ขึ้นขี่ไดโนเสาร์คอยาวแล้ว! กด R เพื่อลง')}
@@ -1844,8 +2412,8 @@ function spawnEnemy(dim,grp,name,x,y,z,maxHp,col,opts={}){
 // Heaven: 2 harmless sparring dummies + 1 hostile fighter + 1 mini-boss
 spawnEnemy('heaven',heavenGroup,'หุ่นฝึกยุทธ์ทอง 1',22,0,4,180,0xe5a93c,{aggro:false});
 spawnEnemy('heaven',heavenGroup,'หุ่นฝึกยุทธ์ทอง 2',26,0,-6,220,0xe5a93c,{aggro:false});
-spawnEnemy('heaven',heavenGroup,'ยักษ์จำลองฝึกยุทธ์',44,0,4,280,0xd94848,{aggro:true,speed:5.8,atkDmg:7,aggroRange:20});
-spawnEnemy('heaven',heavenGroup,'พญายักษ์สุวรรณ (บอส)',52,0,-10,900,0x9e1d20,{aggro:true,isBoss:true,isRanged:true,speed:4.8,atkDmg:13,atkRange:24,aggroRange:38});
+spawnEnemy('heaven',heavenGroup,'ยักษ์จำลองฝึกยุทธ์',44,0,4,280,0xe5a93c,{aggro:false,speed:5.0,atkDmg:5,aggroRange:0});
+spawnEnemy('narok',narokGroup,'พญายักษ์สุวรรณ (บอส)',22,0,-40,900,0x9e1d20,{aggro:true,isBoss:true,isRanged:true,speed:4.8,atkDmg:13,atkRange:24,aggroRange:24});
 
 // Narok: lava demon + Fire Demon Boss
 spawnEnemy('narok',narokGroup,'อสูรลาวา',0,0,-18,320,0xc93018,{aggro:true,speed:6.8,atkDmg:10,aggroRange:30});
@@ -1950,7 +2518,7 @@ function damageEnemy(e,dmg,crit=false){
   if(e.hp<=0){
     playerKi=Math.min(100,playerKi+(e.isBoss?60:28));
     playerHp=Math.min(100,playerHp+(e.isBoss?35:8));
-    const rewardG=e.isBoss?150:(e.isPolice?20:25);if(typeof addGold==='function')addGold(rewardG);showToast(e.isBoss?`ปราบบอส ${e.name} สำเร็จ! +${rewardG} ทอง`:`โค่น ${e.name}! +${rewardG} ทอง`);
+    const rewardG=e.isBoss?150:(e.isPolice?20:25);const dropMeat=e.isBoss?3:1;harvestInv.raw_meat=(harvestInv.raw_meat||0)+dropMeat;if(typeof renderCookUI==='function')renderCookUI();if(typeof addGold==='function')addGold(rewardG);showToast(e.isBoss?`ปราบบอส ${e.name}! +${rewardG} ทอง +เนื้อดิบ x${dropMeat}`:`โค่น ${e.name}! +${rewardG} ทอง +เนื้อดิบ x${dropMeat}`);
     chime([0,4,7,12],e.isBoss?659:523,.18);
     for(let i=0;i<(e.isBoss?14:6);i++)spawnTrail(e.g.position.x+(Math.random()-.5)*3,e.g.position.y+1.4,e.g.position.z+(Math.random()-.5)*3,0xffd85c,e.isBoss?3.0:2.1);
     if(e.tempPolice){
@@ -1999,6 +2567,17 @@ function performAttack(){
     const dist=Math.hypot(e.g.position.x-pl.x,e.g.position.y-pl.y,e.g.position.z-pl.z);
     if(dist<w.range+(e.isBoss?1.6:0))damageEnemy(e,dmg,isFinisher);
   });
+  // Hit Giant Seraphim & Giant Red Dragon in Heaven outer sky
+  if(activeDim==='heaven'){if(typeof hitSeraphim==='function')hitSeraphim(dmg);if(typeof hitRedDragon==='function')hitRedDragon(dmg);}
+  // Open Co-op PvP: no friendly-fire lock — friends can spar/fight freely!
+  if(hvFriend&&hvFriend.active&&hvFriend.dim===activeDim&&typeof hvConn!=='undefined'&&hvConn&&hvConn.open){
+    const fd=Math.hypot(hvFriend.x-pl.x,hvFriend.y-pl.y,hvFriend.z-pl.z);
+    if(fd<6.8){
+      try{hvConn.send({t:'pvp',dmg:dmg,fin:!!isFinisher});}catch(e){}
+      shakeAmt=Math.max(shakeAmt,.16);
+      showToast('⚔️ ฟันโดนเพื่อน -'+dmg+'!');
+    }
+  }
 }
 
 function fireEnergyBeam(){
@@ -2041,7 +2620,15 @@ const BUILD_ITEMS=[
   {id:'lotus_pool',name:'สระบัวแก้ว'},
   {id:'tree',name:'ต้นไม้ทิพย์'},
   {id:'sofa',name:'ตั่งทองนุ่ม'},
-  {id:'fence',name:'กำแพงแก้ว'}
+  {id:'fence',name:'กำแพงแก้ว'},
+  {id:'wall_gold',name:'ผนังทอง'},
+  {id:'wall_glass',name:'ผนังกระจก'},
+  {id:'door_arch',name:'ซุ้มประตู'},
+  {id:'window_wall',name:'ผนังหน้าต่าง'},
+  {id:'roof_tile',name:'หลังคาสวรรค์'},
+  {id:'pillar_gold',name:'เสาวิหารทอง'},
+  {id:'screen',name:'ฉากกั้นห้อง'},
+  {id:'floor_tile',name:'พื้นหินอ่อน'}
 ];
 const dimGroupMap={heaven:heavenGroup,narok:narokGroup,earth:earthGroup,alien:alienGroup,dino:dinoGroup,ocean:oceanGroup,crystal:crystalGroup};
 let buildMode=false,buildType='pavilion',buildRot=0,buildSnap=true,buildGhost=null;
@@ -2099,6 +2686,39 @@ function mkBuildMesh(type,isGhost=false){
     addM(new THREE.BoxGeometry(3.4,.22,.32),0xffd85c,0,.11,0);
     addM(new THREE.BoxGeometry(3.4,.18,.28),0xffd85c,0,1.18,0);
     [-1.4,-.7,0,.7,1.4].forEach(px=>addM(new THREE.CylinderGeometry(.09,.11,1.05,8),0xe0f8ff,px,.65,0,0x55a8c9,.35));
+  }else if(type==='wall_gold'){
+    addM(new THREE.BoxGeometry(3.6,3.4,.34),0xfff2d2,0,1.7,0);
+    addM(new THREE.BoxGeometry(3.7,.22,.42),0xf5c84c,0,3.4,0,0x664400,.2);
+    addM(new THREE.BoxGeometry(3.7,.24,.42),0xd99b26,0,.12,0);
+  }else if(type==='wall_glass'){
+    addM(new THREE.BoxGeometry(3.6,.22,.36),0xf5c84c,0,.11,0);
+    addM(new THREE.BoxGeometry(3.6,.22,.36),0xf5c84c,0,3.4,0);
+    [-1.7,1.7].forEach(px=>addM(new THREE.BoxGeometry(.22,3.4,.36),0xf5c84c,px,1.7,0));
+    const gl=addM(new THREE.BoxGeometry(3.2,3.0,.12),0xbef2ff,0,1.7,0,0x1d688a,.32);gl.material.transparent=true;gl.material.opacity=.46;
+  }else if(type==='door_arch'){
+    [-1.5,1.5].forEach(px=>addM(new THREE.BoxGeometry(.55,3.5,.42),0xf5c84c,px,1.75,0,0x664400,.2));
+    addM(new THREE.BoxGeometry(3.7,.6,.46),0xffd85c,0,3.55,0,0x774e00,.25);
+    addM(new THREE.ConeGeometry(.42,1.1,4),0xff6fb5,0,4.35,0,0x7a1f4b,.35);
+  }else if(type==='window_wall'){
+    addM(new THREE.BoxGeometry(3.6,.95,.34),0xfff2d2,0,.48,0);
+    addM(new THREE.BoxGeometry(3.6,.8,.34),0xfff2d2,0,3.0,0);
+    [-1.35,1.35].forEach(px=>addM(new THREE.BoxGeometry(.9,1.7,.34),0xfff2d2,px,1.8,0));
+    const wg=addM(new THREE.BoxGeometry(1.8,1.7,.12),0xbef2ff,0,1.8,0,0x1d688a,.3);wg.material.transparent=true;wg.material.opacity=.48;
+    addM(new THREE.BoxGeometry(3.7,.2,.42),0xf5c84c,0,3.4,0);
+  }else if(type==='roof_tile'){
+    const rf=addM(new THREE.BoxGeometry(4.0,.3,4.0),0xb82b24,0,.22,0,0x330806,.18);rf.rotation.z=.0;
+    addM(new THREE.BoxGeometry(4.15,.16,4.15),0xffd85c,0,.06,0,0x664400,.22);
+  }else if(type==='pillar_gold'){
+    addM(new THREE.BoxGeometry(.85,.28,.85),0xf0e2c6,0,.14,0);
+    addM(new THREE.CylinderGeometry(.26,.3,3.2,12),0xffd166,0,1.85,0,0x664400,.24);
+    addM(new THREE.BoxGeometry(.8,.24,.8),0xf5c84c,0,3.45,0);
+  }else if(type==='screen'){
+    addM(new THREE.BoxGeometry(2.6,.18,.26),0xd99b26,0,.09,0);
+    [-1.2,0,1.2].forEach(px=>addM(new THREE.BoxGeometry(.12,2.4,.18),0xf5c84c,px,1.28,0));
+    const sc=addM(new THREE.BoxGeometry(2.4,2.1,.08),0xffb8d9,0,1.3,0,0x7a1f4b,.25);sc.material.transparent=true;sc.material.opacity=.68;
+  }else if(type==='floor_tile'){
+    addM(new THREE.BoxGeometry(3.6,.18,3.6),0xf4ead8,0,.09,0);
+    addM(new THREE.BoxGeometry(3.62,.05,3.62),0xffd866,0,.2,0,0x664400,.12);
   }
   if(isGhost){
     g.traverse(o=>{if(o.isMesh&&o.material){o.material.emissive.setHex(0x38ffd0);o.material.emissiveIntensity=.45}});
@@ -2381,12 +3001,14 @@ function tryPalaceInteract(){
 
 /* ============ The Sims Daily Life: Lotus Pool Bath & Royal Cooking ============ */
 let cookMode=false,foodAtkTimer=0,foodRegenTimer=0,bathFxCd=0;
-let harvestInv={lotus:2,mango:1,star:0,herb:0};
+let harvestInv={lotus:2,mango:1,star:0,herb:0,raw_meat:2,dragon_meat:0};
 const RECIPES=[
   {id:'lotus_tea',ing:'lotus',name:'น้ำบัวแก้ว',desc:'ฟื้น HP+60 • KI+40 • สงบ+25'},
   {id:'mango_rice',ing:'mango',name:'ข้าวเหนียวมะม่วงทอง',desc:'ฟื้น HP เต็ม • พลัง+40 • อิ่มใจ+35'},
   {id:'star_curry',ing:'star',name:'แกงดาวเรืองแสง',desc:'บัฟพลังโจมตี +35% นาน 60 วิ • KI เต็ม'},
-  {id:'himm_elixir',ing:'herb',name:'โอสถหิมพานต์',desc:'ฟื้น HP ต่อเนื่อง 45 วิ • อารมณ์เต็ม 100%'}
+  {id:'himm_elixir',ing:'herb',name:'โอสถหิมพานต์',desc:'ฟื้น HP ต่อเนื่อง 45 วิ • อารมณ์เต็ม 100%'},
+  {id:'steak_grill',ing:'raw_meat',name:'สเต็กเนื้อย่าง',desc:'ฟื้น HP+80 • KI+50 • พลัง+45 • อิ่มใจ+30'},
+  {id:'dragon_steak',ing:'dragon_meat',name:'สเต็กมังกรแดง',desc:'HP เต็ม • บัฟตีแรง +50% นาน 90 วิ • ฟื้นเลือด 60 วิ'}
 ];
 try{
   const sv=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');
@@ -2397,7 +3019,7 @@ function renderCookUI(){
   const cl=$('cook-list');if(!cl)return;
   cl.innerHTML=RECIPES.map(r=>{
     const cnt=harvestInv[r.ing]||0;
-    const ingInfo=CROPS.find(c=>c.id===r.ing);
+    const ingInfo=CROPS.find(c=>c.id===r.ing)||{raw_meat:{name:'เนื้อดิบ'},dragon_meat:{name:'เนื้อมังกรแดง'}}[r.ing];
     return `<div class="ck-row"><div class="ck-info"><div class="ck-name">${r.name}</div><div class="ck-desc">${r.desc} • ใช้${ingInfo?ingInfo.name:r.ing} (${cnt})</div></div><button class="ck-btn" data-cook="${r.id}" ${cnt>0?'':'disabled'} type="button">ปรุงกิน</button></div>`;
   }).join('');
   cl.querySelectorAll('[data-cook]').forEach(b=>b.addEventListener('click',e=>{
@@ -2427,6 +3049,16 @@ function cookDish(id){
     if(typeof needEnergy!=='undefined')needEnergy=100;
     if(typeof needJoy!=='undefined')needJoy=100;
     if(typeof needCalm!=='undefined')needCalm=100;
+  }else if(id==='steak_grill'){
+    playerHp=Math.min(100,playerHp+80);playerKi=Math.min(100,playerKi+50);
+    if(typeof needEnergy!=='undefined')needEnergy=Math.min(100,needEnergy+45);
+    if(typeof needJoy!=='undefined')needJoy=Math.min(100,needJoy+30);
+    showToast('🥩 กินสเต็กเนื้อย่างแล้ว! อร่อยฟื้นพลัง +80 HP');
+  }else if(id==='dragon_steak'){
+    foodAtkTimer=90;foodRegenTimer=60;playerHp=100;playerKi=100;
+    if(typeof needEnergy!=='undefined')needEnergy=100;
+    if(typeof needJoy!=='undefined')needJoy=100;
+    showToast('🐉 กินสเต็กมังกรแดง! บัฟตีแรง +50% นาน 90 วิ!');
   }
   saveProgress();renderCookUI();
   chime([0,4,7,12],659,.14);
@@ -2551,7 +3183,7 @@ function drawMinimap(){
 /* Events */
 const lockLandscape=()=>{try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}catch(_){}};
 function beginGame(startKey='city'){const ov=$('ov');ov.style.display='none';ov.style.pointerEvents='none';started=true;try{warpTo(startKey)}catch(_){}startAudio();lockLandscape();ensureLoop()}
-$('ovb').addEventListener('click',e=>{e.stopPropagation();beginGame('city')});
+$('ovb').addEventListener('click',e=>{e.stopPropagation();try{if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{});}catch(_){}beginGame('city')});
 document.querySelectorAll('.ov-pill').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();beginGame(b.dataset.start)}));
 document.querySelectorAll('#warpbar .chip').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();startAudio();warpTo(b.dataset.warp)}));
 $('quest-pill').addEventListener('click',e=>{e.stopPropagation();if(questStage===0)warpTo('palace');else if(questStage===1)warpTo('himmapan');else if(questStage===2)warpTo('city')});
@@ -2589,7 +3221,73 @@ $('fd-heal').addEventListener('click',e=>{e.stopPropagation();if(goldCoins<40){s
 $('fd-pow').addEventListener('click',e=>{e.stopPropagation();const cost=Math.round(100*atkMult);if(goldCoins<cost){showToast(`ทองไม่พอ (ต้องการ ${cost})`);return}atkMult=+(atkMult+0.2).toFixed(2);addGold(-cost);renderFarmUI();chime([0,7,12],659,.14);showToast(`อัปเกรดพลังโจมตีเป็น ${Math.round(atkMult*100)}%!`)});
 $('desk-atk').addEventListener('click',e=>{e.stopPropagation();performAttack()});
 $('desk-beam').addEventListener('click',e=>{e.stopPropagation();fireEnergyBeam()});
-$('atk-btn').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();performAttack()});
+
+/* ============ Naraka-style Combat: Charge Focus / Parry-Deflect / Dodge-Roll ============ */
+let atkCharging=false,atkChargeT=0,parryTimer=0,dodgeTimer=0,dodgeCd=0,dodgeSpin=0;
+function triggerParry(){
+  if(!started||parryTimer>0.2)return;
+  atkCharging=false;atkChargeT=0;
+  const ab=$('atk-btn');if(ab)ab.classList.remove('charging');
+  const ch=$('charge-hud');if(ch)ch.classList.remove('show');
+  parryTimer=0.72;
+  const pb=$('parry-btn');if(pb)pb.classList.add('parry-on');
+  setTimeout(()=>{const p2=$('parry-btn');if(p2&&parryTimer<=0)p2.classList.remove('parry-on');},760);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(1.3,.12,8,28),new THREE.MeshBasicMaterial({color:0xfef08a,transparent:true,opacity:.92,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));
+  ring.rotation.x=Math.PI/2;ring.position.set(pl.x,pl.y+1.2,pl.z);S.add(ring);pulseWaves.push({mesh:ring,r:1,life:.5});
+  chime([0,7,12],698,.11);
+  showToast('🛡️ ตั้งรับ/ปัดป้อง! (กันดาเมจชั่วขณะ)');
+}
+function triggerDodgeRoll(){
+  if(!started||dodgeCd>0)return;
+  // Cancel charge cleanly just like Naraka!
+  if(atkCharging){
+    atkCharging=false;atkChargeT=0;
+    const ab=$('atk-btn');if(ab)ab.classList.remove('charging');
+    const ch=$('charge-hud');if(ch)ch.classList.remove('show');
+  }
+  dodgeTimer=0.45;dodgeCd=0.85;dodgeSpin=Math.PI*2;
+  const fx=-Math.sin(pl.yaw),fz=-Math.cos(pl.yaw);
+  const dx=(Math.hypot(mv.x,mv.y)>0.15)?(mv.x*Math.cos(pl.yaw)+mv.y*Math.sin(pl.yaw)):fx;
+  const dz=(Math.hypot(mv.x,mv.y)>0.15)?(-mv.x*Math.sin(pl.yaw)+mv.y*Math.cos(pl.yaw)):fz;
+  const dl=Math.hypot(dx,dz)||1;
+  pl.vx=(dx/dl)*19;pl.vz=(dz/dl)*19;
+  spawnTrail(pl.x,pl.y+1.0,pl.z,0x7dd3fc,2.0);
+  chime([0,5],587,.08);
+  showToast('💨 กลิ้งหลบ! (อมตะ 0.45วิ)');
+}
+function releaseChargedAttack(){
+  if(!atkCharging)return;
+  const full=(atkChargeT>=0.52);
+  atkCharging=false;atkChargeT=0;
+  const ab=$('atk-btn');if(ab)ab.classList.remove('charging');
+  const ch=$('charge-hud');if(ch)ch.classList.remove('show');
+  if(full){
+    // Blue Focus Strike! 2.4x damage + shockwave ring
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(1.6,.22,10,32),new THREE.MeshBasicMaterial({color:0x38bdf8,transparent:true,opacity:.96,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));
+    ring.rotation.x=Math.PI/2;ring.position.set(pl.x,pl.y+1.1,pl.z);S.add(ring);pulseWaves.push({mesh:ring,r:1.5,life:.75});
+    performAttack();performAttack();
+    shakeAmt=0.28;
+    chime([0,4,7,12],784,.16);
+    showToast('⚡ ท่าชาร์จพลังฟ้า! ดาเมจแรงพิเศษ!');
+  }else{
+    performAttack();
+  }
+}
+const _parryEl=$('parry-btn');
+if(_parryEl)_parryEl.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();triggerParry();});
+const _bbEl=$('bb');
+if(_bbEl)_bbEl.addEventListener('pointerdown',e=>{triggerDodgeRoll();});
+window.addEventListener('keydown',e=>{
+  if(!started)return;
+  if(e.code==='KeyB')triggerParry();
+  else if(e.code==='ShiftLeft'||e.code==='ShiftRight')triggerDodgeRoll();
+});
+
+const _abN=$('atk-btn');
+_abN.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();atkCharging=true;atkChargeT=0;_abN.classList.add('charging');const ch=$('charge-hud');if(ch)ch.classList.add('show');});
+_abN.addEventListener('pointerup',e=>{e.preventDefault();e.stopPropagation();releaseChargedAttack();});
+_abN.addEventListener('pointercancel',()=>releaseChargedAttack());
+_abN.addEventListener('pointerleave',()=>{if(atkCharging)releaseChargedAttack();});
 $('beam-btn').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();fireEnergyBeam()});
 $('pb').addEventListener('click',e=>{e.stopPropagation();triggerPulse()});
 $('mb').addEventListener('click',e=>{e.stopPropagation();mountClosest()});
@@ -2616,7 +3314,7 @@ addEventListener('keydown',e=>{
   K[e.code]=1;
   if(e.code==='Digit1')warpTo('city');else if(e.code==='Digit2')warpTo('narok');else if(e.code==='Digit3')warpTo('earth');else if(e.code==='Digit4')warpTo('space');else if(e.code==='Digit5')warpTo('alien');else if(e.code==='Digit6')warpTo('dino');else if(e.code==='Digit7')warpTo('ocean');else if(e.code==='Digit8')warpTo('crystal');
   else if(e.code==='KeyF'){if(dlgBox.classList.contains('open'))closeDialogue();else if(tryPalaceInteract())return;else if(nearbyNpc)openDialogue(nearbyNpc)}
-  else if(e.code==='KeyR')mountClosest();else if(e.code==='KeyQ')triggerPulse();else if(e.code==='KeyJ')performAttack();else if(e.code==='KeyK')fireEnergyBeam();else if(e.code==='KeyZ')cycleWeapon();else if(e.code==='KeyX')toggleCombatMode();else if(e.code==='KeyN')toggleBuildMode();else if(e.code==='KeyU')toggleFarmMode();else if(e.code==='KeyH')interactNearestPlot();else if(e.code==='KeyO')togglePhone();else if(e.code==='KeyY'&&buildMode){buildRot=(buildRot+Math.PI/4)%(Math.PI*2);chime([0,5],520,.05)}else if(e.code==='Enter'&&buildMode)placeBuildItem();else if(e.code==='KeyG')toggleModal('style-modal');
+  else if(e.code==='KeyR')mountClosest();else if(e.code==='KeyQ')triggerPulse();else if(e.code==='KeyJ')performAttack();else if(e.code==='KeyK')fireEnergyBeam();else if(e.code==='KeyZ')cycleWeapon();else if(e.code==='KeyX')toggleCombatMode();else if(e.code==='KeyN')toggleBuildMode();else if(e.code==='KeyU')toggleFarmMode();else if(e.code==='KeyH')interactNearestPlot();else if(e.code==='KeyO')togglePhone();else if(e.code==='KeyI')toggleSpiritMode();else if(e.code==='KeyY'&&buildMode){buildRot=(buildRot+Math.PI/4)%(Math.PI*2);chime([0,5],520,.05)}else if(e.code==='Enter'&&buildMode)placeBuildItem();else if(e.code==='KeyG')toggleModal('style-modal');
   else if(e.code==='KeyB')toggleModal('codex-modal');else if(e.code==='KeyL')toggleModal('lantern-modal');
   else if(e.code==='KeyV')cycleWeather();else if(e.code==='KeyP')togglePhoto();else if(e.code==='KeyM')toggleMeditate();
   else if(e.code==='KeyT'){timeIdx=(timeIdx+1)%TIMES.length;$('time-btn').textContent=`เวลา: ${TIMES[timeIdx].label}`;applyAtmosphere()}
@@ -2624,7 +3322,7 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>K[e.code]=0);
 
 $('joy').addEventListener('pointerdown',e=>{if(joyId!==null)return;e.preventDefault();e.stopPropagation();const r=$('joy').getBoundingClientRect();jc={x:r.left+r.width/2,y:r.top+r.height/2};joyId=e.pointerId;onPointerMove(e)});
-R.domElement.addEventListener('pointerdown',e=>{if(!started)return;if(lookId===null){lookId=e.pointerId;lx=e.clientX;ly=e.clientY}});
+R.domElement.addEventListener('pointerdown',e=>{if(!started)return;if(lookId===null){lookId=e.pointerId;lx=e.clientX;ly=e.clientY;lastCamTouchT=T;}});
 function onPointerMove(e){if(e.pointerId===joyId){let dx=e.clientX-jc.x,dy=e.clientY-jc.y;const d=Math.hypot(dx,dy),m=42;if(d>m){dx*=m/d;dy*=m/d}mv.x=dx/m;mv.y=dy/m;$('knob').style.transform=`translate(${dx}px,${dy}px)`}else if(e.pointerId===lookId){pl.yaw-=(e.clientX-lx)*.005;pl.pitch=Math.max(-1.1,Math.min(1.05,pl.pitch-(e.clientY-ly)*.0048));lx=e.clientX;ly=e.clientY}}
 addEventListener('pointermove',onPointerMove);
 addEventListener('pointerup',e=>{if(e.pointerId===joyId){joyId=null;mv.x=mv.y=0;$('knob').style.transform=''}if(e.pointerId===lookId)lookId=null});
@@ -2637,8 +3335,1241 @@ addEventListener('resize',resize);resize();
 
 /* ============ Main Loop ============ */
 let t0=performance.now(),T=0,loopRunning=false;
+
+
+/* ============ Living Roaming Residents & Merchants (ชาวสวรรค์และมนุษย์ที่มีชีวิต) ============ */
+const livingNpcs=[];
+let npcTalkCd=0;
+function makeLivingNpc(grp,dim,name,role,bodyCol,robeCol,pathPts,speed,onInteract){
+  const g=new THREE.Group();
+  const torso=new THREE.Mesh(new THREE.CylinderGeometry(.32,.46,1.25,10),new THREE.MeshStandardMaterial({color:robeCol,roughness:.55}));
+  torso.position.y=1.0;g.add(torso);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.3,12,10),new THREE.MeshStandardMaterial({color:bodyCol,roughness:.6}));
+  head.position.y=1.9;g.add(head);
+  const halo=new THREE.Mesh(new THREE.TorusGeometry(.36,.04,6,18),new THREE.MeshStandardMaterial({color:0xffd866,emissive:0xffc13b,emissiveIntensity:.65}));
+  halo.position.y=2.35;halo.rotation.x=Math.PI/2;
+  if(dim==='heaven')g.add(halo);
+  const mark=sprite(dim==='heaven'?0xffd166:0x60a5fa,1.1,.65,true);
+  mark.position.y=2.85;g.add(mark);
+  const start=pathPts[0];g.position.set(start[0],start[1],start[2]);
+  grp.add(g);
+  livingNpcs.push({dim,name,role,g,pathPts,ptIdx:1%pathPts.length,speed,phase:Math.random()*6.28,onInteract});
+}
+function interactWithLiving(npc){
+  if(npcTalkCd>0)return;
+  npcTalkCd=1.2;
+  if(npc.onInteract)npc.onInteract(npc);
+}
+// Heaven Roaming Merchants & Residents
+makeLivingNpc(heavenGroup,'heaven','ช่างทองทิพย์','อัปเกรดพลัง & เลือด',0xffdfba,0xf59e0b,
+  [[32,0,6],[44,0,6],[44,0,-8],[32,0,-8]],2.1,
+  ()=>{
+    if(gold>=60){
+      gold-=60;playerHp=100;playerKi=100;
+      const gc=$('gold-count');if(gc)gc.textContent=Math.floor(gold);
+      chime([0,4,7,12],523,.12);
+      showToast('ช่างทองทิพย์ (-60 ทอง): ฟื้นเลือด+พลังเต็ม & เสริมพลังแสง!');
+    }else{
+      showToast('ช่างทองทิพย์: ครบ 60 ทองแวะมาอัปเกรดได้เลย! (ตอนนี้มี '+Math.floor(gold)+')');
+    }
+  });
+makeLivingNpc(heavenGroup,'heaven','แม่ค้าบัวแก้ว','พรสวรรค์ & ทองคูณ',0xffdfba,0xff6fb5,
+  [[-6,0,22],[6,0,22],[6,0,34],[-6,0,34]],1.8,
+  ()=>{
+    if(gold>=40){
+      gold-=40;playerHp=100;playerKi=100;
+      const gc=$('gold-count');if(gc)gc.textContent=Math.floor(gold);
+      chime([0,5,9],587,.12);
+      showToast('แม่ค้าบัวแก้ว (-40 ทอง): ดื่มน้ำบัวทิพย์ เลือด+พลังฟื้นเต็ม!');
+    }else{
+      showToast('แม่ค้าบัวแก้ว: รับน้ำบัวทิพย์ 40 ทองไหมจ๊ะ? (ตอนนี้มี '+Math.floor(gold)+')');
+    }
+  });
+makeLivingNpc(heavenGroup,'heaven','นักเดินทางแดนฟ้า','แจกเบาะแส & ทอง',0xffdfba,0x38bdf8,
+  [[-12,0,-10],[12,0,-10],[12,0,-32],[-12,0,-32]],2.3,
+  ()=>{
+    gold+=15;const gc=$('gold-count');if(gc)gc.textContent=Math.floor(gold);
+    chime([0,7],659,.1);
+    showToast('นักเดินทางแดนฟ้า: เดินเข้าประตูมิติท้ายสะพานไปนรกหรือโลกมนุษย์ได้นะ! (+15 ทอง)');
+  });
+// Earth Roaming Humans
+makeLivingNpc(earthGroup,'earth','ชาวเมืองมนุษย์ (เอก)','แนะนำประตูอวกาศ',0xf2c9a0,0x2563eb,
+  [[-10,0,-6],[10,0,-6],[10,0,8],[-10,0,8]],2.2,
+  ()=>{
+    gold+=10;const gc=$('gold-count');if(gc)gc.textContent=Math.floor(gold);
+    chime([0,4],523,.1);
+    showToast('เอก: ขับรถเล่นรอบเมืองได้ หรือเดินเข้าประตูม่วงไปอวกาศเลย! (+10 ทอง)');
+  });
+makeLivingNpc(earthGroup,'earth','แม่ค้าร้านสตรีทฟู้ด (ฝ้าย)','อาหารฟื้นเลือด',0xf2c9a0,0x10b981,
+  [[14,0,6],[14,0,-8],[4,0,-8],[4,0,6]],1.9,
+  ()=>{
+    if(gold>=25){
+      gold-=25;playerHp=100;playerKi=100;
+      const gc=$('gold-count');if(gc)gc.textContent=Math.floor(gold);
+      chime([0,4,7],523,.12);
+      showToast('ฝ้าย (-25 ทอง): ก๋วยเตี๋ยวร้อนๆ ฟื้นเลือด+พลังเต็ม!');
+    }else{
+      showToast('ฝ้าย: รับอาหารอร่อยๆ 25 ทองไหม? (ตอนนี้มี '+Math.floor(gold)+')');
+    }
+  });
+
+// Wire Celestial Quick-Bar buttons & keys 1-5
+const _qbAtk=$('qb-atk');if(_qbAtk)_qbAtk.addEventListener('click',e=>{e.stopPropagation();const b=$('desk-atk');if(b)b.click();});
+const _qbBuild=$('qb-build');if(_qbBuild)_qbBuild.addEventListener('click',e=>{e.stopPropagation();toggleBuildMode();});
+const _qbRot=$('qb-rot');if(_qbRot)_qbRot.addEventListener('click',e=>{
+  e.stopPropagation();buildRot=(buildRot+Math.PI/2)%(Math.PI*2);
+  if(buildGhost)buildGhost.rotation.y=buildRot;
+  showToast('หมุนชิ้นงาน 90°');
+});
+const _qbUndo=$('qb-undo');if(_qbUndo)_qbUndo.addEventListener('click',e=>{e.stopPropagation();undoBuildItem();});
+const _qbVilla=$('qb-villa');if(_qbVilla)_qbVilla.addEventListener('click',e=>{e.stopPropagation();warpTo('palace');showToast('กลับวังส่วนตัวแล้ว');});
+window.addEventListener('keydown',e=>{
+  if(!started)return;
+  if(e.key==='1'){const b=$('desk-atk');if(b)b.click();}
+  else if(e.key==='2')toggleBuildMode();
+  else if(e.key==='3'){buildRot=(buildRot+Math.PI/2)%(Math.PI*2);if(buildGhost)buildGhost.rotation.y=buildRot;showToast('หมุนชิ้นงาน 90°');}
+  else if(e.key==='4')undoBuildItem();
+  else if(e.key==='5'){warpTo('palace');showToast('กลับวังส่วนตัวแล้ว');}
+});
+
+
+/* ============ Original Tri-Realm Gathering, Crafting & Final Boss ============ */
+const hvRes={wood:0,ore:0,gem:0};
+let hvAtkDmg=25;
+const hvNodes=[];
+function updateCraftUI(){
+  const w=$('res-wood'),o=$('res-ore'),g=$('res-gem'),a=$('stat-atk');
+  if(w)w.textContent=hvRes.wood;
+  if(o)o.textContent=hvRes.ore;
+  if(g)g.textContent=hvRes.gem;
+  if(a)a.textContent=hvAtkDmg;
+}
+function spawnResNode(grp,dim,kind,x,y,z){
+  const col=kind==='wood'?0xd4a373:(kind==='ore'?0xffd166:0x67e8f9);
+  const geo=kind==='wood'?new THREE.CylinderGeometry(.32,.4,1.3,8):(kind==='ore'?new THREE.DodecahedronGeometry(.58,0):new THREE.OctahedronGeometry(.56,0));
+  const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.45,roughness:.3,metalness:.4}));
+  m.position.set(x,y+.75,z);grp.add(m);
+  hvNodes.push({dim,kind,m,active:true,respawnT:0,baseY:y+.75,phase:Math.random()*6.28});
+}
+// Heaven nodes
+spawnResNode(heavenGroup,'heaven','wood',16,0,18);
+spawnResNode(heavenGroup,'heaven','wood',-18,0,20);
+spawnResNode(heavenGroup,'heaven','ore',22,0,-12);
+spawnResNode(heavenGroup,'heaven','gem',-22,0,-10);
+spawnResNode(heavenGroup,'heaven','gem',0,0,18);
+// Narok nodes
+spawnResNode(narokGroup,'narok','ore',-10,0,6);
+spawnResNode(narokGroup,'narok','ore',10,0,-4);
+spawnResNode(narokGroup,'narok','gem',0,0,12);
+// Earth nodes
+spawnResNode(earthGroup,'earth','wood',-8,0,12);
+spawnResNode(earthGroup,'earth','wood',12,0,10);
+spawnResNode(earthGroup,'earth','ore',0,0,-12);
+
+// Final Boss: พญามารไตรภูมิ
+const hvBoss={active:false,defeated:false,hp:400,maxHp:400,dim:'narok',mesh:null,hitCd:0,atkT:0};
+function buildHvBoss(){
+  if(hvBoss.mesh)return;
+  const g=new THREE.Group();
+  const body=new THREE.Mesh(new THREE.DodecahedronGeometry(2.3,1),new THREE.MeshStandardMaterial({color:0x4a0e1d,emissive:0xff2a55,emissiveIntensity:.5,roughness:.35,metalness:.45}));
+  body.position.y=3.2;g.add(body);
+  const crown=new THREE.Mesh(new THREE.TorusGeometry(2.1,.24,10,24),new THREE.MeshStandardMaterial({color:0xffd166,emissive:0xff9f1c,emissiveIntensity:.7}));
+  crown.position.y=5.6;crown.rotation.x=Math.PI/2;g.add(crown);
+  const aura=sprite(0xff4d6d,11,.45,true);aura.position.y=3.2;g.add(aura);
+  g.visible=false;narokGroup.add(g);hvBoss.mesh=g;
+}
+buildHvBoss();
+// === Giant Biblically-Accurate Seraphim/Ophanim & Spirit-Realm Celestial Beasts (Heaven Outer Sky) ===
+const hvSeraphs=[];
+const hvSpiritBeasts=[];
+function spawnSeraphim(bx,by,bz){
+  const g=new THREE.Group();
+  const eyeMat=new THREE.MeshBasicMaterial({color:0xfff9e6});
+  const irisMat=new THREE.MeshBasicMaterial({color:0xffb703});
+  const pupilMat=new THREE.MeshBasicMaterial({color:0x1a0d2e});
+  const goldMat=new THREE.MeshStandardMaterial({color:0xffd56a,emissive:0xc98a1c,emissiveIntensity:0.65,metalness:0.7,roughness:0.25});
+  const wingMat=new THREE.MeshStandardMaterial({color:0xfff4d6,emissive:0xffdf9e,emissiveIntensity:0.45,side:THREE.DoubleSide,transparent:true,opacity:0.94});
+  // Central Giant Eye
+  const eye=new THREE.Mesh(new THREE.SphereGeometry(3.4,24,20),eyeMat);
+  const iris=new THREE.Mesh(new THREE.CircleGeometry(1.85,24),irisMat);iris.position.z=3.18;
+  const pupil=new THREE.Mesh(new THREE.CircleGeometry(0.95,20),pupilMat);pupil.position.z=3.26;
+  const halo=sprite(0xffe08a,22,.5,true);
+  g.add(eye,iris,pupil,halo);
+  // 3 interlocking rotating golden ring wheels with 8 Watcher Eyes each
+  const rings=[];
+  for(let r=0;r<3;r++){
+    const rg=new THREE.Group();
+    const torus=new THREE.Mesh(new THREE.TorusGeometry(6.2+r*1.85,0.42,10,36),goldMat);
+    rg.add(torus);
+    for(let e=0;e<8;e++){
+      const ang=(e/8)*Math.PI*2;
+      const rr=6.2+r*1.85;
+      const ew=new THREE.Mesh(new THREE.SphereGeometry(0.55,10,8),eyeMat);
+      ew.position.set(Math.cos(ang)*rr,Math.sin(ang)*rr,0);
+      const ep=new THREE.Mesh(new THREE.SphereGeometry(0.26,8,8),irisMat);
+      ep.position.set(Math.cos(ang)*rr,Math.sin(ang)*rr,0.42);
+      rg.add(ew,ep);
+    }
+    rg.rotation.set(r*0.7,r*1.1,r*0.5);
+    g.add(rg);rings.push(rg);
+  }
+  // 6 massive sweeping angel wings (3 left, 3 right)
+  const wings=[];
+  for(let row=0;row<3;row++){
+    for(const s of [-1,1]){
+      const wg=new THREE.Group();
+      const blade=new THREE.Mesh(new THREE.BoxGeometry(11.5-row*1.2,2.4,0.28),wingMat);
+      blade.position.set(s*(6.4-row*0.5),0,0);
+      blade.rotation.z=s*(0.35-row*0.28);
+      const tip=new THREE.Mesh(new THREE.ConeGeometry(1.3,3.8,6),goldMat);
+      tip.rotation.z=s*-Math.PI/2;
+      tip.position.set(s*(12.4-row*1.1),(0.35-row*0.28)*4,0);
+      wg.add(blade,tip);
+      wg.position.set(s*1.8,2.2-row*2.2,-1.2);
+      g.add(wg);
+      wings.push({wg,s,row});
+    }
+  }
+  g.position.set(bx,by,bz);
+  heavenGroup.add(g);
+  hvSeraphs.push({mesh:g,rings,wings,baseX:bx,baseY:by,baseZ:bz,hp:2500,maxHp:2500,alive:true,aggro:false,hitCd:0,atkCd:0,respawnT:420});
+}
+function spawnSpiritBeast(name,cx,cy,cz,rad,spd,colHex){
+  const g=new THREE.Group();
+  const mat=new THREE.MeshStandardMaterial({color:colHex,emissive:colHex,emissiveIntensity:0.55,transparent:true,opacity:0.78,roughness:0.2});
+  const body=new THREE.Mesh(new THREE.CylinderGeometry(1.0,1.0,2.8,12),mat);
+  body.rotation.x=Math.PI/2;g.add(body);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(0.95,12,10),mat);
+  head.position.set(0,0.4,1.9);g.add(head);
+  // Antlers / crest
+  const hornL=new THREE.Mesh(new THREE.ConeGeometry(0.18,1.5,6),mat);hornL.position.set(-0.45,1.25,1.8);hornL.rotation.z=0.35;
+  const hornR=hornL.clone();hornR.position.x=0.45;hornR.rotation.z=-0.35;
+  g.add(hornL,hornR);
+  // Translucent twin wings
+  const wl=new THREE.Mesh(new THREE.BoxGeometry(3.8,0.18,1.4),mat);wl.position.set(-2.2,0.5,0);
+  const wr=wl.clone();wr.position.x=2.2;
+  g.add(wl,wr);
+  const glow=sprite(colHex,7.5,.38,true);g.add(glow);
+  g.position.set(cx+rad,cy,cz);
+  heavenGroup.add(g);
+  hvSpiritBeasts.push({name,mesh:g,wl,wr,cx,cy,cz,rad,spd,ang:Math.random()*Math.PI*2});
+}
+function isInSafeCity(x,z){return activeDim==='heaven'&&Math.hypot(x,z)<56;}
+spawnSeraphim(-96,26,-78);
+spawnSeraphim(96,28,76);
+spawnSpiritBeast('กิเลนวิญญาณ',-62,18,42,16,0.28,0x7ce8ff);
+spawnSpiritBeast('หงส์ทิพย์โลกวิญญาณ',72,20,-54,19,0.24,0xffb3ec);
+spawnSpiritBeast('มังกรแสงจันทร์',0,36,-92,24,0.2,0xc8b6ff);
+// === Giant Red Dragon Boss (มังกรแดงยักษ์) — Open outer field outside Heaven palace ===
+let hvRedDragon=null;
+function spawnRedDragon(bx,by,bz){
+  const g=new THREE.Group();
+  const redMat=new THREE.MeshStandardMaterial({color:0xc81d25,emissive:0x4a080c,emissiveIntensity:0.45,metalness:0.35,roughness:0.4});
+  const bellyMat=new THREE.MeshStandardMaterial({color:0xff9f1c,emissive:0x7a3800,emissiveIntensity:0.3,roughness:0.5});
+  const darkMat=new THREE.MeshStandardMaterial({color:0x4a0e12,metalness:0.5,roughness:0.35});
+  const wingMemMat=new THREE.MeshStandardMaterial({color:0xe63946,emissive:0x801119,emissiveIntensity:0.35,side:THREE.DoubleSide,transparent:true,opacity:0.92});
+  const eyeGlow=new THREE.MeshBasicMaterial({color:0xffe066});
+  // Massive armored body
+  const body=new THREE.Mesh(new THREE.BoxGeometry(5.6,4.8,11.5),redMat);g.add(body);
+  const belly=new THREE.Mesh(new THREE.BoxGeometry(4.2,1.6,10.2),bellyMat);belly.position.set(0,-2.0,0);g.add(belly);
+  // Spine dorsal spikes
+  for(let i=0;i<6;i++){
+    const sp=new THREE.Mesh(new THREE.ConeGeometry(0.65,2.4,6),darkMat);
+    sp.position.set(0,3.2,-4.4+i*1.8);g.add(sp);
+  }
+  // Long neck + horned dragon head
+  const neck=new THREE.Mesh(new THREE.CylinderGeometry(1.4,2.1,6.2,10),redMat);
+  neck.rotation.x=Math.PI/3;neck.position.set(0,2.2,7.2);g.add(neck);
+  const head=new THREE.Mesh(new THREE.BoxGeometry(3.4,2.8,4.6),redMat);
+  head.position.set(0,4.2,10.8);g.add(head);
+  const snout=new THREE.Mesh(new THREE.BoxGeometry(2.4,1.6,3.4),darkMat);
+  snout.position.set(0,3.6,13.6);g.add(snout);
+  const jaw=new THREE.Mesh(new THREE.BoxGeometry(2.1,0.9,3.0),bellyMat);
+  jaw.position.set(0,2.5,13.2);jaw.rotation.x=0.28;g.add(jaw);
+  // Glowing golden eyes
+  const eyeL=new THREE.Mesh(new THREE.SphereGeometry(0.45,10,8),eyeGlow);eyeL.position.set(-1.35,4.7,12.2);
+  const eyeR=eyeL.clone();eyeR.position.x=1.35;
+  g.add(eyeL,eyeR);
+  // Giant sweeping twin horns
+  const hornL=new THREE.Mesh(new THREE.ConeGeometry(0.55,4.4,7),darkMat);
+  hornL.position.set(-1.4,6.4,9.6);hornL.rotation.set(-0.65,0,0.3);
+  const hornR=hornL.clone();hornR.position.x=1.4;hornR.rotation.z=-0.3;
+  g.add(hornL,hornR);
+  // 2 HUGE flapping bat-like dragon wings
+  const wings=[];
+  for(const s of [-1,1]){
+    const wg=new THREE.Group();
+    const arm=new THREE.Mesh(new THREE.BoxGeometry(14.5,1.0,1.0),darkMat);
+    arm.position.set(s*7.2,0.8,0);arm.rotation.z=s*0.18;
+    const mem=new THREE.Mesh(new THREE.BoxGeometry(16.0,0.28,9.2),wingMemMat);
+    mem.position.set(s*8.2,0,-3.2);mem.rotation.z=s*0.15;
+    const claw=new THREE.Mesh(new THREE.ConeGeometry(0.65,3.2,6),bellyMat);
+    claw.rotation.z=s*-Math.PI/2;claw.position.set(s*15.8,2.1,0.2);
+    wg.add(arm,mem,claw);
+    wg.position.set(s*2.6,1.8,0.8);
+    g.add(wg);
+    wings.push({wg,s});
+  }
+  // Long segmented swaying tail with flame tip
+  const tailGrp=new THREE.Group();tailGrp.position.set(0,0,-5.8);
+  for(let i=0;i<5;i++){
+    const seg=new THREE.Mesh(new THREE.CylinderGeometry(1.4-i*0.2,1.6-i*0.2,3.4,8),i%2===0?redMat:darkMat);
+    seg.rotation.x=Math.PI/2;seg.position.set(0,-i*0.25,-i*2.9);tailGrp.add(seg);
+  }
+  const flameTip=sprite(0xff6b35,7.5,.8,true);flameTip.position.set(0,-1.1,-14.2);tailGrp.add(flameTip);
+  g.add(tailGrp);
+  // Fiery aura
+  const aura=sprite(0xff4d2e,26,.42,true);aura.position.set(0,2,2);g.add(aura);
+  g.position.set(bx,by,bz);
+  heavenGroup.add(g);
+  hvRedDragon={mesh:g,wings,tailGrp,jaw,baseX:bx,baseY:by,baseZ:bz,hp:3200,maxHp:3200,alive:true,aggro:false,hitCd:0,atkCd:0,respawnT:420};
+}
+spawnRedDragon(0,16,-98);
+function hitRedDragon(dmg){
+  if(activeDim!=='heaven'||!hvRedDragon||!hvRedDragon.alive||hvRedDragon.hitCd>0)return;
+  const d=Math.hypot(pl.x-hvRedDragon.mesh.position.x,pl.y-hvRedDragon.mesh.position.y,pl.z-hvRedDragon.mesh.position.z);
+  if(d<23){
+    hvRedDragon.hitCd=0.2;hvRedDragon.aggro=true;
+    const hit=Math.max(12,Math.round(dmg||hvAtkDmg));
+    hvRedDragon.hp=Math.max(0,hvRedDragon.hp-hit);
+    shakeAmt=Math.max(shakeAmt,.24);
+    chime([0,3],190,.1);
+    showToast('🐉 ฟันมังกรแดงยักษ์ -'+hit+'!');
+    if(hvRedDragon.hp<=0){
+      hvRedDragon.alive=false;hvRedDragon.aggro=false;hvRedDragon.respawnT=420;hvRedDragon.mesh.visible=false;
+      if(typeof addGold==='function')addGold(1500);
+      if(typeof hvInv==='object'&&hvInv)hvInv.goldO=(hvInv.goldO||0)+8;
+      harvestInv.dragon_meat=(harvestInv.dragon_meat||0)+5;
+      if(typeof renderCookUI==='function')renderCookUI();
+      if(typeof saveProgress==='function')saveProgress();
+      if(typeof saveHvProgress==='function')saveHvProgress();
+      chime([0,4,7,12],698,.25);
+      showToast('🎉 ปราบมังกรแดงยักษ์สำเร็จ! +1,500 ทอง +8 ทองสวรรค์ +เนื้อมังกรแดง x5 (เกิดใหม่ใน 7 นาที)');
+    }
+  }
+}
+function hitSeraphim(dmg){
+  if(activeDim!=='heaven')return;
+  for(const sr of hvSeraphs){
+    if(!sr.alive||sr.hitCd>0)continue;
+    const d=Math.hypot(pl.x-sr.mesh.position.x,pl.y-sr.mesh.position.y,pl.z-sr.mesh.position.z);
+    if(d<21){
+      sr.hitCd=0.22;sr.aggro=true;
+      const hit=Math.max(10,Math.round(dmg||hvAtkDmg));
+      sr.hp=Math.max(0,sr.hp-hit);
+      shakeAmt=Math.max(shakeAmt,.2);
+      chime([0,5],320,.08);
+      showToast('👁️ โจมตีเซราฟิมตายักษ์ -'+hit+'!');
+      if(sr.hp<=0){
+        sr.alive=false;sr.aggro=false;sr.respawnT=420;sr.mesh.visible=false;
+        if(typeof addGold==='function')addGold(1000);
+        if(typeof hvInv==='object'&&hvInv)hvInv.goldO=(hvInv.goldO||0)+5;
+        harvestInv.raw_meat=(harvestInv.raw_meat||0)+4;
+        if(typeof renderCookUI==='function')renderCookUI();
+        if(typeof saveProgress==='function')saveProgress();
+        if(typeof saveHvProgress==='function')saveHvProgress();
+        chime([0,4,7,12],784,.22);
+        showToast('🎉 ปราบเซราฟิมตายักษ์สำเร็จ! +1,000 ทอง +5 ทองสวรรค์ +เนื้อดิบ x4 (เกิดใหม่ใน 7 นาที)');
+      }
+      return;
+    }
+  }
+}
+function updateBossHUD(){
+  const bar=$('hv-boss-bar'),fill=$('hv-boss-fill'),txt=$('hv-boss-hp-txt');
+  const nm=bar?bar.querySelector('span,div'):null;
+  if(!bar||!fill||!txt)return;
+  if(hvBoss.active&&activeDim==='narok'&&hvBoss.mesh&&Math.hypot(pl.x-hvBoss.mesh.position.x,pl.z-hvBoss.mesh.position.z)<28){
+    bar.style.display='flex';
+    if(nm)nm.textContent='👹 พญามารไตรภูมิ';
+    const pct=Math.max(0,hvBoss.hp/hvBoss.maxHp)*100;
+    fill.style.width=pct+'%';
+    txt.textContent=Math.max(0,Math.ceil(hvBoss.hp))+' / '+hvBoss.maxHp;
+    return;
+  }
+  if(activeDim==='heaven'){
+    if(isInSafeCity(pl.x,pl.z)){bar.style.display='none';return;}
+    if(hvRedDragon&&hvRedDragon.alive){
+      const rd=Math.hypot(pl.x-hvRedDragon.mesh.position.x,pl.y-hvRedDragon.mesh.position.y,pl.z-hvRedDragon.mesh.position.z);
+      if(rd<36){
+        bar.style.display='flex';
+        if(nm)nm.textContent='🐉 มังกรแดงยักษ์';
+        fill.style.width=Math.max(0,hvRedDragon.hp/hvRedDragon.maxHp)*100+'%';
+        txt.textContent=Math.max(0,Math.ceil(hvRedDragon.hp))+' / '+hvRedDragon.maxHp;
+        return;
+      }
+    }
+    let near=null,best=36;
+    for(const sr of hvSeraphs){
+      if(!sr.alive)continue;
+      const d=Math.hypot(pl.x-sr.mesh.position.x,pl.y-sr.mesh.position.y,pl.z-sr.mesh.position.z);
+      if(d<best){best=d;near=sr;}
+    }
+    if(near){
+      bar.style.display='flex';
+      if(nm)nm.textContent='👁️ เซราฟิมตายักษ์';
+      fill.style.width=Math.max(0,near.hp/near.maxHp)*100+'%';
+      txt.textContent=Math.max(0,Math.ceil(near.hp))+' / '+near.maxHp;
+      return;
+    }
+  }
+  bar.style.display='none';
+}
+function hitHvBoss(){
+  if(!hvBoss.active||activeDim!=='narok'||!hvBoss.mesh)return;
+  const d=Math.hypot(pl.x-hvBoss.mesh.position.x,pl.z-hvBoss.mesh.position.z);
+  if(d<9.5&&hvBoss.hitCd<=0){
+    hvBoss.hitCd=.32;
+    hvBoss.hp=Math.max(0,hvBoss.hp-hvAtkDmg);
+    shakeAmt=.22;
+    chime([0,3],220,.1);
+    showToast('โจมตีพญามารไตรภูมิ -'+hvAtkDmg+'!');
+    if(hvBoss.hp<=0){
+      hvBoss.active=false;hvBoss.defeated=true;
+      if(hvBoss.mesh)hvBoss.mesh.visible=false;
+      gold+=500;saveHvProgress();const gc=$('gold-count');if(gc)gc.textContent=Math.floor(gold);
+      chime([0,4,7,12],523,.2);
+      showToast('🏆 ชนะพญามารไตรภูมิ! รับ +500 ทอง • ผู้พิชิตไตรภูมิ!');
+    }
+    updateBossHUD();
+  }
+}
+
+function toggleCraftModal(show){
+  const m=$('hv-craft-modal');if(!m)return;
+  const open=show!==undefined?show:(m.style.display!=='flex');
+  m.style.display=open?'flex':'none';
+  if(open)updateCraftUI();
+}
+const _qbCraft=$('qb-craft');if(_qbCraft)_qbCraft.addEventListener('click',e=>{e.stopPropagation();toggleCraftModal();});
+const _cClose=$('hv-craft-close');if(_cClose)_cClose.addEventListener('click',()=>toggleCraftModal(false));
+document.querySelectorAll('[data-craft]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const r=btn.dataset.craft;
+    if(r==='elixir'&&hvRes.wood>=2&&hvRes.gem>=1){
+      hvRes.wood-=2;hvRes.gem-=1;playerHp=100;playerKi=100;hvHunger=100;gold+=25;updateHungerUI();saveHvProgress();
+      const gc=$('gold-count');if(gc)gc.textContent=Math.floor(gold);
+      chime([0,4,7],587,.12);showToast('คราฟต์น้ำอมฤตทิพย์สำเร็จ! ฟื้นเต็ม +25 ทอง');
+    }else if(r==='blade'&&hvRes.ore>=2&&hvRes.gem>=2){
+      hvRes.ore-=2;hvRes.gem-=2;hvAtkDmg+=15;saveHvProgress();
+      chime([0,4,7,12],659,.15);showToast('คราฟต์ศัสตราแสงทอง! พลังตีเพิ่มเป็น '+hvAtkDmg);
+    }else if(r==='aura'&&hvRes.ore>=3&&hvRes.wood>=2){
+      hvRes.ore-=3;hvRes.wood-=2;playerHp=100;playerKi=100;hvHunger=100;gold+=120;updateHungerUI();saveHvProgress();
+      const gc=$('gold-count');if(gc)gc.textContent=Math.floor(gold);
+      chime([0,7,12],523,.16);showToast('คราฟต์รัศมีเทพพิทักษ์! +120 ทอง & ฟื้นเต็ม');
+    }else{
+      showToast('วัตถุดิบยังไม่พอ เดินเก็บไม้จันทน์/ทอง/แก้วมณีรอบแมพก่อนนะ!');
+    }
+    updateCraftUI();
+  });
+});
+const _sBoss=$('hv-summon-boss');
+if(_sBoss)_sBoss.addEventListener('click',()=>{
+  toggleCraftModal(false);
+  warpTo('narok');
+  hvBoss.active=true;hvBoss.hp=hvBoss.maxHp;
+  if(hvBoss.mesh){hvBoss.mesh.visible=true;hvBoss.mesh.position.set(0,0,8);}
+  updateBossHUD();
+  chime([0,3,6],160,.2);
+  showToast('👹 พญามารไตรภูมิปรากฏตัว! กดปุ่มโจมตี (1) เพื่อปราบ!');
+});
+const _qbAtkBoss=$('qb-atk');if(_qbAtkBoss)_qbAtkBoss.addEventListener('click',()=>hitHvBoss());
+const _deskAtkBoss=$('desk-atk');if(_deskAtkBoss)_deskAtkBoss.addEventListener('click',()=>hitHvBoss());
+window.addEventListener('keydown',e=>{
+  if(!started)return;
+  if(e.key==='1'||e.key==='j'||e.key==='J')hitHvBoss();
+  else if(e.key==='6')toggleCraftModal();
+});
+
+
+
+
+/* ============ System #3 & #4: Spirit Pet Companion & Night Raiders (v21) ============ */
+const hvPet={mesh:null,x:26,y:2.4,z:10,atkT:0,phase:0};
+function buildHvPet(){
+  if(hvPet.mesh)return;
+  const g=new THREE.Group();
+  const core=new THREE.Mesh(new THREE.SphereGeometry(.46,14,12),new THREE.MeshStandardMaterial({color:0xfff4d6,emissive:0xff6fb5,emissiveIntensity:.6,roughness:.25}));
+  g.add(core);
+  const wGeo=new THREE.BoxGeometry(.85,.12,.42);
+  const wMat=new THREE.MeshStandardMaterial({color:0xffd166,emissive:0xffa826,emissiveIntensity:.55,transparent:true,opacity:.85});
+  const wL=new THREE.Mesh(wGeo,wMat);wL.position.set(-.62,.08,0);g.add(wL);
+  const wR=new THREE.Mesh(wGeo,wMat);wR.position.set(.62,.08,0);g.add(wR);
+  const halo=new THREE.Mesh(new THREE.TorusGeometry(.55,.045,8,20),new THREE.MeshStandardMaterial({color:0xffe699,emissive:0xffd166,emissiveIntensity:.8}));
+  halo.position.y=.6;halo.rotation.x=Math.PI/2;g.add(halo);
+  const glow=sprite(0xff9ad5,2.4,.38,true);g.add(glow);
+  g.userData={wL,wR};
+  S.add(g);hvPet.mesh=g;
+}
+buildHvPet();
+
+const hvRaiders=[];
+let hvRaidActive=false,hvRaidDmgCd=0;
+function spawnNightRaid(){
+  if(hvRaidActive)return;
+  hvRaidActive=true;
+  const pts=[[16,0,22],[-16,0,22],[0,0,14]];
+  for(const p of pts){
+    const g=new THREE.Group();
+    const b=new THREE.Mesh(new THREE.OctahedronGeometry(.85,0),new THREE.MeshStandardMaterial({color:0x2e1065,emissive:0xc026d3,emissiveIntensity:.8,roughness:.3}));
+    b.position.y=1.4;g.add(b);
+    const gl=sprite(0xe879f9,3.6,.42,true);gl.position.y=1.4;g.add(gl);
+    g.position.set(p[0],p[1],p[2]);
+    heavenGroup.add(g);
+    hvRaiders.push({mesh:g,hp:45,dim:'heaven',alive:true});
+  }
+  chime([0,3,6],196,.18);
+  showToast('🌙 มารเงาราตรีบุก! เข้าไปหลบในวังส่วนตัว หรือกดโจมตี (1) เพื่อรับรางวัล!');
+}
+function hitHvRaiders(){
+  if(!hvRaidActive)return;
+  let anyAlive=false;
+  for(const r of hvRaiders){
+    if(!r.alive)continue;
+    anyAlive=true;
+    if(activeDim!==r.dim)continue;
+    const d=Math.hypot(pl.x-r.mesh.position.x,pl.z-r.mesh.position.z);
+    if(d<7.5){
+      r.hp-=hvAtkDmg;
+      if(r.hp<=0){
+        r.alive=false;heavenGroup.remove(r.mesh);
+        gold+=25;hvRes.gem++;
+        const gc=$('gold-count');if(gc)gc.textContent=Math.floor(gold);
+        updateCraftUI();saveHvProgress();
+        chime([0,4,7],587,.12);
+        showToast('ปราบมารเงาราตรีสำเร็จ! +25 ทอง • +1 แก้วมณี');
+      }
+    }
+  }
+  if(!hvRaiders.some(x=>x.alive)){hvRaidActive=false;hvRaiders.length=0;showToast('✨ ขับไล่มารเงาราตรีครบทุกตัวแล้ว!');}
+}
+const _raidBtn=$('hv-raid-btn');
+if(_raidBtn)_raidBtn.addEventListener('click',()=>{
+  toggleCraftModal(false);warpTo('palace');spawnNightRaid();
+});
+const _qbAtkR=$('qb-atk');if(_qbAtkR)_qbAtkR.addEventListener('click',()=>hitHvRaiders());
+const _dAtkR=$('desk-atk');if(_dAtkR)_dAtkR.addEventListener('click',()=>hitHvRaiders());
+window.addEventListener('keydown',e=>{
+  if(!started)return;
+  if(e.key==='1'||e.key==='j'||e.key==='J')hitHvRaiders();
+});
+
+/* ============ Auto-Save & Hunger System (v20) ============ */
+let hvHunger=100,hvSaveT=0,hvHungerWarnCd=0;
+const HV_SAVE_KEY='hv_trirealm_save_v2';
+function updateHungerUI(){
+  const val=$('hv-hunger-val'),pill=$('hv-hunger-pill');
+  if(val)val.textContent=Math.round(hvHunger);
+  if(pill){
+    if(hvHunger<=25){pill.style.borderColor='rgba(248,113,113,.8)';pill.style.color='#fecaca';}
+    else if(hvHunger<=55){pill.style.borderColor='rgba(250,204,21,.75)';pill.style.color='#fef08a';}
+    else{pill.style.borderColor='rgba(134,239,172,.55)';pill.style.color='#bbf7d0';}
+  }
+}
+function saveHvProgress(){
+  try{
+    localStorage.setItem(HV_SAVE_KEY,JSON.stringify({
+      gold:Math.floor(gold),
+      wood:hvRes.wood,ore:hvRes.ore,gem:hvRes.gem,
+      atk:hvAtkDmg,
+      tool:hvToolMult,armor:hvArmorBonus,
+      hunger:Math.round(hvHunger),
+      bossDefeated:!!hvBoss.defeated
+    }));
+  }catch(e){}
+}
+function loadHvProgress(){
+  try{
+    const raw=localStorage.getItem(HV_SAVE_KEY);if(!raw)return;
+    const d=JSON.parse(raw);if(!d||typeof d!=='object')return;
+    if(typeof d.gold==='number'&&isFinite(d.gold))gold=Math.max(0,d.gold);
+    if(typeof d.wood==='number')hvRes.wood=Math.max(0,d.wood);
+    if(typeof d.ore==='number')hvRes.ore=Math.max(0,d.ore);
+    if(typeof d.gem==='number')hvRes.gem=Math.max(0,d.gem);
+    if(typeof d.atk==='number')hvAtkDmg=Math.max(25,d.atk);
+    if(typeof d.tool==='number')hvToolMult=Math.max(1,d.tool);
+    if(typeof d.armor==='number')hvArmorBonus=Math.max(0,d.armor);
+    if(typeof d.hunger==='number')hvHunger=Math.max(10,Math.min(100,d.hunger));
+    if(d.bossDefeated)hvBoss.defeated=true;
+    const gc=$('gold-count');if(gc)gc.textContent=Math.floor(gold);
+    updateCraftUI();updateHungerUI();
+    showToast('💾 โหลดเซฟเดิมสำเร็จ (ทอง '+Math.floor(gold)+' • พลังตี '+hvAtkDmg+')');
+  }catch(e){}
+}
+loadHvProgress();
+const _eatBtn=$('hv-eat-btn');
+if(_eatBtn)_eatBtn.addEventListener('click',()=>{
+  if(hvHunger>=99){showToast('อิ่มเต็มที่แล้วครับ!');return;}
+  if(gold>=15){
+    gold-=15;hvHunger=Math.min(100,hvHunger+40);playerHp=Math.min(100,playerHp+15);
+    const gc=$('gold-count');if(gc)gc.textContent=Math.floor(gold);
+    updateHungerUI();saveHvProgress();chime([0,4,7],523,.1);
+    showToast('🍚 กินอาหารอิ่มขึ้น +40% และฟื้นเลือด +15!');
+  }else{
+    showToast('ทองไม่พอ (ต้องใช้ 15 ทอง)');
+  }
+});
+
+/* ============ Free Co-op Friends Mode (PeerJS WebRTC) ============ */
+let hvPeer=null,hvConn=null,hvRoomCode='',hvNetSendT=0;
+const hvFriend={dim:'heaven',x:0,y:0,z:0,yaw:0,active:false,mesh:null};
+function ensureFriendMesh(){
+  if(hvFriend.mesh)return;
+  const g=new THREE.Group();
+  const body=new THREE.Mesh(new THREE.CylinderGeometry(.32,.44,1.25,10),new THREE.MeshStandardMaterial({color:0x38bdf8,emissive:0x0e7490,emissiveIntensity:.45}));
+  body.position.y=.95;g.add(body);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.3,12,10),new THREE.MeshStandardMaterial({color:0xffdfba,roughness:.55}));
+  head.position.y=1.85;g.add(head);
+  const halo=new THREE.Mesh(new THREE.TorusGeometry(.42,.05,8,20),new THREE.MeshStandardMaterial({color:0x67e8f9,emissive:0x22d3ee,emissiveIntensity:.85}));
+  halo.position.y=2.35;halo.rotation.x=Math.PI/2;g.add(halo);
+  const glow=sprite(0x38bdf8,2.8,.42,true);glow.position.y=1.6;g.add(glow);
+  g.visible=false;S.add(g);hvFriend.mesh=g;
+}
+function setCoopStatus(t){const el=$('hv-coop-status');if(el)el.textContent=t;}
+function bindCoopConn(conn){
+  hvConn=conn;
+  conn.on('open',()=>{
+    setCoopStatus('เชื่อมต่อกับเพื่อนสำเร็จ! (ห้อง '+hvRoomCode+')');
+    chime([0,4,7,12],587,.12);
+    showToast('👥 เพื่อนเข้ามาในโลกไตรภูมิแล้ว!');
+  });
+  conn.on('data',d=>{
+    if(!d||typeof d!=='object')return;
+    if(d.t==='pos'){
+      ensureFriendMesh();
+      hvFriend.active=true;hvFriend.dim=d.dim||'heaven';
+      hvFriend.x=d.x||0;hvFriend.y=d.y||0;hvFriend.z=d.z||0;hvFriend.yaw=d.yaw||0;
+    }else if(d.t==='ping'&&d.msg){
+      chime([0,7],659,.08);
+      showToast(String(d.msg).slice(0,60));
+    }else if(d.t==='pvp'){
+      const dmg=Math.max(5,Math.min(180,Number(d.dmg)||20));
+      if(typeof parryTimer==='number'&&parryTimer>0){
+        parryTimer=0;
+        chime([0,7,12],920,.18);
+        showToast('🛡️ ปัดป้องการโจมตีของเพื่อนสำเร็จ!');
+        try{conn.send({t:'parry_ok'});}catch(e){}
+      }else if(typeof dodgeTimer==='number'&&dodgeTimer>0){
+        showToast('💨 กลิ้งหลบการโจมตีของเพื่อนพ้น!');
+      }else{
+        playerHp=Math.max(0,playerHp-dmg);shakeAmt=0.25;lastHitAgo=0;
+        chime([0,-3],240,.12);
+        showToast('⚔️ เพื่อนโจมตี -'+dmg+' เลือด!');
+        if(playerHp<=0){
+          playerHp=maxPlayerHp||100;
+          pl.x=0;pl.y=3.2;pl.z=16;pl.vx=0;pl.vy=0;pl.vz=0;
+          showToast('💫 หมดสติในการประลอง! ฟื้นที่ลานวิลล่าแล้ว');
+        }
+      }
+    }else if(d.t==='parry_ok'){
+      atkCd=0.9;shakeAmt=0.3;
+      chime([0,-5],200,.16);
+      showToast('🛡️ เพื่อนปัดป้องได้! ชะงักชั่วครู่');
+    }
+  });
+  conn.on('close',()=>{
+    hvFriend.active=false;if(hvFriend.mesh)hvFriend.mesh.visible=false;
+    setCoopStatus('เพื่อนออกจากห้องแล้ว');
+  });
+}
+function toggleCoopModal(show){
+  const m=$('hv-coop-modal');if(!m)return;
+  const open=show!==undefined?show:(m.style.display!=='flex');
+  m.style.display=open?'flex':'none';
+}
+const _qbCoop=$('qb-coop');if(_qbCoop)_qbCoop.addEventListener('click',e=>{e.stopPropagation();toggleCoopModal();});
+const _cpClose=$('hv-coop-close');if(_cpClose)_cpClose.addEventListener('click',()=>toggleCoopModal(false));
+const _cpHost=$('hv-coop-host');
+if(_cpHost)_cpHost.addEventListener('click',()=>{
+  if(typeof Peer==='undefined'){setCoopStatus('ต้องใช้อินเทอร์เน็ตเพื่อโหลดระบบเชื่อมต่อเพื่อน');return;}
+  if(hvPeer){try{hvPeer.destroy();}catch(e){}}
+  hvRoomCode=String(1000+Math.floor(Math.random()*9000));
+  const cin=$('hv-coop-code');if(cin)cin.value=hvRoomCode;
+  setCoopStatus('กำลังเปิดห้อง '+hvRoomCode+'...');
+  hvPeer=new Peer('peacetar-heaven-'+hvRoomCode);
+  hvPeer.on('open',()=>setCoopStatus('เปิดห้องแล้ว! ส่งเลข '+hvRoomCode+' ให้เพื่อนเลย'));
+  hvPeer.on('connection',c=>bindCoopConn(c));
+  hvPeer.on('error',err=>setCoopStatus('เชื่อมต่อไม่สำเร็จ: '+(err.type||'ลองกดสร้างใหม่')));
+});
+const _cpJoin=$('hv-coop-join');
+if(_cpJoin)_cpJoin.addEventListener('click',()=>{
+  if(typeof Peer==='undefined'){setCoopStatus('ต้องใช้อินเทอร์เน็ตเพื่อโหลดระบบเชื่อมต่อเพื่อน');return;}
+  const cin=$('hv-coop-code');const code=(cin&&cin.value||'').trim();
+  if(!/^[0-9]{4}$/.test(code)){setCoopStatus('กรุณากรอกเลขห้อง 4 หลัก');return;}
+  if(hvPeer){try{hvPeer.destroy();}catch(e){}}
+  hvRoomCode=code;setCoopStatus('กำลังเข้าห้อง '+code+'...');
+  hvPeer=new Peer();
+  hvPeer.on('open',()=>bindCoopConn(hvPeer.connect('peacetar-heaven-'+code)));
+  hvPeer.on('error',err=>setCoopStatus('หาห้องไม่เจอ: '+(err.type||'ตรวจสอบเลขห้อง')));
+});
+const _cpCopy=$('hv-coop-copy');
+if(_cpCopy)_cpCopy.addEventListener('click',()=>{
+  const cin=$('hv-coop-code');const val=(cin&&cin.value||'').trim();
+  if(!val){setCoopStatus('กดสร้างห้องก่อนคัดลอกครับ');return;}
+  try{navigator.clipboard.writeText(val);showToast('คัดลอกเลขห้อง '+val+' แล้ว!');}catch(e){showToast('เลขห้อง: '+val);}
+});
+document.querySelectorAll('[data-ping]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const msg=btn.dataset.ping;
+    if(hvConn&&hvConn.open){hvConn.send({t:'ping',msg});showToast('ส่งข้อความหาเพื่อนแล้ว');}
+    else showToast('ยังไม่ได้เชื่อมต่อกับเพื่อนครับ');
+  });
+});
+window.addEventListener('keydown',e=>{
+  if(!started)return;
+  if(e.key==='7')toggleCoopModal();
+});
+
+/* ============ Walkable 3D Realm Portals (เชื่อมทุกแมพด้วยประตูมิติ) ============ */
+const realmPortals=[];
+let portalCooldown=0;
+function makeRealmPortal(grp,dim,x,y,z,targetWarp,colHex,label){
+  const pg=new THREE.Group();pg.position.set(x,y,z);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(2.3,.22,12,32),new THREE.MeshStandardMaterial({color:colHex,emissive:colHex,emissiveIntensity:.85,roughness:.2,metalness:.5}));
+  ring.position.y=2.6;pg.add(ring);
+  const core=new THREE.Mesh(new THREE.CircleGeometry(2.05,28),new THREE.MeshBasicMaterial({color:colHex,transparent:true,opacity:.38,side:THREE.DoubleSide}));
+  core.position.y=2.6;pg.add(core);
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(2.6,3.0,.35,16),new THREE.MeshStandardMaterial({color:0xf5c84c,roughness:.35,metalness:.6}));
+  base.position.y=.18;pg.add(base);
+  const glow=sprite(colHex,7.5,.48,true);glow.position.set(0,2.6,0);pg.add(glow);
+  grp.add(pg);
+  realmPortals.push({dim,x,y,z,targetWarp,label,ring,core});
+}
+makeRealmPortal(heavenGroup,'heaven',0,0,-68,'narok',0xff5238,'ประตูสู่มิตินรก');
+makeRealmPortal(heavenGroup,'heaven',-14,0,-58,'earth',0x38bdf8,'ประตูสู่โลกมนุษย์');
+makeRealmPortal(narokGroup,'narok',0,0,-18,'palace',0xffd166,'ประตูกลับมิติสวรรค์');
+makeRealmPortal(earthGroup,'earth',18,0,-14,'palace',0xffd166,'ประตูกลับมิติสวรรค์');
+makeRealmPortal(earthGroup,'earth',-18,0,-14,'space',0xa855f7,'ประตูสู่อวกาศ');
+
+
+/* ============ Solid Collision & Spirit / Ghost Mode (โหมดวิญญาณ) ============ */
+let spiritMode=false,bumpHintCd=0;
+const angOrigOpacity=new WeakMap();
+const SOLID_OBBS=[];
+function addSolidBox(dim,cx,cz,hx,hz,yMin=0,yMax=6.5,rot=0,cond=null){
+  SOLID_OBBS.push({dim,cx,cz,hx,hz,yMin,yMax,rot,cond});
+}
+function addSolidCyl(dim,cx,cz,r,yMin=0,yMax=6.5,cond=null){
+  SOLID_OBBS.push({dim,cx,cz,hx:r,hz:r,yMin,yMax,rot:0,cond});
+}
+
+// Personal Villa walls, windows, dividers, pillars, furniture & gate
+addSolidBox('heaven',-5.6,52.8,3.1,0.28,0,6.4); // Back wall L
+addSolidBox('heaven', 5.6,52.8,3.1,0.28,0,6.4); // Back wall R
+addSolidBox('heaven', 0.0,52.8,2.6,0.28,0,6.4); // Back glass window wall
+addSolidBox('heaven',-8.55,45.0,0.28,7.8,0,6.5); // Left wall
+addSolidBox('heaven', 8.55,45.0,0.28,7.8,0,6.5); // Right wall
+addSolidBox('heaven',-6.0,37.4,2.6,0.28,0,6.4); // Front wall L (doorway gap [-3.4,3.4] open!)
+addSolidBox('heaven', 6.0,37.4,2.6,0.28,0,6.4); // Front wall R
+addSolidBox('heaven',-2.4,42.2,0.22,2.8,0,4.2); // Bedroom/Bath privacy divider
+[-4.2,4.2].forEach(cx=>addSolidBox('heaven',cx,46.0,0.95,0.16,0,4.2)); // Silk curtains flanking bath
+[-8.5,8.5].forEach(x=>[-6.5,6.5].forEach(z=>addSolidCyl('heaven',x,44+z,0.52,0,7.2))); // Pavilion pillars
+// Gate pillars + dynamic closing gate doors
+[-3.1,3.1].forEach(gx=>addSolidBox('heaven',gx,29.8,0.55,0.55,0,6.0));
+addSolidBox('heaven',0,29.8,2.7,0.25,0,4.6,0,()=>!villaGateOpen);
+// Courtyard circular wall segments (matching loop wi=0..17, leaving front gate open)
+for(let wi=0;wi<18;wi++){
+  const a=(wi/18)*Math.PI*2,a2=((wi+1)/18)*Math.PI*2;
+  const wx=Math.cos(a)*14.8,wz=44+Math.sin(a)*14.8;
+  const nx=Math.cos(a2)*14.8,nz=44+Math.sin(a2)*14.8;
+  if(wz<31.5&&Math.abs(wx)<4.4)continue;
+  addSolidCyl('heaven',wx,wz,0.34,0,2.3);
+  if(!(nz<31.5&&Math.abs(nx)<4.4)){
+    const len=Math.hypot(nx-wx,nz-wz);
+    const rot=Math.atan2(nx-wx,nz-wz);
+    addSolidBox('heaven',(wx+nx)/2,(wz+nz)/2,0.22,len/2,0,1.45,rot);
+  }
+}
+// Villa Furniture (solid so you walk around them & press F nearby)
+addSolidBox('heaven',-5.2,42.0,1.9,2.3,0,1.4);  // Bed
+addSolidBox('heaven',-6.5,47.5,1.15,0.38,0,3.4); // Wardrobe
+addSolidBox('heaven', 5.2,47.6,1.65,0.78,0,1.25); // Kitchen counter
+addSolidCyl('heaven', 5.2,42.0,1.55,0,1.2);      // Tea table
+
+// Build-item collision footprints (local hx, hz, h)
+const BUILD_SOLIDS={
+  wall_gold:[1.85,0.26,3.5],
+  wall_glass:[1.85,0.26,3.5],
+  window_wall:[1.85,0.26,3.5],
+  fence:[1.72,0.24,1.35],
+  screen:[1.3,0.18,2.45],
+  pillar_gold:[0.44,0.44,3.5],
+  bed:[1.32,1.72,1.1],
+  table:[1.2,1.2,1.15],
+  sofa:[1.42,0.6,1.0],
+  tree:[0.42,0.42,3.4],
+  lantern:[0.3,0.3,3.8]
+};
+
+function pushOutOBB(px,pz,pr,cx,cz,hx,hz,rot){
+  const dx=px-cx,dz=pz-cz;
+  const c=Math.cos(-rot),s=Math.sin(-rot);
+  const lx=dx*c-dz*s,lz=dx*s+dz*c;
+  const ex=hx+pr,ez=hz+pr;
+  if(Math.abs(lx)<ex&&Math.abs(lz)<ez){
+    const ox=ex-Math.abs(lx),oz=ez-Math.abs(lz);
+    let nx=0,nz=0;
+    if(ox<oz){nx=(lx>=0?ox:-ox);}else{nz=(lz>=0?oz:-oz);}
+    const cr=Math.cos(rot),sr=Math.sin(rot);
+    return {x:px+(nx*cr-nz*sr),z:pz+(nx*sr+nz*cr),hit:true};
+  }
+  return null;
+}
+
+function resolvePlayerCollision(prevX,prevZ){
+  if(spiritMode)return false;
+  const pr=activeMount?1.1:0.55;
+  const py=pl.y;
+  let x=pl.x,z=pl.z,hitAny=false;
+  for(let iter=0;iter<2;iter++){
+    for(let i=0;i<SOLID_OBBS.length;i++){
+      const b=SOLID_OBBS[i];
+      if(b.dim!==activeDim)continue;
+      if(b.cond&&!b.cond())continue;
+      if(py+1.65<b.yMin||py>b.yMax)continue;
+      const r=pushOutOBB(x,z,pr,b.cx,b.cz,b.hx,b.hz,b.rot);
+      if(r){x=r.x;z=r.z;hitAny=true;}
+    }
+    for(let i=0;i<AUTO_SOLIDS.length;i++){
+      const b=AUTO_SOLIDS[i];
+      if(b.dim!==activeDim)continue;
+      if(py+1.65<b.yMin||py>b.yMax)continue;
+      if(Math.abs(x-b.cx)>b.hx+pr+0.5||Math.abs(z-b.cz)>b.hz+pr+0.5)continue;
+      const r=pushOutOBB(x,z,pr,b.cx,b.cz,b.hx,b.hz,b.rot);
+      if(r){x=r.x;z=r.z;hitAny=true;}
+    }
+    for(let i=0;i<placedItems.length;i++){
+      const it=placedItems[i];
+      if(it.dim!==activeDim)continue;
+      const def=BUILD_SOLIDS[it.type];
+      if(!def)continue;
+      const iy=it.y||0;
+      if(py+1.65<iy||py>iy+def[2])continue;
+      const r=pushOutOBB(x,z,pr,it.x,it.z,def[0],def[1],it.rot||0);
+      if(r){x=r.x;z=r.z;hitAny=true;}
+    }
+  }
+  if(hitAny){
+    pl.x=x;pl.z=z;
+    // Dampen velocity pointing into wall so sliding feels smooth
+    if(Math.abs(pl.x-prevX)<0.001)pl.vx*=0.25;
+    if(Math.abs(pl.z-prevZ)<0.001)pl.vz*=0.25;
+  }
+  return hitAny;
+}
+
+function applySpiritVisual(){
+  if(typeof ang==='undefined'||!ang)return;
+  ang.traverse(o=>{
+    if(o.isMesh&&o.material){
+      if(!angOrigOpacity.has(o.material)){
+        angOrigOpacity.set(o.material,{op:o.material.opacity??1,tr:Boolean(o.material.transparent)});
+      }
+      const orig=angOrigOpacity.get(o.material);
+      if(spiritMode){
+        o.material.transparent=true;
+        o.material.opacity=Math.min(orig.op,0.46);
+      }else{
+        o.material.transparent=orig.tr;
+        o.material.opacity=orig.op;
+      }
+    }
+  });
+}
+
+function toggleSpiritMode(){
+  spiritMode=!spiritMode;
+  const btn=$('qb-spirit');
+  if(btn){
+    btn.classList.toggle('spirit-on',spiritMode);
+    btn.textContent=spiritMode?'👻 วิญญาณ: เปิด':'👻 วิญญาณ';
+  }
+  const pTab=$('qbt-power');if(pTab)pTab.classList.toggle('spirit-dot',spiritMode);
+  applySpiritVisual();
+  if(spiritMode){
+    chime([0,7,12],523,.12);
+    showToast('👻 เปิดโหมดวิญญาณ — เดิน/บินทะลุทุกสิ่งได้!');
+  }else{
+    chime([12,7,0],392,.10);
+    resolvePlayerCollision(pl.x,pl.z);
+    showToast('🧍 กลับสู่ร่างเนื้อ — ชนกำแพงและสิ่งของตามจริง');
+  }
+}
+
+/* FL-Studio-style Expandable Quickbar Menu Controller */
+function closeQbMenus(){
+  document.querySelectorAll('.hv-qb-menu.open').forEach(m=>m.classList.remove('open'));
+  document.querySelectorAll('.hv-qb-tab.open').forEach(t=>t.classList.remove('open'));
+}
+document.querySelectorAll('.hv-qb-tab[data-menu]').forEach(tab=>{
+  tab.addEventListener('click',e=>{
+    e.stopPropagation();
+    const id=tab.dataset.menu,menu=$(id);
+    const wasOpen=menu&&menu.classList.contains('open');
+    closeQbMenus();
+    if(!wasOpen&&menu){menu.classList.add('open');tab.classList.add('open');}
+  });
+});
+document.addEventListener('click',e=>{
+  if(!e.target||!e.target.closest||!e.target.closest('#hv-quickbar'))closeQbMenus();
+});
+const _qbWepC=$('qb-wep-cycle');if(_qbWepC)_qbWepC.addEventListener('click',e=>{e.stopPropagation();cycleWeapon();});
+const _qbCmode=$('qb-cmode');if(_qbCmode)_qbCmode.addEventListener('click',e=>{e.stopPropagation();toggleCombatMode();closeQbMenus();});
+const _qbFarm=$('qb-farm');if(_qbFarm)_qbFarm.addEventListener('click',e=>{e.stopPropagation();toggleFarmMode();closeQbMenus();});
+const _qbStyle=$('qb-style');if(_qbStyle)_qbStyle.addEventListener('click',e=>{e.stopPropagation();toggleModal('style-modal');closeQbMenus();});
+const _qbHe=$('qb-hudedit');if(_qbHe)_qbHe.addEventListener('click',e=>{e.stopPropagation();closeQbMenus();setHudEditing(true);});
+
+const _qbSpirit=$('qb-spirit');
+if(_qbSpirit)_qbSpirit.addEventListener('click',e=>{e.stopPropagation();toggleSpiritMode();});
+
+
+
+/* ============ Clean Default HUD & Free Drag Layout Editor ============ */
+const HUD_CFG_KEY='hv_hud_cfg_v2';
+const HUD_DRAG_IDS=['joy','touch-actions','hv-quickbar','minimap-wrap','combat-hud','warpbar'];
+let hudCfg={
+  showMinimap:true,
+  showCompass:true,
+  showWarpbar:true,
+  showCombat:true,
+  topFull:true,
+  scale:1,
+  pos:{}
+};
+try{
+  const saved=JSON.parse(localStorage.getItem(HUD_CFG_KEY)||'null');
+  if(saved&&typeof saved==='object')hudCfg=Object.assign(hudCfg,saved,saved.pos?{pos:saved.pos}:{pos:{}});
+}catch(_){}
+
+function saveHudCfg(){
+  try{localStorage.setItem(HUD_CFG_KEY,JSON.stringify(hudCfg));}catch(_){}
+}
+function applyHudCfg(){
+  document.body.classList.toggle('hud-hide-minimap',!hudCfg.showMinimap);
+  document.body.classList.toggle('hud-hide-compass',!hudCfg.showCompass);
+  document.body.classList.toggle('hud-hide-warpbar',!hudCfg.showWarpbar);
+  document.body.classList.toggle('hud-hide-combat',!hudCfg.showCombat);
+  document.body.classList.toggle('hud-compact-top',!hudCfg.topFull);
+  const setTxt=(id,lbl,on)=>{const el=$(id);if(el)el.textContent=lbl+': '+(on?'เปิด':'ปิด');};
+  setTxt('tog-minimap','แผนที่',hudCfg.showMinimap);
+  setTxt('tog-compass','เข็มทิศ',hudCfg.showCompass);
+  setTxt('tog-warpbar','แถบวาร์ป',hudCfg.showWarpbar);
+  setTxt('tog-combat','หลอด HP',hudCfg.showCombat);
+  setTxt('tog-topfull','แถบบนแบบเต็ม',hudCfg.topFull);
+  const sr=$('hud-scale-rng');if(sr)sr.value=String(hudCfg.scale||1);
+  HUD_DRAG_IDS.forEach(id=>{
+    const el=$(id);if(!el)return;
+    const p=hudCfg.pos&&hudCfg.pos[id];
+    if(p&&typeof p.x==='number'&&typeof p.y==='number'){
+      el.style.setProperty('left',p.x+'px','important');
+      el.style.setProperty('top',p.y+'px','important');
+      el.style.setProperty('right','auto','important');
+      el.style.setProperty('bottom','auto','important');
+      el.style.setProperty('transform',`scale(${hudCfg.scale||1})`,'important');
+      el.style.setProperty('transform-origin','top left','important');
+    }else if(id==='joy'||id==='touch-actions'||id==='hv-quickbar'){
+      el.style.transform=id==='hv-quickbar'?`translateX(-50%) scale(${hudCfg.scale||1})`:`scale(${hudCfg.scale||1})`;
+    }
+  });
+}
+applyHudCfg();
+
+let hudEditing=false;
+function setHudEditing(on){
+  hudEditing=on;
+  document.body.classList.toggle('hud-editing',on);
+  if(on){
+    const dr=$('menu-drawer');if(dr)dr.classList.remove('open');
+    showToast('🎛️ แตะค้างแล้วลากปุ่มไปวางตำแหน่งที่ชอบได้เลย');
+  }
+}
+const _heBtn=$('hud-edit-btn');if(_heBtn)_heBtn.addEventListener('click',e=>{e.stopPropagation();setHudEditing(true);});
+const _hdBtn=$('hud-done-btn');if(_hdBtn)_hdBtn.addEventListener('click',e=>{e.stopPropagation();setHudEditing(false);});
+const _hsBtn=$('hud-save-btn');if(_hsBtn)_hsBtn.addEventListener('click',e=>{e.stopPropagation();saveHudCfg();setHudEditing(false);showToast('✅ บันทึกตำแหน่งปุ่มเรียบร้อย!');});
+const _hrBtn=$('hud-reset-btn');if(_hrBtn)_hrBtn.addEventListener('click',e=>{
+  e.stopPropagation();
+  hudCfg.pos={};hudCfg.scale=1;
+  HUD_DRAG_IDS.forEach(id=>{
+    const el=$(id);if(!el)return;
+    el.style.left='';el.style.top='';el.style.right='';el.style.bottom='';el.style.transform='';el.style.transformOrigin='';
+  });
+  saveHudCfg();applyHudCfg();
+  showToast('↺ รีเซ็ตปุ่มกลับค่าเริ่มต้นแล้ว');
+});
+const _sr=$('hud-scale-rng');
+if(_sr)_sr.addEventListener('input',e=>{hudCfg.scale=parseFloat(e.target.value)||1;applyHudCfg();});
+
+[['tog-minimap','showMinimap'],['tog-compass','showCompass'],['tog-warpbar','showWarpbar'],['tog-combat','showCombat'],['tog-topfull','topFull']].forEach(([id,key])=>{
+  const el=$(id);if(!el)return;
+  el.addEventListener('click',e=>{e.stopPropagation();hudCfg[key]=!hudCfg[key];saveHudCfg();applyHudCfg();});
+});
+
+// Make every HUD element freely draggable when hudEditing === true
+HUD_DRAG_IDS.forEach(id=>{
+  const el=$(id);if(!el)return;
+  let dragging=false,ox=0,oy=0;
+  const start=ev=>{
+    if(!hudEditing)return;
+    ev.preventDefault();ev.stopPropagation();
+    const pt=ev.touches?ev.touches[0]:ev;
+    const rect=el.getBoundingClientRect();
+    dragging=true;ox=pt.clientX-rect.left;oy=pt.clientY-rect.top;
+    el.classList.add('hud-dragging');
+  };
+  const move=ev=>{
+    if(!dragging||!hudEditing)return;
+    ev.preventDefault();
+    const pt=ev.touches?ev.touches[0]:ev;
+    const nx=Math.max(4,Math.min(window.innerWidth-44,pt.clientX-ox));
+    const ny=Math.max(4,Math.min(window.innerHeight-44,pt.clientY-oy));
+    hudCfg.pos[id]={x:Math.round(nx),y:Math.round(ny)};
+    el.style.setProperty('left',nx+'px','important');
+    el.style.setProperty('top',ny+'px','important');
+    el.style.setProperty('right','auto','important');
+    el.style.setProperty('bottom','auto','important');
+    el.style.setProperty('transform',`scale(${hudCfg.scale||1})`,'important');
+    el.style.setProperty('transform-origin','top left','important');
+  };
+  const end=()=>{
+    if(!dragging)return;
+    dragging=false;el.classList.remove('hud-dragging');
+  };
+  el.addEventListener('mousedown',start,true);
+  el.addEventListener('touchstart',start,{passive:false,capture:true});
+  window.addEventListener('mousemove',move);
+  window.addEventListener('touchmove',move,{passive:false});
+  window.addEventListener('mouseup',end);
+  window.addEventListener('touchend',end);
+});
+
 function loop(now){
   requestAnimationFrame(loop);const dt=Math.min((now-t0)/1000,.05);t0=now;T+=dt;
+  if(hvPet.mesh){
+    hvPet.phase+=dt*6.5;
+    const tx=pl.x+Math.sin(pl.yaw+2.2)*2.1,ty=pl.y+2.35+Math.sin(T*3.2)*.26,tz=pl.z+Math.cos(pl.yaw+2.2)*2.1;
+    hvPet.x+=(tx-hvPet.x)*Math.min(1,dt*4.5);
+    hvPet.y+=(ty-hvPet.y)*Math.min(1,dt*4.5);
+    hvPet.z+=(tz-hvPet.z)*Math.min(1,dt*4.5);
+    hvPet.mesh.position.set(hvPet.x,hvPet.y,hvPet.z);
+    hvPet.mesh.rotation.y=T*1.6;
+    if(hvPet.mesh.userData.wL){
+      const fl=Math.sin(hvPet.phase)*.48;
+      hvPet.mesh.userData.wL.rotation.z=fl;
+      hvPet.mesh.userData.wR.rotation.z=-fl;
+    }
+    if(started){
+      for(const nd of hvNodes){
+        if(nd.active&&nd.dim===activeDim&&Math.hypot(hvPet.x-nd.m.position.x,hvPet.z-nd.m.position.z)<5.2){
+          nd.active=false;nd.m.visible=false;nd.respawnT=18;
+          hvRes[nd.kind]++;updateCraftUI();saveHvProgress();
+          showToast('🧚 ภูตคู่ใจเก็บวัตถุดิบให้แล้ว +1!');
+        }
+      }
+      if(hvBoss.active&&activeDim==='narok'&&hvBoss.mesh){
+        hvPet.atkT+=dt;
+        if(hvPet.atkT>=2.8&&Math.hypot(pl.x-hvBoss.mesh.position.x,pl.z-hvBoss.mesh.position.z)<11){
+          hvPet.atkT=0;hvBoss.hp=Math.max(0,hvBoss.hp-8);
+          showToast('🧚 ภูตคู่ใจปล่อยแสงช่วยสู้ -8!');
+          if(hvBoss.hp<=0){
+            hvBoss.active=false;hvBoss.defeated=true;hvBoss.mesh.visible=false;
+            gold+=500;saveHvProgress();const gc=$('gold-count');if(gc)gc.textContent=Math.floor(gold);
+            chime([0,4,7,12],523,.2);showToast('🏆 ชนะพญามารไตรภูมิ! รับ +500 ทอง!');
+          }
+          updateBossHUD();
+        }
+      }
+    }
+  }
+  if(hvRaidDmgCd>0)hvRaidDmgCd-=dt;
+  if(hvRaidActive&&activeDim==='heaven'){
+    const inPalace=(Math.hypot(pl.x,pl.z-44)<22||pl.y>70);
+    for(const r of hvRaiders){
+      if(!r.alive)continue;
+      r.mesh.rotation.y+=dt*2.4;
+      r.mesh.position.y=Math.sin(T*3.5+r.hp)*.2;
+      if(!inPalace){
+        const dx=pl.x-r.mesh.position.x,dz=pl.z-r.mesh.position.z,d=Math.hypot(dx,dz);
+        if(d>1.8){r.mesh.position.x+=(dx/d)*2.2*dt;r.mesh.position.z+=(dz/d)*2.2*dt;}
+        else if(hvRaidDmgCd<=0){
+          hvRaidDmgCd=1.8;
+          if(parryTimer>0){parryTimer=0;chime([0,7,12],880,.16);showToast('🛡️ ปัดป้องมารเงาสำเร็จ!');}
+          else if(dodgeTimer>0){showToast('💨 กลิ้งหลบมารเงาพ้น!');}
+          else{playerHp=Math.max(5,playerHp-8);shakeAmt=.18;showToast('มารเงาราตรีโจมตี -8 เลือด! (หนีเข้าวังส่วนตัวได้)');}
+        }
+      }
+    }
+  }
+  if(started){
+    hvHunger=Math.max(0,hvHunger-dt*0.35);
+    updateHungerUI();
+    if(hvHungerWarnCd>0)hvHungerWarnCd-=dt;
+    if(hvHunger<=15&&hvHungerWarnCd<=0){
+      hvHungerWarnCd=18;
+      showToast('🍚 หิวแล้ว! กดปุ่มคราฟต์ (6) เพื่อกินอาหารหรือแวะร้านค้า');
+    }
+    hvSaveT+=dt;
+    if(hvSaveT>=10){hvSaveT=0;saveHvProgress();}
+  }
+  for(const nd of hvNodes){
+    if(nd.active){
+      nd.m.rotation.y+=dt*1.5;
+      nd.m.position.y=nd.baseY+Math.sin(T*2.8+nd.phase)*.16;
+      if(started&&activeDim===nd.dim&&Math.hypot(pl.x-nd.m.position.x,pl.z-nd.m.position.z)<2.3){
+        nd.active=false;nd.m.visible=false;nd.respawnT=18;
+        hvRes[nd.kind]++;updateCraftUI();saveHvProgress();
+        const nm=nd.kind==='wood'?'ไม้จันทน์':(nd.kind==='ore'?'ทองสวรรค์':'แก้วมณี');
+        chime([0,5],659,.08);
+        showToast('เก็บ +1 '+nm+' (กดคราฟต์ที่แถบล่าง)');
+      }
+    }else if(nd.respawnT>0){
+      nd.respawnT-=dt;
+      if(nd.respawnT<=0){nd.active=true;nd.m.visible=true;}
+    }
+  }
+  if(hvBoss.hitCd>0)hvBoss.hitCd-=dt;
+  if(hvBoss.active&&hvBoss.mesh&&activeDim==='narok'){
+    const dx=pl.x-hvBoss.mesh.position.x,dz=pl.z-hvBoss.mesh.position.z;
+    const d=Math.hypot(dx,dz);
+    if(d>4.5){
+      const sp=2.0*dt;
+      hvBoss.mesh.position.x+=(dx/d)*sp;hvBoss.mesh.position.z+=(dz/d)*sp;
+    }
+    hvBoss.mesh.rotation.y+=dt*.9;
+    hvBoss.mesh.position.y=Math.sin(T*2.6)*.35;
+    hvBoss.atkT+=dt;
+    if(hvBoss.atkT>2.4&&d<6.5){
+      hvBoss.atkT=0;
+      if(parryTimer>0){parryTimer=0;hvBoss.hp=Math.max(0,hvBoss.hp-hvAtkDmg*1.5);chime([0,7,12],880,.18);showToast('🛡️ ปัดป้องสำเร็จ! สวนกลับบอส!');updateBossHUD();}
+      else if(dodgeTimer>0){showToast('💨 กลิ้งหลบบอสพ้น!');}
+      else{playerHp=Math.max(5,playerHp-12);shakeAmt=.25;showToast('พญามารไตรภูมิโจมตี -12 เลือด!');}
+    }
+  }
+  if(hvConn&&hvConn.open){
+    hvNetSendT+=dt;
+    if(hvNetSendT>=0.08){
+      hvNetSendT=0;
+      hvConn.send({t:'pos',dim:activeDim,x:pl.x,y:pl.y,z:pl.z,yaw:pl.yaw});
+    }
+  }
+  if(hvFriend.mesh){
+    if(hvFriend.active&&hvFriend.dim===activeDim){
+      hvFriend.mesh.visible=true;
+      hvFriend.mesh.position.set(hvFriend.x,hvFriend.y,hvFriend.z);
+      hvFriend.mesh.rotation.y=hvFriend.yaw;
+    }else{
+      hvFriend.mesh.visible=false;
+    }
+  }
+  // Animate Giant Seraphim & Spirit-Realm Beasts in Heaven outer sky
+  if(activeDim==='heaven'){
+    for(const sr of hvSeraphs){
+      if(!sr.alive){
+        sr.respawnT-=dt;
+        if(sr.respawnT<=0){
+          sr.alive=true;sr.hp=sr.maxHp;sr.aggro=false;sr.mesh.visible=true;
+          sr.mesh.position.set(sr.baseX,sr.baseY,sr.baseZ);
+          showToast('👁️ เซราฟิมตายักษ์คืนชีพแล้วที่ขอบสวรรค์!');
+        }
+        continue;
+      }
+      if(sr.hitCd>0)sr.hitCd-=dt;
+      if(sr.atkCd>0)sr.atkCd-=dt;
+      sr.mesh.position.y=sr.baseY+Math.sin(T*0.7+sr.baseX)*1.8;
+      sr.mesh.lookAt(pl.x,pl.y+1.2,pl.z);
+      sr.rings.forEach((rg,i)=>{rg.rotation.x+=dt*(0.55+i*0.2);rg.rotation.y+=dt*(0.4-i*0.12);});
+      sr.wings.forEach(w=>{w.wg.rotation.z=Math.sin(T*1.6+w.row*0.5)*0.28*w.s;});
+      const d=Math.hypot(pl.x-sr.mesh.position.x,pl.y-sr.mesh.position.y,pl.z-sr.mesh.position.z);
+      const inSafe=isInSafeCity(pl.x,pl.z);
+      if(inSafe||d>=36){sr.aggro=false;}
+      else if(d<30){sr.aggro=true;}
+      if(!inSafe&&sr.aggro&&d<30&&sr.atkCd<=0&&started){
+        sr.atkCd=2.8;
+        if(typeof parryTimer==='number'&&parryTimer>0){
+          parryTimer=0;sr.hp=Math.max(0,sr.hp-hvAtkDmg*2);
+          chime([0,7,12],880,.2);showToast('🛡️ ปัดป้องแสงเซราฟิมสำเร็จ! สวนกลับ x2!');
+          if(sr.hp<=0)hitSeraphim(1);
+        }else if(typeof dodgeTimer==='number'&&dodgeTimer>0){
+          showToast('💨 กลิ้งหลบลำแสงเซราฟิมพ้น!');
+        }else{
+          playerHp=Math.max(5,playerHp-18);shakeAmt=0.28;lastHitAgo=0;
+          showToast('⚡ เซราฟิมตายักษ์โจมตี -18 เลือด!');
+        }
+      }
+    }
+    if(hvRedDragon){
+      if(!hvRedDragon.alive){
+        hvRedDragon.respawnT-=dt;
+        if(hvRedDragon.respawnT<=0){
+          hvRedDragon.alive=true;hvRedDragon.hp=hvRedDragon.maxHp;hvRedDragon.aggro=false;hvRedDragon.mesh.visible=true;
+          hvRedDragon.mesh.position.set(hvRedDragon.baseX,hvRedDragon.baseY,hvRedDragon.baseZ);
+          showToast('🐉 มังกรแดงยักษ์คืนชีพแล้วที่ลานโล่งนอกวัง!');
+        }
+      }else{
+        if(hvRedDragon.hitCd>0)hvRedDragon.hitCd-=dt;
+        if(hvRedDragon.atkCd>0)hvRedDragon.atkCd-=dt;
+        hvRedDragon.mesh.position.y=hvRedDragon.baseY+Math.sin(T*0.95)*2.4;
+        hvRedDragon.mesh.lookAt(pl.x,pl.y+2.0,pl.z);
+        hvRedDragon.wings.forEach(w=>{w.wg.rotation.z=Math.sin(T*2.6)*0.34*w.s;});
+        hvRedDragon.tailGrp.rotation.y=Math.sin(T*2.2)*0.22;
+        hvRedDragon.jaw.rotation.x=0.2+Math.max(0,Math.sin(T*1.8))*0.28;
+        const rd=Math.hypot(pl.x-hvRedDragon.mesh.position.x,pl.y-hvRedDragon.mesh.position.y,pl.z-hvRedDragon.mesh.position.z);
+        const inSafe=isInSafeCity(pl.x,pl.z);
+        if(inSafe||rd>=36){hvRedDragon.aggro=false;}
+        else if(rd<32){hvRedDragon.aggro=true;}
+        if(!inSafe&&hvRedDragon.aggro&&rd<32&&hvRedDragon.atkCd<=0&&started){
+          hvRedDragon.atkCd=3.0;
+          if(typeof parryTimer==='number'&&parryTimer>0){
+            parryTimer=0;hvRedDragon.hp=Math.max(0,hvRedDragon.hp-hvAtkDmg*2);
+            chime([0,7,12],900,.22);showToast('🛡️ ปัดป้องไฟมังกรแดงสำเร็จ! สวนกลับ x2!');
+            if(hvRedDragon.hp<=0)hitRedDragon(1);
+          }else if(typeof dodgeTimer==='number'&&dodgeTimer>0){
+            showToast('💨 กลิ้งหลบลำไฟมังกรแดงพ้น!');
+          }else{
+            playerHp=Math.max(5,playerHp-22);shakeAmt=0.34;lastHitAgo=0;
+            showToast('🔥 มังกรแดงยักษ์พ่นไฟใส่ -22 เลือด!');
+          }
+        }
+      }
+    }
+    for(const sb of hvSpiritBeasts){
+      sb.ang+=sb.spd*dt;
+      sb.mesh.position.set(sb.cx+Math.cos(sb.ang)*sb.rad,sb.cy+Math.sin(T*1.2+sb.ang)*1.6,sb.cz+Math.sin(sb.ang)*sb.rad);
+      sb.mesh.rotation.y=-sb.ang;
+      const fl=Math.sin(T*3.2+sb.ang)*0.4;
+      sb.wl.rotation.z=fl;sb.wr.rotation.z=-fl;
+    }
+  }
+  updateBossHUD();
+  if(npcTalkCd>0)npcTalkCd-=dt;
+  for(const n of livingNpcs){
+    if(n.dim!==activeDim)continue;
+    const tgt=n.pathPts[n.ptIdx];
+    const dx=tgt[0]-n.g.position.x,dz=tgt[2]-n.g.position.z;
+    const d=Math.hypot(dx,dz);
+    if(d<0.6){n.ptIdx=(n.ptIdx+1)%n.pathPts.length;}
+    else{
+      const step=Math.min(d,n.speed*dt);
+      n.g.position.x+=(dx/d)*step;n.g.position.z+=(dz/d)*step;
+      n.g.rotation.y=Math.atan2(dx,dz);
+    }
+    n.g.position.y=tgt[1]+Math.abs(Math.sin(T*4.8+n.phase))*.08;
+    if(started&&npcTalkCd<=0&&Math.hypot(pl.x-n.g.position.x,pl.z-n.g.position.z)<2.3&&Math.abs(pl.y-n.g.position.y)<3.0){
+      interactWithLiving(n);
+    }
+  }
+  if(portalCooldown>0)portalCooldown-=dt;
+  for(const rp of realmPortals){
+    if(rp.ring)rp.ring.rotation.z+=dt*1.35;
+    if(rp.core)rp.core.material.opacity=.28+.14*Math.sin(T*3.2);
+    if(started&&portalCooldown<=0&&activeDim===rp.dim&&Math.hypot(pl.x-rp.x,pl.z-rp.z)<2.8&&Math.abs(pl.y-rp.y)<4.5){
+      portalCooldown=3.5;
+      chime([0,4,7,12],523,.14);
+      showToast('ข้ามมิติ: '+rp.label);
+      warpTo(rp.targetWarp);
+      break;
+    }
+  }
+
   boosting=false;
   if(!dlgBox.classList.contains('open')&&!meditating){
     let ix=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)+mv.x;
@@ -2649,7 +4580,7 @@ function loop(now){
     const mBoost=activeMount?(inCar?2.9:(activeMount.segs?2.2:2.4)):1;
     const sp=(fly?(boosting?20:11):(boosting?9:6))*mBoost;
     const tx=(ix*Math.cos(pl.yaw)+iz*Math.sin(pl.yaw))*sp,tz=(-ix*Math.sin(pl.yaw)+iz*Math.cos(pl.yaw))*sp;
-    const k=Math.min(1,dt*8);pl.vx+=(tx-pl.vx)*k;pl.vz+=(tz-pl.vz)*k;pl.x+=pl.vx*dt;pl.z+=pl.vz*dt;
+    const k=Math.min(1,dt*8);pl.vx+=(tx-pl.vx)*k;pl.vz+=(tz-pl.vz)*k;const _px=pl.x,_pz=pl.z;pl.x+=pl.vx*dt;pl.z+=pl.vz*dt;if(bumpHintCd>0)bumpHintCd-=dt;if(resolvePlayerCollision(_px,_pz)&&started&&bumpHintCd<=0){bumpHintCd=8;showToast('🧱 ชนกำแพง! กดปุ่ม 👻 วิญญาณ (I) เพื่อทะลุได้');}
     const jh=Boolean(K.Space||jbHeld),dh=Boolean(K.KeyE||K.KeyC||dbHeld);
     if(!inCar){
       if(jh&&!pj){if(onG){pl.vy=9.5;onG=false}else if(!fly){fly=true;pl.vy=3.5}}pj=jh;
@@ -2723,6 +4654,17 @@ function loop(now){
     clouds.forEach(c=>{c.position.x+=dt*.55;if(c.position.x>320)c.position.x=-320});
   }
 
+  // Naraka Combat Tick (Charge, Parry, Dodge-Roll i-frames)
+  if(parryTimer>0){parryTimer=Math.max(0,parryTimer-dt);if(parryTimer===0){const pb=$('parry-btn');if(pb)pb.classList.remove('parry-on');}}
+  if(dodgeTimer>0){dodgeTimer=Math.max(0,dodgeTimer-dt);lastHitAgo=0;}
+  if(dodgeCd>0)dodgeCd=Math.max(0,dodgeCd-dt);
+  if(dodgeSpin>0){dodgeSpin=Math.max(0,dodgeSpin-dt*14);ang.rotation.x=dodgeSpin;}else{ang.rotation.x=0;}
+  if(atkCharging){
+    atkChargeT=Math.min(1.0,atkChargeT+dt);
+    const cf=$('charge-fill'),cl=$('charge-lbl');
+    if(cf)cf.style.width=Math.min(100,Math.round((atkChargeT/0.52)*100))+'%';
+    if(cl)cl.textContent=atkChargeT>=0.52?'⚡ พร้อมปล่อย! (ปล่อยนิ้วตีแรง)':'ชาร์จพลังฟ้า...';
+  }
   // Player Angel & Companion Pet
   wf+=((fly?1:0)-wf)*Math.min(1,dt*8);
   const sp=Math.hypot(pl.vx,pl.vz);
@@ -2733,7 +4675,7 @@ function loop(now){
   petGrp.visible=!(activeMount&&activeMount.isCar);
   petGrp.position.set(pl.x+Math.cos(T*1.6)*1.15,pl.y+1.85+Math.sin(T*2.8)*.25,pl.z+Math.sin(T*1.6)*1.15);
 
-  // Camera
+  // Camera (pure manual — no auto-pan)
   if(meditating){medAngle+=dt*.28;C.position.set(pl.x+Math.sin(medAngle)*6.8,pl.y+2.8,pl.z+Math.cos(medAngle)*6.8);C.lookAt(pl.x,pl.y+1.2,pl.z)}
   else{const d=activeMount?9.2:4.9,cf=new THREE.Vector3(-Math.sin(pl.yaw)*Math.cos(pl.pitch),Math.sin(pl.pitch),-Math.cos(pl.yaw)*Math.cos(pl.pitch));C.position.set(pl.x,pl.y+(activeMount?2.8:1.7),pl.z).addScaledVector(cf,-d);C.rotation.set(pl.pitch,pl.yaw,0)}
   sky.position.copy(C.position);stars.position.copy(C.position);sun.target.position.set(pl.x,pl.y,pl.z);sun.position.set(pl.x+55,pl.y+68,pl.z-45);
@@ -2747,12 +4689,12 @@ function loop(now){
     else if(playerAction==='sit')pLbl='ลุกขึ้น (F)';
     else if(playerAction==='bath')pLbl='ขึ้นจากสระบัว (F)';
     else if(activeDim==='heaven'&&Math.abs(pl.y)<5){
-      if(Math.hypot(pl.x,pl.z-29.8)<6.2)pLbl=villaGateOpen?'ปิดประตูวัง (F)':'เปิดประตูวัง (F)';
-      else if(Math.hypot(pl.x-guardDog.position.x,pl.z-guardDog.position.z)<4.2)pLbl='ลูบหัวเจ้าทองคำ (F)';
-      else if(Math.hypot(pl.x+5.2,pl.z-42)<4.2)pLbl='นอนพักผ่อน (F)';
-      else if(Math.hypot(pl.x-5.2,pl.z-42)<4.2)pLbl='นั่งจิบชา (F)';
-      else if(Math.hypot(pl.x,pl.z-49.5)<4.6)pLbl='อาบน้ำสระบัว (F)';
-      else if(Math.hypot(pl.x-5.2,pl.z-47.6)<4.0)pLbl='ทำอาหารทิพย์ (F)';
+      if(Math.hypot(pl.x,pl.z-29.8)<7.5)pLbl=villaGateOpen?'ปิดประตูวัง (F)':'เปิดประตูวัง (F)';
+      else if(Math.hypot(pl.x-guardDog.position.x,pl.z-guardDog.position.z)<5.5)pLbl='ลูบหัวเจ้าทองคำ (F)';
+      else if(Math.hypot(pl.x+5.2,pl.z-42)<5.6)pLbl='นอนพักผ่อน (F)';
+      else if(Math.hypot(pl.x-5.2,pl.z-42)<5.6)pLbl='นั่งจิบชา (F)';
+      else if(Math.hypot(pl.x,pl.z-49.5)<6.0)pLbl='อาบน้ำสระบัว (F)';
+      else if(Math.hypot(pl.x-5.2,pl.z-47.6)<5.2)pLbl='ทำอาหารทิพย์ (F)';
     }
     if(pLbl){tb.style.display='inline-flex';tb.textContent=pLbl}
     else if(nearbyNpc){tb.style.display='inline-flex';tb.textContent=`คุยกับ${nearbyNpc.name} (F)`}
@@ -2761,9 +4703,9 @@ function loop(now){
     if(activeMount){nearbyMount=null;mb.style.display='inline-flex';mb.textContent=activeMount.isCar?'ลงจากรถ (R)':'ลงจากหลังสัตว์ (R)'}
     else{
       let f=null;
-      if(activeDim==='heaven'){for(const n of nagas)if(Math.hypot(pl.x-n.segs[0].position.x,pl.y-n.segs[0].position.y,pl.z-n.segs[0].position.z)<11){f=n;break};if(!f)for(const c of NP)if(c.rideName&&Math.hypot(pl.x-c.o.g.position.x,pl.y-c.o.g.position.y,pl.z-c.o.g.position.z)<10){f=c;break}}
-      else if(activeDim==='earth'){for(const c of cars)if(Math.hypot(pl.x-c.g.position.x,pl.y-c.g.position.y,pl.z-c.g.position.z)<7.5){f=c;break}}
-      else if(activeDim==='dino'){for(const d of dinos)if(Math.hypot(pl.x-d.g.position.x,pl.y-d.g.position.y,pl.z-d.g.position.z)<11){f=d;break}}
+      if(activeDim==='heaven'){for(const n of nagas)if(Math.hypot(pl.x-n.segs[0].position.x,pl.y-n.segs[0].position.y,pl.z-n.segs[0].position.z)<18){f=n;break};if(!f)for(const c of NP)if(c.rideName&&Math.hypot(pl.x-c.o.g.position.x,pl.y-c.o.g.position.y,pl.z-c.o.g.position.z)<16){f=c;break}}
+      else if(activeDim==='earth'){for(const c of cars)if(Math.hypot(pl.x-c.g.position.x,pl.y-c.g.position.y,pl.z-c.g.position.z)<14){f=c;break}}
+      else if(activeDim==='dino'){for(const d of dinos)if(Math.hypot(pl.x-d.g.position.x,pl.y-d.g.position.y,pl.z-d.g.position.z)<18){f=d;break}}
       nearbyMount=f;if(f){mb.style.display='inline-flex';mb.textContent=f.isCar?'ขับรถยนต์ (R)':`ขี่${f.segs?'พญานาค':f.rideName} (R)`}else mb.style.display='none';
     }
     nearbyMedPad=activeDim==='heaven'?MED_PADS.find(p=>Math.hypot(pl.x-p.x,pl.y-p.y,pl.z-p.z)<4.5)||null:null;
@@ -2874,7 +4816,7 @@ function loop(now){
     // Boss HUD selection
     if(e.isBoss&&dist<bestBossDist&&dy<35){bestBossDist=dist;activeBoss=e}
     // Hostile AI
-    if(combatMode&&e.aggro&&started&&!meditating&&!dlgBox.classList.contains('open')&&dist<e.aggroRange&&dy<28){
+    if(combatMode&&e.aggro&&started&&!meditating&&!dlgBox.classList.contains('open')&&!(typeof isInSafeCity==='function'&&isInSafeCity(pl.x,pl.z))&&dist<e.aggroRange&&dy<28){
       e.g.rotation.y=Math.atan2(dx,dz);
       if(e.cd>0)e.cd-=dt;
       // Telegraph flash right before attack
@@ -2912,7 +4854,7 @@ function loop(now){
   const ehpEl=$('ehp-layer');if(ehpEl)ehpEl.innerHTML=ehpHtml;
   const bb=$('boss-bar');
   if(bb){
-    if(activeBoss){
+    if(activeBoss&&!(typeof isInSafeCity==='function'&&isInSafeCity(pl.x,pl.z))){
       bb.style.display='flex';
       $('boss-name').textContent=activeBoss.name;
       $('boss-fill').style.width=Math.max(0,Math.round(activeBoss.hp/activeBoss.maxHp*100))+'%';
